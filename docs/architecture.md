@@ -48,18 +48,21 @@ Each feature holds: `*_screen.dart` (widgets), `*_controller.dart` (Riverpod not
 | `counter_state` | counter_id, current_count, rounds_completed, updated_at (written on every tap) |
 | `daily_totals` | counter_id, date (local), total |
 | `sessions` | id, counter_id?, routine_id?, started_at, last_tap_at, ended_at?, active_ms, resumed_at?, total_count, rounds, status (active / paused / finished) |
-| `session_steps` | session_id, step_index, label, target, count |
-| `routines` | id, name, sort_order, archived |
-| `routine_steps` | routine_id, idx, label, target, counter_id? |
+| `session_steps` | session_id, step_index, label, target, count (a copy of each step as it was run) |
+| `routines` | id, name, sort_order, created_at |
+| `routine_steps` | routine_id, idx, label, target |
 | `settings` | key, value |
 
-Schema history: v1 counters, counter_states, daily_totals, settings; v2 sessions. Each upgrade has a step in `AppDatabase.migration` and a test that opens a database at the old version (`test/data/migration_test.dart`).
+Schema history: v1 counters, counter_states, daily_totals, settings; v2 sessions; v3 routines, routine_steps, session_steps. Each upgrade has a step in `AppDatabase.migration` and a test that opens a database at the old version (`test/data/migration_test.dart`).
 
 ## Sessions and routines
 
 - A **session** starts on the first tap. Active time is `active_ms` plus the running span since `resumed_at`. Leaving the app (`AppLifecycleListener.onHide`) pauses the timer; coming back (`onShow`) shows "Continue session?". A session paused for more than 12 hours is finished at its last tap. If the app was killed mid-session, the next launch pauses it at its last known moment and asks the same question.
 - Each tap's counter write and session write share one transaction.
-- A **routine** is an ordered list of steps (label + target, optionally a counter). Reaching a step's target plays the step haptic and moves to the next step; the last step finishes the session with a combined summary.
+- A **routine** is an ordered list of steps (label + target). Running one is a session with `routine_id` set and no counter; the stepping rules are pure Dart in `features/routines/domain/routine_run.dart`. Reaching a step's target plays the step haptic and holds the full count; the next tap counts 1 on the next step, so no tap is lost to a transition. Skip moves on without counting. The last target finishes the session with a per-step summary.
+- Each step a run reaches is copied into `session_steps` (label, target, count), so editing or deleting the routine later never changes history. On launch an open routine session is rebuilt from those rows plus the routine's remaining steps.
+- The counter controller runs routines too: one session at a time, one write queue, one lifecycle listener. Starting a routine finishes an open counter session, and picking a counter finishes a running routine. The active counter stays underneath and is not counted while a routine runs.
+- Routine taps have no counter, so they are not in `daily_totals`. History adds them from routine sessions, on the local day each session started, so streaks include them.
 
 ## Navigation
 

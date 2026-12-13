@@ -12,9 +12,12 @@ import 'domain/session_clock.dart';
 
 /// "● 03:12 · session" pill. Ticks once a second while the session runs.
 class SessionChip extends ConsumerStatefulWidget {
-  const SessionChip({super.key, required this.session});
+  const SessionChip({super.key, required this.session, this.routineStep});
 
   final SessionView session;
+
+  /// For a routine: "step 2 of 3" replaces "session".
+  final ({int step, int total})? routineStep;
 
   @override
   ConsumerState<SessionChip> createState() => _SessionChipState();
@@ -83,7 +86,10 @@ class _SessionChipState extends ConsumerState<SessionChip> {
             ),
             const SizedBox(width: CalmSpace.s2),
             Text(
-              l.sessionChip(time),
+              switch (widget.routineStep) {
+                (:final step, :final total) => l.routineChip(time, step, total),
+                null => l.sessionChip(time),
+              },
               key: const Key('session-chip'),
               style: CalmText.caption.copyWith(
                 color: c.textSecondary,

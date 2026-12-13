@@ -296,9 +296,12 @@ class DayBars extends StatelessWidget {
 
 /// Rows on one rounded surface, separated by hairlines.
 class RowGroup extends StatelessWidget {
-  const RowGroup({super.key, required this.children});
+  const RowGroup({super.key, required this.children, this.color});
 
   final List<Widget> children;
+
+  /// Row colour; defaults to `surface`. Use `surfaceRaised` on sheets.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -311,7 +314,7 @@ class RowGroup extends StatelessWidget {
           children: [
             for (var i = 0; i < children.length; i++) ...[
               if (i > 0) const SizedBox(height: 1),
-              ColoredBox(color: c.surface, child: children[i]),
+              ColoredBox(color: color ?? c.surface, child: children[i]),
             ],
           ],
         ),
@@ -327,11 +330,15 @@ class ValueRow extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.value,
+    this.valueColor,
   });
 
   final String title;
   final String subtitle;
   final String value;
+
+  /// Defaults to `textPrimary`.
+  final Color? valueColor;
 
   @override
   Widget build(BuildContext context) {
@@ -374,7 +381,7 @@ class ValueRow extends StatelessWidget {
               Text(
                 value,
                 style: CalmText.title.copyWith(
-                  color: c.textPrimary,
+                  color: valueColor ?? c.textPrimary,
                   fontWeight: FontWeight.w300,
                 ),
               ),

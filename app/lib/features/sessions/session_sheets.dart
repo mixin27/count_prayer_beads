@@ -4,12 +4,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/router.dart';
 import '../../design_system/theme.dart';
 import '../../design_system/tokens.dart';
+import '../../design_system/widgets/history_widgets.dart';
 import '../../design_system/widgets/stat_tile.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../counter/counter_controller.dart';
 import 'domain/session_clock.dart';
 
-/// "Session complete" summary, shown after Finish.
+/// "Session complete" summary, shown after Finish. For a routine it is
+/// "Routine complete" (or "ended early") with a row per step.
 Future<void> showSessionSummary(BuildContext context, SessionSummary s) {
   return showModalBottomSheet<void>(
     context: context,
@@ -18,16 +20,22 @@ Future<void> showSessionSummary(BuildContext context, SessionSummary s) {
     builder: (sheet) {
       final c = sheet.calm;
       final l = AppLocalizations.of(sheet);
+      final steps = s.steps;
       return _SheetBody(
+        scrolls: true,
         children: [
           Text(
-            l.summaryTitle,
+            steps == null
+                ? l.summaryTitle
+                : s.complete
+                ? l.routineComplete
+                : l.routineEndedEarly,
             textAlign: TextAlign.center,
             style: CalmText.title.copyWith(color: c.textPrimary),
           ),
           const SizedBox(height: CalmSpace.s1),
           Text(
-            s.counterName,
+            s.title,
             textAlign: TextAlign.center,
             style: CalmText.body.copyWith(color: c.textSecondary),
           ),
@@ -54,14 +62,38 @@ Future<void> showSessionSummary(BuildContext context, SessionSummary s) {
               ),
               const SizedBox(width: CalmSpace.s2),
               Expanded(
-                child: StatTile(value: '${s.rounds}', label: l.statRounds),
+                child: steps == null
+                    ? StatTile(value: '${s.rounds}', label: l.statRounds)
+                    : StatTile(
+                        value: l.stepsDoneValue(s.rounds, steps.length),
+                        label: l.statStepsDone,
+                      ),
               ),
-              const SizedBox(width: CalmSpace.s2),
-              Expanded(
-                child: StatTile(value: '${s.today}', label: l.statTodayTotal),
-              ),
+              if (s.today case final today?) ...[
+                const SizedBox(width: CalmSpace.s2),
+                Expanded(
+                  child: StatTile(value: '$today', label: l.statTodayTotal),
+                ),
+              ],
             ],
           ),
+          if (steps != null) ...[
+            const SizedBox(height: CalmSpace.s4),
+            RowGroup(
+              color: c.surfaceRaised,
+              children: [
+                for (final step in steps)
+                  ValueRow(
+                    title: step.label,
+                    subtitle: l.counterTargetLine(step.target),
+                    value: '${step.count}',
+                    valueColor: step.count >= step.target
+                        ? c.success
+                        : c.textPrimary,
+                  ),
+              ],
+            ),
+          ],
           const SizedBox(height: CalmSpace.s6),
           Row(
             children: [
@@ -162,27 +194,38 @@ Future<ResumeChoice> showResumeSession(
 }
 
 class _SheetBody extends StatelessWidget {
-  const _SheetBody({required this.children});
+  const _SheetBody({required this.children, this.scrolls = false});
 
   final List<Widget> children;
 
+  /// Scroll when taller than the screen allows (a long routine).
+  final bool scrolls;
+
   @override
-  Widget build(BuildContext context) => SafeArea(
-    top: false,
-    child: Padding(
-      padding: const EdgeInsets.fromLTRB(
-        CalmSpace.s6,
-        0,
-        CalmSpace.s6,
-        CalmSpace.s6,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: children,
-      ),
-    ),
-  );
+  Widget build(BuildContext context) {
+    const padding = EdgeInsets.fromLTRB(
+      CalmSpace.s6,
+      0,
+      CalmSpace.s6,
+      CalmSpace.s6,
+    );
+    final column = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: children,
+    );
+    return SafeArea(
+      top: false,
+      child: scrolls
+          ? ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight: MediaQuery.sizeOf(context).height * 0.85,
+              ),
+              child: SingleChildScrollView(padding: padding, child: column),
+            )
+          : Padding(padding: padding, child: column),
+    );
+  }
 }
 
 class _GhostButton extends StatelessWidget {

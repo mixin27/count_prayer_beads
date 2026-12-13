@@ -14,21 +14,34 @@ const _v1 = [
   'PRAGMA user_version = 1',
 ];
 
-void main() {
-  test('v1 → v2 adds sessions and keeps counts', () async {
-    final db = AppDatabase(
-      DatabaseConnection(
-        NativeDatabase.memory(
-          setup: (raw) {
-            for (final sql in _v1) {
-              raw.execute(sql);
-            }
-          },
-        ),
-        closeStreamsSynchronously: true,
+/// Schema v2: v1 plus sessions, as shipped (captured from drift).
+final _v2 = [
+  ..._v1.where((s) => !s.startsWith('PRAGMA')),
+  'CREATE TABLE "sessions" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, "counter_id" INTEGER NULL REFERENCES counters (id) ON DELETE SET NULL, "routine_id" INTEGER NULL, "started_at" INTEGER NOT NULL, "last_tap_at" INTEGER NOT NULL, "ended_at" INTEGER NULL, "active_ms" INTEGER NOT NULL DEFAULT 0, "resumed_at" INTEGER NULL, "total_count" INTEGER NOT NULL DEFAULT 0, "rounds" INTEGER NOT NULL DEFAULT 0, "status" TEXT NOT NULL)',
+  "INSERT INTO sessions (id, counter_id, started_at, last_tap_at, ended_at, active_ms, total_count, rounds, status) VALUES (1, 1, 1797000000, 1797000300, 1797000300, 300000, 21, 0, 'finished')",
+  'PRAGMA user_version = 2',
+];
+
+AppDatabase _openAt(List<String> schema) {
+  final db = AppDatabase(
+    DatabaseConnection(
+      NativeDatabase.memory(
+        setup: (raw) {
+          for (final sql in schema) {
+            raw.execute(sql);
+          }
+        },
       ),
-    );
-    addTearDown(db.close);
+      closeStreamsSynchronously: true,
+    ),
+  );
+  addTearDown(db.close);
+  return db;
+}
+
+void main() {
+  test('v1 → current adds sessions and keeps counts', () async {
+    final db = _openAt(_v1);
 
     final state = await db.select(db.counterStates).getSingle();
     expect(state.currentCount, 21);
@@ -37,5 +50,37 @@ void main() {
 
     final version = await db.customSelect('PRAGMA user_version').getSingle();
     expect(version.data.values.single, db.schemaVersion);
+  });
+
+  test('v2 → v3 adds routines and keeps sessions', () async {
+    final db = _openAt(_v2);
+
+    final session = await db.select(db.sessions).getSingle();
+    expect(session.totalCount, 21);
+    expect(session.status, SessionStatus.finished);
+    expect(await db.select(db.routines).get(), isEmpty);
+    expect(await db.select(db.routineSteps).get(), isEmpty);
+    expect(await db.select(db.sessionSteps).get(), isEmpty);
+
+    // The new tables take writes.
+    final id = await db
+        .into(db.routines)
+        .insert(
+          RoutinesCompanion.insert(name: 'Evening', createdAt: DateTime(2026)),
+        );
+    await db
+        .into(db.routineSteps)
+        .insert(
+          RoutineStepsCompanion.insert(
+            routineId: id,
+            idx: 0,
+            label: 'Breathe',
+            target: 33,
+          ),
+        );
+    expect(await db.select(db.routineSteps).get(), hasLength(1));
+
+    final version = await db.customSelect('PRAGMA user_version').getSingle();
+    expect(version.data.values.single, 3);
   });
 }

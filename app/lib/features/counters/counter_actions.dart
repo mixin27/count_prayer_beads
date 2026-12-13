@@ -100,8 +100,13 @@ Future<void> removeCounter(
     );
 }
 
-/// "Delete {name}?" confirmation. True when confirmed.
-Future<bool> confirmDeleteCounter(BuildContext context, String name) async {
+/// "Delete {name}?" confirmation, for a counter unless [body] says
+/// otherwise. True when confirmed.
+Future<bool> confirmDeleteCounter(
+  BuildContext context,
+  String name, {
+  String? body,
+}) async {
   final l = AppLocalizations.of(context);
   final c = context.calm;
   final ok = await showDialog<bool>(
@@ -112,7 +117,7 @@ Future<bool> confirmDeleteCounter(BuildContext context, String name) async {
         style: CalmText.title.copyWith(color: c.textPrimary),
       ),
       content: Text(
-        l.deleteBody,
+        body ?? l.deleteBody,
         style: CalmText.body.copyWith(color: c.textSecondary),
       ),
       actions: [
