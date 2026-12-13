@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../app/router.dart';
-import '../../design_system/haptics_provider.dart';
+import '../settings/settings_providers.dart';
 import '../../design_system/theme.dart';
 import '../../design_system/tokens.dart';
 import '../../design_system/widgets/bead_string.dart';
@@ -14,10 +14,9 @@ import '../../l10n/gen/app_localizations.dart';
 import '../counters/switcher_sheet.dart';
 import '../sessions/session_chip.dart';
 import '../sessions/session_sheets.dart';
+import '../settings/domain/app_settings.dart';
 import 'counter_controller.dart';
 import 'domain/tally.dart';
-
-enum CounterViewMode { ring, beads }
 
 /// Size of the round edge controls (undo, reset, lock).
 const double kEdgeButtonSize = 56;
@@ -44,15 +43,17 @@ class CounterScreen extends ConsumerStatefulWidget {
 }
 
 class _CounterScreenState extends ConsumerState<CounterScreen> {
-  // TODO(settings): persist the default view and keep-awake preference.
-  CounterViewMode _mode = CounterViewMode.ring;
   bool _locked = false;
   bool _resumeOpen = false;
 
   @override
   void initState() {
     super.initState();
-    WakelockPlus.enable().catchError((_) {});
+    _keepAwake(ref.read(settingsProvider).keepAwake);
+    ref.listenManual(
+      settingsProvider.select((s) => s.keepAwake),
+      (_, on) => _keepAwake(on),
+    );
     // Ask "Continue session?" whenever the controller flags a paused
     // session, including one restored on launch.
     ref.listenManual(counterControllerProvider, (_, next) {
@@ -89,6 +90,19 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
         .finishSession();
     if (summary != null && mounted) await showSessionSummary(context, summary);
   }
+
+  void _keepAwake(bool on) =>
+      (on ? WakelockPlus.enable() : WakelockPlus.disable()).catchError((_) {});
+
+  void _toggleView(CounterViewMode mode) => ref
+      .read(settingsProvider.notifier)
+      .update(
+        (s) => s.copyWith(
+          counterView: mode == CounterViewMode.ring
+              ? CounterViewMode.beads
+              : CounterViewMode.ring,
+        ),
+      );
 
   @override
   void dispose() {
@@ -159,6 +173,12 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
     final reached = t.atTarget;
     final reduce = MediaQuery.disableAnimationsOf(context);
     final edge = _locked ? 0.35 : 1.0;
+    final mode = ref.watch(settingsProvider.select((s) => s.counterView));
+    // Left-handed: mirror the edge controls.
+    final ambient = Directionality.of(context);
+    final rows = ref.watch(settingsProvider.select((s) => s.leftHanded))
+        ? (ambient == TextDirection.ltr ? TextDirection.rtl : TextDirection.ltr)
+        : ambient;
 
     return Stack(
       children: [
@@ -195,7 +215,7 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
                         ),
                       ),
                     ),
-                    _countView(context, v),
+                    _countView(context, v, mode),
                   ],
                 ),
               ),
@@ -208,6 +228,7 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
           right: CalmSpace.s4,
           top: CalmSpace.s4,
           child: Row(
+            textDirection: rows,
             children: [
               Opacity(
                 opacity: edge,
@@ -264,22 +285,16 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
               Opacity(
                 opacity: edge,
                 child: IconButton(
-                  tooltip: _mode == CounterViewMode.ring
+                  tooltip: mode == CounterViewMode.ring
                       ? l.counterToBeads
                       : l.counterToRing,
                   icon: Icon(
-                    _mode == CounterViewMode.ring
+                    mode == CounterViewMode.ring
                         ? Icons.more_horiz
                         : Icons.radio_button_unchecked,
                     color: c.textSecondary,
                   ),
-                  onPressed: _locked
-                      ? null
-                      : () => setState(
-                          () => _mode = _mode == CounterViewMode.ring
-                              ? CounterViewMode.beads
-                              : CounterViewMode.ring,
-                        ),
+                  onPressed: _locked ? null : () => _toggleView(mode),
                 ),
               ),
             ],
@@ -292,6 +307,7 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
             right: CalmSpace.s4,
             top: CalmSpace.s4 + kCalmMinTouch + CalmSpace.s3,
             child: Row(
+              textDirection: rows,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 SessionChip(session: session),
@@ -317,6 +333,7 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
               ),
               const SizedBox(height: CalmSpace.s4),
               Row(
+                textDirection: rows,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   _EdgeButton(
@@ -349,7 +366,7 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
     );
   }
 
-  Widget _countView(BuildContext context, CounterView v) {
+  Widget _countView(BuildContext context, CounterView v, CounterViewMode mode) {
     final c = context.calm;
     final l = AppLocalizations.of(context);
     final t = v.tally;
@@ -371,7 +388,7 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
         ),
       ),
     );
-    return switch (_mode) {
+    return switch (mode) {
       CounterViewMode.ring => ProgressRing(
         progress: t.progress,
         child: Column(

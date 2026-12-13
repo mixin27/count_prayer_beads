@@ -84,7 +84,7 @@ Future<void> removeCounter(
     _toast(context, l.keepOneCounter);
     return;
   }
-  if (delete && !await _confirmDelete(context, counter.name)) return;
+  if (delete && !await confirmDeleteCounter(context, counter.name)) return;
   if (!context.mounted) return;
   await ref
       .read(counterControllerProvider.notifier)
@@ -100,7 +100,8 @@ Future<void> removeCounter(
     );
 }
 
-Future<bool> _confirmDelete(BuildContext context, String name) async {
+/// "Delete {name}?" confirmation. True when confirmed.
+Future<bool> confirmDeleteCounter(BuildContext context, String name) async {
   final l = AppLocalizations.of(context);
   final c = context.calm;
   final ok = await showDialog<bool>(

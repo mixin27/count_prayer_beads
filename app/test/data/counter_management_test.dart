@@ -110,4 +110,19 @@ void main() {
       expect(s.status, SessionStatus.finished);
     },
   );
+
+  test('archived counters list, and restore puts one at the end', () async {
+    final a = (await repo.openActive(defaultName: 'Morning')).counter.id;
+    final b = await repo.create(_draft);
+    final c = await repo.create(_draft);
+    await repo.archive(a);
+    await repo.archive(b);
+
+    final archived = await repo.watchArchived().first;
+    expect([for (final x in archived) x.id], [b, a]);
+
+    await repo.unarchive(a);
+    expect([for (final i in await list()) i.counter.id], [c, a]);
+    expect([for (final x in await repo.watchArchived().first) x.id], [b]);
+  });
 }

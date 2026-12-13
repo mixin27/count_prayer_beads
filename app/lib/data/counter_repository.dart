@@ -212,6 +212,31 @@ class CounterRepository {
         const CountersCompanion(archived: Value(true)),
       );
 
+  /// Archived counters, newest first.
+  Stream<List<Counter>> watchArchived() =>
+      (_db.select(_db.counters)
+            ..where((c) => c.archived.equals(true))
+            ..orderBy([
+              (c) => OrderingTerm(expression: c.id, mode: OrderingMode.desc),
+            ]))
+          .watch();
+
+  /// Bring an archived counter back, at the end of the list.
+  Future<void> unarchive(int id) => _db.transaction(() async {
+    final max = await _db
+        .customSelect(
+          'SELECT COALESCE(MAX(sort_order), -1) AS m FROM counters '
+          'WHERE archived = 0',
+        )
+        .getSingle();
+    await (_db.update(_db.counters)..where((c) => c.id.equals(id))).write(
+      CountersCompanion(
+        archived: const Value(false),
+        sortOrder: Value(max.read<int>('m') + 1),
+      ),
+    );
+  });
+
   /// Delete a counter with its count and daily totals. Its finished
   /// sessions stay in history without a counter.
   Future<void> delete(int id) =>
