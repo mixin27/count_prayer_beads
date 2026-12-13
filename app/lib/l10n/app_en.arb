@@ -182,5 +182,97 @@
     }
   },
   "keepOneCounter": "Keep at least one counter",
-  "previousSessionSaved": "Previous session saved"
+  "previousSessionSaved": "Previous session saved",
+  "historyStreak": "{days, plural, =1{1-day streak} other{{days}-day streak}}",
+  "@historyStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "historyBest": "Best {days, plural, =1{1 day} other{{days} days}}",
+  "@historyBest": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "historyStartAgain": "Start again today",
+  "statToday": "Today",
+  "statThisWeek": "This week",
+  "statAllTime": "All time",
+  "statBestDay": "Best day",
+  "statDayStreak": "Day streak",
+  "historySessions": "Sessions",
+  "historyEmptyTitle": "No history yet",
+  "historyEmptyBody": "Your counts will gather here, day by day.",
+  "actionStartCounting": "Start counting",
+  "dayToday": "Today",
+  "dayYesterday": "Yesterday",
+  "sessionWhen": "{day}, {time}",
+  "@sessionWhen": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionRounds": "{rounds, plural, =1{1 round} other{{rounds} rounds}}",
+  "@sessionRounds": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "removedCounter": "Removed counter",
+  "lastFourteenDays": "Last 14 days",
+  "statsSince": "since {date}",
+  "@statsSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "statsTarget": "target {target}",
+  "@statsTarget": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "noSessionsYet": "No sessions yet",
+  "calendarDayLabel": "{date}: {count}",
+  "@calendarDayLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "actionStats": "Stats",
+  "backToCounters": "Counters",
+  "chartLabel": "Last 14 days: {total} in all, today {today}",
+  "@chartLabel": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "today": {
+        "type": "int"
+      }
+    }
+  }
 }

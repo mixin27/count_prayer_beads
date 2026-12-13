@@ -43,10 +43,16 @@ class SessionRepository {
     required int countDelta,
     required int roundsDelta,
     required DateTime now,
-  }) => _db.customStatement(
+  }) => _db.customUpdate(
     'UPDATE sessions SET total_count = MAX(total_count + ?, 0), rounds = MAX(rounds + ?, 0), '
     'last_tap_at = ? WHERE id = ?',
-    [countDelta, roundsDelta, _db.typeMapping.mapToSqlVariable(now), id],
+    variables: [
+      Variable.withInt(countDelta),
+      Variable.withInt(roundsDelta),
+      Variable.withDateTime(now),
+      Variable.withInt(id),
+    ],
+    updates: {_db.sessions},
   );
 
   /// Bank the running span up to [at] and mark the session paused.

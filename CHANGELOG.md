@@ -12,6 +12,12 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Design system: `count-lg` and `stat-value` type tokens, StatTile.
 - Counters: list with live counts and today totals, New / Edit sheet (name, target 33 / 99 / 100 / 108 / custom, auto-reset, colour), hold-and-drag reorder, swipe or ⋯ to archive or delete (delete asks first; the last counter is kept). The counter name opens "Switch counter"; switching away from a running session saves it.
 - Design system: CounterCard.
+- History: current and best streak (a run ending yesterday still counts), Today / This week / All time, a month heatmap with arrows back to the first counted month, and finished sessions. Empty state with "Start counting".
+- Counter stats (⋯ → Stats): all-time total, today, best day, day streak, last 14 days as bars, and that counter's sessions.
+- Design system: StreakBadge, HistoryCalendar, DayBars, RowGroup, ValueRow, EmptyState, SectionLabel.
+
+### Fixed
+- Tap writes now notify drift watchers of `daily_totals` and `sessions`, so live views of those tables update.
 - Storage (drift / SQLite): every tap saves the count and today's total in one transaction; the last counter reopens on launch.
 - Documentation: architecture, roadmap, development guide, design system, prototype, decision records.
 - GitHub: CI (format, analyze, test, Android build), issue and pull request templates, Dependabot.

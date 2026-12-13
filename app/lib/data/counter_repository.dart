@@ -105,10 +105,17 @@ class CounterRepository {
     await _writeTally(counterId, tally, now);
     if (delta == 0) return;
     final day = dayKey(now);
-    await _db.customStatement(
+    // customUpdate (not customStatement) so watchers of daily_totals hear it.
+    await _db.customUpdate(
       'INSERT INTO daily_totals (counter_id, day, total) VALUES (?, ?, MAX(?, 0)) '
       'ON CONFLICT (counter_id, day) DO UPDATE SET total = MAX(total + ?, 0)',
-      [counterId, day, delta, delta],
+      variables: [
+        Variable.withInt(counterId),
+        Variable.withString(day),
+        Variable.withInt(delta),
+        Variable.withInt(delta),
+      ],
+      updates: {_db.dailyTotals},
     );
   });
 

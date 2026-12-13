@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'counter_repository.dart';
 import 'database.dart';
+import 'history_repository.dart';
 import 'session_repository.dart';
 
 /// Current time. Override in tests to control the clock.
@@ -23,4 +24,8 @@ final counterRepositoryProvider = Provider<CounterRepository>(
 
 final sessionRepositoryProvider = Provider<SessionRepository>(
   (ref) => SessionRepository(ref.watch(databaseProvider)),
+);
+
+final historyRepositoryProvider = Provider<HistoryRepository>(
+  (ref) => HistoryRepository(ref.watch(databaseProvider)),
 );

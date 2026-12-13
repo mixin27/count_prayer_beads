@@ -135,13 +135,14 @@ Future<bool> _confirmDelete(BuildContext context, String name) async {
   return ok ?? false;
 }
 
-enum CounterAction { edit, archive, delete }
+enum CounterAction { stats, edit, archive, delete }
 
-/// Edit / Archive / Delete sheet for one counter.
+/// Stats / Edit / Archive / Delete sheet for one counter.
 Future<CounterAction?> showCounterActions(
   BuildContext context,
   String name, {
   bool includeEdit = true,
+  bool includeStats = true,
 }) {
   return showModalBottomSheet<CounterAction>(
     context: context,
@@ -183,6 +184,12 @@ Future<CounterAction?> showCounterActions(
                   style: CalmText.title.copyWith(color: c.textPrimary),
                 ),
               ),
+              if (includeStats)
+                item(
+                  CounterAction.stats,
+                  Icons.bar_chart_rounded,
+                  l.actionStats,
+                ),
               if (includeEdit)
                 item(CounterAction.edit, Icons.edit_outlined, l.actionEdit),
               item(
