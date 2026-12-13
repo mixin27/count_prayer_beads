@@ -1,0 +1,22 @@
+{
+  "@@locale": "en",
+  "appTitle": "Count Prayer Beads",
+  "navCount": "Count",
+  "navCounters": "Counters",
+  "navHistory": "History",
+  "navSettings": "Settings",
+  "counterTapHint": "Tap anywhere to start a session",
+  "counterOfTarget": "of {target} · round {round}",
+  "@counterOfTarget": {
+    "placeholders": {
+      "target": { "type": "int" },
+      "round": { "type": "int" }
+    }
+  },
+  "counterTapLabel": "Count. Tap anywhere",
+  "menuLabel": "Menu",
+  "countersTitle": "Counters",
+  "historyTitle": "History",
+  "settingsTitle": "Settings",
+  "comingSoon": "Coming in the next build step."
+}

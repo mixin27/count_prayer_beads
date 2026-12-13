@@ -1,0 +1,339 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-13T13:30:00Z"
+ },
+ "title": "Prayer bead counter: screens and app flow",
+ "launch": {
+  "view": "canvas",
+  "page": "screens"
+ },
+ "pages": [
+  {
+   "id": "screens",
+   "name": "Screens"
+  },
+  {
+   "id": "flow",
+   "name": "App flow"
+  }
+ ],
+ "boards": {
+  "Onboarding.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Onboarding · welcome",
+   "page": "screens",
+   "is_interactive": true
+  },
+  "Onboarding2.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Onboarding · tap anywhere",
+   "page": "screens"
+  },
+  "Onboarding3.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Onboarding · first counter",
+   "page": "screens"
+  },
+  "Main.dc.html": {
+   "x": 0,
+   "y": 1224,
+   "w": 390,
+   "h": 844,
+   "title": "Counter · ring view",
+   "page": "screens",
+   "is_interactive": true
+  },
+  "CounterBeads.dc.html": {
+   "x": 470,
+   "y": 1224,
+   "w": 390,
+   "h": 844,
+   "title": "Counter · bead view",
+   "page": "screens"
+  },
+  "CounterReached.dc.html": {
+   "x": 940,
+   "y": 1224,
+   "w": 390,
+   "h": 844,
+   "title": "Counter · target reached",
+   "page": "screens"
+  },
+  "CounterLocked.dc.html": {
+   "x": 1410,
+   "y": 1224,
+   "w": 390,
+   "h": 844,
+   "title": "Counter · lock mode",
+   "page": "screens"
+  },
+  "Switcher.dc.html": {
+   "x": 1880,
+   "y": 1224,
+   "w": 390,
+   "h": 844,
+   "title": "Counter switcher",
+   "page": "screens"
+  },
+  "ResetConfirm.dc.html": {
+   "x": 2350,
+   "y": 1224,
+   "w": 390,
+   "h": 844,
+   "title": "Reset confirmation",
+   "page": "screens"
+  },
+  "SessionRunning.dc.html": {
+   "x": 0,
+   "y": 2448,
+   "w": 390,
+   "h": 844,
+   "title": "Session running",
+   "page": "screens"
+  },
+  "SessionResume.dc.html": {
+   "x": 470,
+   "y": 2448,
+   "w": 390,
+   "h": 844,
+   "title": "Continue session?",
+   "page": "screens"
+  },
+  "SessionSummary.dc.html": {
+   "x": 940,
+   "y": 2448,
+   "w": 390,
+   "h": 844,
+   "title": "Session summary",
+   "page": "screens"
+  },
+  "Routines.dc.html": {
+   "x": 1410,
+   "y": 2448,
+   "w": 390,
+   "h": 844,
+   "title": "Routines list",
+   "page": "screens"
+  },
+  "RoutineEditor.dc.html": {
+   "x": 1880,
+   "y": 2448,
+   "w": 390,
+   "h": 844,
+   "title": "Create / edit routine",
+   "page": "screens"
+  },
+  "RoutineRunning.dc.html": {
+   "x": 2350,
+   "y": 2448,
+   "w": 390,
+   "h": 844,
+   "title": "Routine running",
+   "page": "screens"
+  },
+  "RoutineStep.dc.html": {
+   "x": 2820,
+   "y": 2448,
+   "w": 390,
+   "h": 844,
+   "title": "Routine · step complete",
+   "page": "screens"
+  },
+  "RoutineSummary.dc.html": {
+   "x": 3290,
+   "y": 2448,
+   "w": 390,
+   "h": 844,
+   "title": "Routine summary",
+   "page": "screens"
+  },
+  "Counters.dc.html": {
+   "x": 0,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Counters list",
+   "page": "screens"
+  },
+  "EditCounter.dc.html": {
+   "x": 470,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Create / edit counter",
+   "page": "screens"
+  },
+  "History.dc.html": {
+   "x": 940,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "History",
+   "page": "screens"
+  },
+  "CounterStats.dc.html": {
+   "x": 1410,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Counter detail stats",
+   "page": "screens"
+  },
+  "Settings.dc.html": {
+   "x": 1880,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "Settings",
+   "page": "screens"
+  },
+  "HistoryEmpty.dc.html": {
+   "x": 2350,
+   "y": 3672,
+   "w": 390,
+   "h": 844,
+   "title": "History · empty state",
+   "page": "screens"
+  },
+  "MainLight.dc.html": {
+   "x": 0,
+   "y": 4896,
+   "w": 390,
+   "h": 844,
+   "title": "Counter · light",
+   "page": "screens"
+  },
+  "CountersLight.dc.html": {
+   "x": 470,
+   "y": 4896,
+   "w": 390,
+   "h": 844,
+   "title": "Counters · light",
+   "page": "screens"
+  },
+  "HistoryLight.dc.html": {
+   "x": 940,
+   "y": 4896,
+   "w": 390,
+   "h": 844,
+   "title": "History · light",
+   "page": "screens"
+  },
+  "SettingsLight.dc.html": {
+   "x": 1410,
+   "y": 4896,
+   "w": 390,
+   "h": 844,
+   "title": "Settings · light",
+   "page": "screens"
+  },
+  "Flow.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1744,
+   "h": 1756,
+   "title": "App flow",
+   "page": "flow"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Onboarding.dc.html",
+  "Onboarding2.dc.html",
+  "Onboarding3.dc.html",
+  "CounterBeads.dc.html",
+  "CounterReached.dc.html",
+  "CounterLocked.dc.html",
+  "Switcher.dc.html",
+  "ResetConfirm.dc.html",
+  "SessionRunning.dc.html",
+  "SessionResume.dc.html",
+  "SessionSummary.dc.html",
+  "Routines.dc.html",
+  "RoutineEditor.dc.html",
+  "RoutineRunning.dc.html",
+  "RoutineStep.dc.html",
+  "RoutineSummary.dc.html",
+  "Counters.dc.html",
+  "EditCounter.dc.html",
+  "History.dc.html",
+  "CounterStats.dc.html",
+  "Settings.dc.html",
+  "HistoryEmpty.dc.html",
+  "MainLight.dc.html",
+  "CountersLight.dc.html",
+  "HistoryLight.dc.html",
+  "SettingsLight.dc.html",
+  "Flow.dc.html"
+ ],
+ "notes": {
+  "row0": {
+   "x": 0,
+   "y": -260,
+   "text": "Onboarding",
+   "kind": "title1",
+   "maxW": 3700,
+   "page": "screens"
+  },
+  "row1": {
+   "x": 0,
+   "y": 964,
+   "text": "Counting",
+   "kind": "title1",
+   "maxW": 3700,
+   "page": "screens"
+  },
+  "row2": {
+   "x": 0,
+   "y": 2188,
+   "text": "Sessions and routines",
+   "kind": "title1",
+   "maxW": 3700,
+   "page": "screens"
+  },
+  "row3": {
+   "x": 0,
+   "y": 3412,
+   "text": "Manage and review",
+   "kind": "title1",
+   "maxW": 3700,
+   "page": "screens"
+  },
+  "row4": {
+   "x": 0,
+   "y": 4636,
+   "text": "Light theme",
+   "kind": "title1",
+   "maxW": 3700,
+   "page": "screens"
+  },
+  "tip": {
+   "x": 3800,
+   "y": 1224,
+   "w": 320,
+   "text": "Counter · ring view and Onboarding work in Play: tap to count (the first tap starts a session timer), toggle ring/beads, lock, undo. Routine running moves through its steps. A full clickable prototype of the whole app is a separate page. Every screen has a Theme tweak (dark/light).",
+   "page": "screens",
+   "fill": "teal"
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Calm",
+   "namespace": "calm",
+   "artifact": "https://claude.ai/artifact/5rwvSB41NaYzrw7FDedUYY",
+   "version": "1797168413-3ec8",
+   "copiedAt": "2026-12-13T13:27:32Z"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap");
+body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text-primary); font-feature-settings: "tnum"; -webkit-font-smoothing: antialiased; }
+.cm-row { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; padding: var(--space-4); }
+.cm-col { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); }
+.cm-caption { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-muted); }
+.cm-label { font-size: 14px; line-height: 20px; font-weight: 600; }
+/* Button */
+.cm-btn { font: inherit; font-size: 14px; font-weight: 600; height: 48px; padding: 0 var(--space-6); border-radius: var(--radius-md); border: 0; background: var(--surface-raised); color: var(--text-primary); cursor: pointer; }
+.cm-btn-primary { background: var(--accent); color: var(--on-accent); }
+.cm-btn-danger { background: transparent; color: var(--danger); }
+.cm-btn-ghost { background: transparent; color: var(--text-secondary); }
+.cm-btn:focus-visible, .cm-icon:focus-visible, .cm-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* IconButton */
+.cm-icon { width: 44px; height: 44px; border-radius: var(--radius-full); border: 0; background: transparent; color: var(--text-secondary); display: inline-grid; place-items: center; cursor: pointer; }
+.cm-icon.filled { background: var(--surface-raised); }
+.cm-icon.on { background: var(--accent-soft); color: var(--accent); }
+.cm-icon svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.cm-icon[disabled] { opacity: .35; cursor: default; }
+/* Chip */
+.cm-chip { font: inherit; font-size: 14px; font-weight: 600; height: 36px; padding: 0 var(--space-4); border-radius: var(--radius-sm); border: 1px solid var(--divider); background: transparent; color: var(--text-secondary); cursor: pointer; }
+.cm-chip.sel { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+/* Card */
+.cm-card { background: var(--surface); border-radius: var(--radius-md); padding: var(--space-4); display: flex; align-items: center; gap: var(--space-4); }
+.cm-card .dot { width: 10px; height: 10px; border-radius: var(--radius-full); background: var(--accent); flex: none; }
+.cm-card .name { font-size: 16px; font-weight: 600; }
+.cm-card .num { margin-left: auto; font-size: 28px; font-weight: 300; }
+/* Ring */
+.cm-ring { position: relative; width: 260px; height: 260px; margin: auto; cursor: pointer; user-select: none; }
+.cm-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.cm-ring .track { stroke: var(--surface-raised); }
+.cm-ring .fill { stroke: var(--accent); transition: stroke-dashoffset var(--duration-move) cubic-bezier(.2,0,0,1); }
+.cm-ring .center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.cm-ring .count { font-size: 88px; line-height: 88px; font-weight: 300; letter-spacing: -2px; transition: transform var(--duration-tick); }
+.cm-ring .count.tick { transform: scale(1.04); }
+/* Beads */
+.cm-beads { display: flex; gap: 10px; align-items: center; justify-content: center; padding: var(--space-6) var(--space-4); position: relative; cursor: pointer; }
+.cm-beads::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--divider); }
+.cm-bead { width: 26px; height: 26px; border-radius: var(--radius-full); background: var(--surface-raised); border: 2px solid var(--divider); position: relative; transition: all var(--duration-move) cubic-bezier(.2,0,0,1); }
+.cm-bead.done { background: var(--accent); border-color: var(--accent); }
+.cm-bead.current { transform: scale(1.35); background: var(--accent); border-color: var(--accent); }
+/* Sheet / dialog */
+.cm-scrim { background: var(--scrim); padding-top: 40px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; }
+.cm-sheet { background: var(--surface); border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: var(--space-6); box-shadow: var(--shadow-sheet); }
+.cm-grab { width: 36px; height: 4px; border-radius: var(--radius-full); background: var(--divider); margin: -8px auto var(--space-4); }
+.cm-dialog { background: var(--surface); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-sheet); max-width: 300px; margin: auto; }
+.cm-title { font-size: 20px; line-height: 26px; font-weight: 600; margin: 0 0 var(--space-2); }
+.cm-body { font-size: 16px; line-height: 24px; color: var(--text-secondary); margin: 0; }
+/* Toggle */
+.cm-toggle-row { display: flex; align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-4); background: var(--surface); }
+.cm-toggle-row + .cm-toggle-row { border-top: 1px solid var(--divider); }
+.cm-switch { width: 48px; height: 28px; border-radius: var(--radius-full); background: var(--surface-raised); position: relative; border: 0; cursor: pointer; transition: background var(--duration-move); }
+.cm-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--text-muted); transition: all var(--duration-move); }
+.cm-switch.on { background: var(--accent); }
+.cm-switch.on::after { left: 23px; background: var(--on-accent); }
+/* Stat / streak */
+.cm-stat { background: var(--surface); border-radius: var(--radius-md); padding: var(--space-4); min-width: 120px; }
+.cm-stat .v { font-size: 36px; line-height: 40px; font-weight: 300; }
+.cm-streak { display: inline-flex; align-items: center; gap: var(--space-2); height: 32px; padding: 0 var(--space-3); border-radius: var(--radius-full); background: var(--accent-soft); color: var(--accent); font-size: 14px; font-weight: 600; }
+.cm-streak .b { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.cm-streak.muted { background: var(--surface-raised); color: var(--text-secondary); }
+.cm-streak.muted .b { background: var(--text-muted); }
+/* Calendar */
+.cm-cal { display: grid; grid-template-columns: repeat(7, 28px); gap: 6px; }
+.cm-cal span { width: 28px; height: 28px; border-radius: var(--radius-full); background: var(--surface-raised); }
+.cm-cal .l1 { background: var(--accent-soft); }
+.cm-cal .l2 { background: var(--accent); opacity: .55; }
+.cm-cal .l3 { background: var(--accent); }
+.cm-cal .today { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+.cm-cal .wd { background: none; font-size: 11px; color: var(--text-muted); text-align: center; line-height: 28px; }
+/* Empty */
+.cm-empty { text-align: center; padding: var(--space-8) var(--space-6); display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
+.cm-empty .art { display: flex; gap: 8px; }
+.cm-empty .art i { width: 14px; height: 14px; border-radius: 50%; background: var(--divider); }
+.cm-empty .art i:nth-child(3) { background: var(--accent); }
+/* Lock */
+.cm-lock { display: inline-flex; align-items: center; gap: var(--space-2); height: 32px; padding: 0 var(--space-3); border-radius: var(--radius-full); background: var(--surface-raised); color: var(--text-secondary); font-size: 12px; font-weight: 600; }
+.cm-lock svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.cm-hold { position: relative; overflow: hidden; }

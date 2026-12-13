@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Counter, ring view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--bg); color: var(--tp); font-family: Manrope, system-ui, sans-serif; font-feature-settings: 'tnum'">
+<sc-if value="{{bloom}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: -15px; top: 190px; width: 420px; height: 420px; border-radius: 50%; background: var(--asoft); opacity: 0.9"></div>
+</sc-if>
+<button onClick="{{tap}}" aria-label="Count. Tap anywhere on the screen" style="position: absolute; left: 0; top: 112px; width: 390px; height: 580px; border: 0; padding: 0; background: transparent; color: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px">
+<sc-if value="{{isRoutine}}" hint-placeholder-val="{{ false }}">
+<span style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span aria-hidden="true" style="display: flex; gap: 6px"><sc-for list="{{stepBars}}" as="sb" hint-placeholder-count="3"><span style="{{sb.style}}"></span></sc-for></span><span style="font-size: 20px; line-height: 26px; font-weight: 600">{{stepLabel}}</span></span>
+</sc-if>
+<sc-if value="{{isRing}}" hint-placeholder-val="{{ true }}">
+<span style="position: relative; display: block; width: 280px; height: 280px">
+<svg aria-hidden="true" width="280" height="280" viewBox="0 0 280 280" style="position: absolute; left: 0; top: 0"><circle cx="140" cy="140" r="130" fill="none" stroke="var(--raised)" stroke-width="10"></circle><circle cx="140" cy="140" r="130" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="816.8" stroke-dashoffset="{{dash}}" transform="rotate(-90 140 140)"></circle></svg>
+<span style="position: absolute; left: 0; top: 0; width: 280px; height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+<span style="font-size: 96px; line-height: 96px; font-weight: 300; letter-spacing: -2px">{{count}}</span>
+<span style="font-size: 13px; line-height: 18px; font-weight: 500; color: {{capColor}}">{{caption}}</span>
+</span>
+</span>
+</sc-if>
+<sc-if value="{{isBeads}}" hint-placeholder-val="{{ false }}">
+<span style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="font-size: 96px; line-height: 96px; font-weight: 300; letter-spacing: -2px">{{count}}</span>
+<span style="font-size: 13px; line-height: 18px; font-weight: 500; color: {{capColor}}">{{caption}}</span>
+</span>
+<span aria-hidden="true" style="position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; width: 390px; height: 64px">
+<span style="position: absolute; left: 0; top: 31px; width: 390px; height: 2px; background: var(--divider)"></span>
+<sc-for list="{{beads}}" as="b" hint-placeholder-count="9"><span style="{{b.style}}"></span></sc-for>
+</span>
+</sc-if>
+<span style="font-size: 13px; line-height: 18px; font-weight: 500; color: var(--tm)">{{hint}}</span>
+</button>
+<div style="position: absolute; left: 16px; top: 52px; width: 358px; height: 44px; display: flex; align-items: center; justify-content: space-between">
+<a href="Counters.dc.html" aria-label="Menu" style="width: 44px; height: 44px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; opacity: {{edgeOp}}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="fill: none; stroke: var(--ts); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M4 7h16M4 12h16M4 17h10"/></svg></a>
+<a href="Switcher.dc.html" style="height: 44px; padding: 0 12px; border-radius: 9999px; display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 600; color: var(--ts); opacity: {{edgeOp}}">{{title}}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="fill: none; stroke: var(--ts); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="m6 9 6 6 6-6"/></svg></a>
+<button onClick="{{toggleView}}" aria-label="{{viewLabel}}" style="width: 44px; height: 44px; border-radius: 9999px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: {{edgeOp}}">
+<sc-if value="{{isRing}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="fill: none; stroke: var(--ts); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none"><circle cx="5" cy="12" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/></svg></sc-if>
+<sc-if value="{{isBeads}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="fill: none; stroke: var(--ts); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none"><circle cx="12" cy="12" r="8"/></svg></sc-if>
+</button>
+</div>
+<sc-if value="{{locked}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 95px; top: 112px; width: 200px; height: 32px; border-radius: 9999px; background: var(--raised); color: var(--ts); display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 600"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="fill: none; stroke: var(--ts); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Locked · hold to unlock</div>
+</sc-if>
+<sc-if value="{{showChip}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 16px; top: 108px; width: 358px; height: 40px; display: flex; align-items: center; justify-content: space-between">
+<span style="height: 32px; padding: 0 12px; border-radius: 9999px; background: var(--raised); color: var(--ts); display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600"><span style="width: 8px; height: 8px; border-radius: 9999px; background: var(--accent)"></span>{{timer}} · {{chipText}}</span>
+<a href="{{finishHref}}" style="height: 32px; padding: 0 14px; border-radius: 9999px; background: var(--asoft); color: var(--accent); display: flex; align-items: center; font-size: 13px; font-weight: 600">Finish</a>
+</div>
+</sc-if>
+<div style="position: absolute; left: 32px; bottom: 44px; width: 326px; height: 56px; display: flex; align-items: center; justify-content: space-between">
+<button onClick="{{undo}}" aria-label="Undo last count" style="width: 56px; height: 56px; border-radius: 9999px; border: 0; background: var(--raised); cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: {{edgeOp}}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="fill: none; stroke: var(--ts); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+<sc-if value="{{notRoutine}}" hint-placeholder-val="{{ true }}"><a href="ResetConfirm.dc.html" aria-label="Reset count" style="width: 56px; height: 56px; border-radius: 9999px; background: var(--raised); display: flex; align-items: center; justify-content: center; opacity: {{edgeOp}}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="fill: none; stroke: var(--ts); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></a></sc-if>
+<sc-if value="{{isRoutine}}" hint-placeholder-val="{{ false }}"><button onClick="{{skip}}" aria-label="Skip to the next step" style="width: 56px; height: 56px; border-radius: 9999px; border: 0; background: var(--raised); cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: {{edgeOp}}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="fill: none; stroke: var(--ts); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none"><path d="m5 5 9 7-9 7z"/><path d="M19 5v14"/></svg></button></sc-if>
+<button onClick="{{toggleLock}}" aria-label="{{lockLabel}}" style="width: 56px; height: 56px; border-radius: 9999px; border: 0; background: {{lockBg}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="fill: none; stroke: {{lockFg}}; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"view": {"editor": "enum", "options": ["ring", "beads"], "default": "ring"}, "count": {"editor": "int", "default": 21, "min": 0}, "target": {"editor": "int", "default": 33, "min": 1}, "rounds": {"editor": null}, "locked": {"editor": "boolean", "default": false}, "reached": {"editor": "boolean", "default": false}, "session": {"editor": "boolean", "default": false}, "routine": {"editor": "boolean", "default": false}, "step": {"editor": "int", "default": 1, "min": 1, "max": 3}, "elapsed": {"editor": null}, "theme": {"editor": "enum", "options": ["dark", "light"], "default": "dark"}, "$preview": {"width": 390, "height": 844}}'>
+const T={dark:{bg:'#0f1312',surface:'#161b1a',raised:'#1f2524',divider:'#2a3130',tp:'#ecefed',ts:'#a9b2af',tm:'#7d8784',accent:'#8fbfae',asoft:'#1f3530',onacc:'#0f1312',success:'#a6cf9c',danger:'#e59a8f',scrim:'rgba(0,0,0,0.6)'},light:{bg:'#f6f5f1',surface:'#ffffff',raised:'#efeee9',divider:'#e2e0d9',tp:'#1b201f',ts:'#4d5654',tm:'#646d6a',accent:'#3f7a68',asoft:'#dcebe5',onacc:'#ffffff',success:'#3d7a45',danger:'#b4473a',scrim:'rgba(27,32,31,0.4)'}};
+function themeVars(name){const t=T[name]||T.dark;return Object.keys(t).map(function(k){return '--'+k+':'+t[k]}).join(';');}
+const STEPS=[{label:'Breathe',target:33},{label:'Gratitude',target:33},{label:'Peace',target:34}];
+function mmss(ms){const t=Math.floor(ms/1000);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { count: null, rounds: null, view: null, locked: null, reached: null, startAt: null, step: null }; }
+componentDidMount(){ this.iv = setInterval(() => { if (this.state.startAt) this.forceUpdate(); }, 1000); }
+componentWillUnmount(){ clearInterval(this.iv); }
+get s(){ const p=this.props, st=this.state; const routine = p.routine ?? false; return {
+  routine: routine, step: st.step ?? ((p.step ?? 1) - 1),
+  count: st.count ?? (p.count ?? 21), rounds: st.rounds ?? (p.rounds ?? 1),
+  session: routine || (p.session ?? false) || st.startAt !== null,
+  view: st.view ?? (p.view ?? 'ring'), locked: st.locked ?? (p.locked ?? false), reached: st.reached ?? (p.reached ?? false) }; }
+renderVals() {
+  const s=this.s, R=s.routine, st=STEPS[s.step] || STEPS[0];
+  const target = R ? st.target : (this.props.target ?? 33);
+  const next = R ? STEPS[s.step+1] : null;
+  const frac = Math.min(s.count/target, 1);
+  const beads=[]; for (let i=-4;i<=4;i++){ const k=s.count+i; const done=i<0, cur=i===0;
+    const size=cur?34:24; beads.push({ style: 'position: relative; width: '+size+'px; height: '+size+'px; border-radius: 9999px; box-sizing: border-box; border: 2px solid '+((done||cur)?'var(--accent)':'var(--divider)')+'; background: '+((done||cur)?'var(--accent)':'var(--raised)')+'; visibility: '+(k<1||k>target?'hidden':'visible') }); }
+  let caption;
+  if (R) caption = s.reached ? (next ? 'Step complete · next: '+next.label : 'Routine complete · tap Finish') : 'of '+target+(next ? ' · next: '+next.label+' '+next.target : ' · last step');
+  else caption = s.reached ? 'Round complete · '+s.rounds+' rounds' : 'of '+target+' · round '+s.rounds;
+  const timer = this.state.startAt ? mmss(Date.now()-this.state.startAt) : (this.props.elapsed ?? '03:12');
+  return {
+    vars: themeVars(this.props.theme ?? 'dark'), count: s.count, dash: (816.8*(1-frac)).toFixed(1),
+    caption: caption, capColor: s.reached ? 'var(--success)' : 'var(--tm)',
+    hint: s.locked ? 'Locked · taps still count' : (s.session ? 'Tap anywhere to count' : 'Tap anywhere to start a session'),
+    title: R ? 'Evening routine' : 'Morning remembrance',
+    isRoutine: R, notRoutine: !R, stepLabel: st.label,
+    stepBars: STEPS.map(function(x,i){ return { style: 'width: 26px; height: 6px; border-radius: 9999px; background: '+(i<=s.step?'var(--accent)':'var(--divider)')+'; opacity: '+(i===s.step?'0.55':'1') }; }),
+    showChip: s.session && !s.locked, timer: timer, chipText: R ? 'step '+(s.step+1)+' of 3' : 'session',
+    finishHref: R ? 'RoutineSummary.dc.html' : 'SessionSummary.dc.html',
+    isRing: s.view==='ring', isBeads: s.view==='beads', beads: beads, bloom: s.reached, locked: s.locked,
+    edgeOp: s.locked ? '0.35' : '1', lockBg: s.locked ? 'var(--asoft)' : 'var(--raised)', lockFg: s.locked ? 'var(--accent)' : 'var(--ts)',
+    viewLabel: s.view==='ring' ? 'Switch to bead view' : 'Switch to ring view', lockLabel: s.locked ? 'Unlock controls' : 'Lock controls',
+    tap: () => { const c=this.s; const extra = c.session ? {} : { startAt: Date.now() };
+      if (c.routine) {
+        if (c.reached) { if (c.step < 2) this.setState({ step: c.step+1, count: 1, reached: false }); return; }
+        const n=c.count+1; if (n>=target) this.setState({ count: target, reached: true, rounds: c.rounds+1 }); else this.setState({ count: n });
+        return; }
+      if (c.reached) { this.setState(Object.assign({ count: 1, reached: false }, extra)); return; }
+      const n=c.count+1; if (n>=target) this.setState(Object.assign({ count: target, reached: true, rounds: c.rounds+1 }, extra)); else this.setState(Object.assign({ count: n }, extra)); },
+    undo: () => { const c=this.s; if (!c.locked) this.setState({ count: Math.max(0, c.count-1), reached: false }); },
+    skip: () => { const c=this.s; if (!c.locked && c.step < 2) this.setState({ step: c.step+1, count: 0, reached: false }); },
+    toggleView: () => { const c=this.s; if (!c.locked) this.setState({ view: c.view==='ring'?'beads':'ring' }); },
+    toggleLock: () => this.setState({ locked: !this.s.locked })
+  };
+}
+}
+</script>
+</body>
+</html>

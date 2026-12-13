@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Routine summary</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--bg); color: var(--tp); font-family: Manrope, system-ui, sans-serif; font-feature-settings: 'tnum'">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px"><dc-import name="Main" routine="{{ true }}" step="{{ 3 }}" count="{{ 34 }}" reached="{{ true }}" elapsed="12:48" theme="{{theme}}" hint-size="390px,844px"></dc-import></div>
+<div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: var(--scrim)"></div>
+<div role="dialog" aria-label="Routine summary" style="position: absolute; left: 0; bottom: 0; width: 390px; box-sizing: border-box; padding: 16px 24px 40px; background: var(--surface); border-radius: 28px 28px 0 0; display: flex; flex-direction: column; gap: 14px"><div aria-hidden="true" style="width: 36px; height: 4px; border-radius: 9999px; background: var(--divider); align-self: center"></div>
+<span style="align-self: center; height: 32px; padding: 0 12px; border-radius: 9999px; background: var(--asoft); color: var(--accent); display: flex; align-items: center; font-size: 14px; font-weight: 600">Routine complete</span>
+<h2 style="margin: 0; text-align: center; font-size: 20px; line-height: 26px; font-weight: 600">Evening routine</h2>
+<div style="text-align: center"><div style="font-size: 64px; line-height: 68px; font-weight: 300">100</div><div style="font-size: 13px; color: var(--tm)">counted</div></div>
+<div style="display: flex; gap: 10px"><div style="flex: 1; box-sizing: border-box; padding: 14px 16px; border-radius: 16px; background: var(--raised); display: flex; flex-direction: column; gap: 2px"><span style="font-size: 26px; line-height: 32px; font-weight: 300">12:48</span><span style="font-size: 12px; line-height: 16px; font-weight: 500; color: var(--tm)">Active time</span></div><div style="flex: 1; box-sizing: border-box; padding: 14px 16px; border-radius: 16px; background: var(--raised); display: flex; flex-direction: column; gap: 2px"><span style="font-size: 26px; line-height: 32px; font-weight: 300">3 of 3</span><span style="font-size: 12px; line-height: 16px; font-weight: 500; color: var(--tm)">Steps done</span></div></div>
+<div style="border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; gap: 1px; background: var(--divider)"><div style="height: 52px; box-sizing: border-box; padding: 0 16px; background: var(--raised); display: flex; align-items: center; justify-content: space-between"><span style="display: flex; flex-direction: column"><span style="font-size: 16px; line-height: 22px">Breathe</span><span style="font-size: 12px; line-height: 16px; color: var(--tm)">target 33</span></span><span style="font-size: 20px; font-weight: 300; color: var(--success)">33</span></div><div style="height: 52px; box-sizing: border-box; padding: 0 16px; background: var(--raised); display: flex; align-items: center; justify-content: space-between"><span style="display: flex; flex-direction: column"><span style="font-size: 16px; line-height: 22px">Gratitude</span><span style="font-size: 12px; line-height: 16px; color: var(--tm)">target 33</span></span><span style="font-size: 20px; font-weight: 300; color: var(--success)">33</span></div><div style="height: 52px; box-sizing: border-box; padding: 0 16px; background: var(--raised); display: flex; align-items: center; justify-content: space-between"><span style="display: flex; flex-direction: column"><span style="font-size: 16px; line-height: 22px">Peace</span><span style="font-size: 12px; line-height: 16px; color: var(--tm)">target 34</span></span><span style="font-size: 20px; font-weight: 300; color: var(--success)">34</span></div></div>
+<div style="display: flex; gap: 12px; margin-top: 4px"><a href="History.dc.html" style="flex: 1; height: 48px; border-radius: 16px; background: var(--raised); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600">View history</a><a href="Main.dc.html" style="flex: 1; height: 48px; border-radius: 16px; background: var(--accent); color: var(--onacc); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600">Done</a></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["dark", "light"], "default": "dark"}, "$preview": {"width": 390, "height": 844}}'>
+const T={dark:{bg:'#0f1312',surface:'#161b1a',raised:'#1f2524',divider:'#2a3130',tp:'#ecefed',ts:'#a9b2af',tm:'#7d8784',accent:'#8fbfae',asoft:'#1f3530',onacc:'#0f1312',success:'#a6cf9c',danger:'#e59a8f',scrim:'rgba(0,0,0,0.6)'},light:{bg:'#f6f5f1',surface:'#ffffff',raised:'#efeee9',divider:'#e2e0d9',tp:'#1b201f',ts:'#4d5654',tm:'#646d6a',accent:'#3f7a68',asoft:'#dcebe5',onacc:'#ffffff',success:'#3d7a45',danger:'#b4473a',scrim:'rgba(27,32,31,0.4)'}};
+function themeVars(name){const t=T[name]||T.dark;return Object.keys(t).map(function(k){return '--'+k+':'+t[k]}).join(';');}
+class Component extends DCLogic {
+renderVals() { const t=this.props.theme ?? 'dark'; return { vars: themeVars(t), theme: t }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calm</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--text-primary); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .accent { fill:var(--accent); }
+  .soft { fill:var(--accent-soft); }
+  .raised { fill:var(--surface-raised); }
+  .deep { fill:var(--text-primary); }
+  .blk { rx:var(--radius-lg); }
+  .bead { fill:var(--accent); }
+  .bead.off { fill:var(--divider); }
+  .bead.cut { fill:var(--bg); }
+  .string { stroke:var(--divider); stroke-width:2; fill:none; }
+  .words { position:absolute; left:var(--space-6); bottom:var(--space-6); max-width:440px; }
+  .name { margin:0; font-size:120px; line-height:.9; font-weight:300; letter-spacing:-.03em; }
+  .tag { margin:var(--space-2) 0 0 6px; font-size:14px; line-height:20px; color:var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      accent 168×216 slab bled off the top (the one hue, largest) · accent-soft 144×144 · surface-raised 120×96 · text-primary 48×48 disc (the deep ink, small) — about 30% of 960×288
+  arrangement one tall slab with satellites, bottoms on one line space-6 above the edge, space-4 gutters
+  pattern     beads on a string, from "The bead is the system's motif: circles and pills recur everywhere": radius-full discs on a divider string, three cut out of the slab in bg
+  scales      sides in space-6 multiples; gutters space-4; bead pitch space-8; slab corners radius-lg; beads radius-full
+-->
+<rect class="accent blk" x="24" y="-28" width="168" height="216" rx="28"/>
+<rect class="soft blk" x="208" y="120" width="144" height="144" rx="28"/>
+<rect class="raised blk" x="368" y="168" width="120" height="96" rx="28"/>
+<circle class="deep" cx="392" cy="120" r="24"/>
+<path class="string" d="M24 236 Q 200 300 480 220"/>
+<circle class="bead cut" cx="60" cy="140" r="9"/>
+<circle class="bead cut" cx="92" cy="140" r="9"/>
+<circle class="bead cut" cx="124" cy="140" r="9"/>
+<circle class="bead" cx="40" cy="242" r="9"/>
+<circle class="bead" cx="72" cy="252" r="9"/>
+<circle class="bead" cx="104" cy="259" r="9"/>
+<circle class="bead" cx="136" cy="264" r="11"/>
+<circle class="bead off" cx="168" cy="266" r="9"/>
+<circle class="bead off" cx="200" cy="267" r="9"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Calm</h1>
+<p class="tag">One hue, big numbers, feedback you can feel.</p>
+</div>
+</div>
+</body>
+</html>

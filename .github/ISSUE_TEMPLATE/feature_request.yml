@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest an idea
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would this help you do?
+      description: The situation or need, in your words.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: How you imagine it working. Sketches welcome.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Counter, Sessions, Routines, Counters list, History, Settings, Widgets / watch, Other]

@@ -1,0 +1,7 @@
+# macOS / editors (the Flutter app has its own app/.gitignore)
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml
+*.swp

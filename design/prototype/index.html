@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prayer bead counter prototype</title>
+<meta name="claude:search" content="A clickable phone prototype of a calm, dark-first prayer bead counter app. Tap the screen to count, run timed counting sessions and multi-step routines, pause and resume, and browse counters, history and settings. A screen map beside the phone jumps to every screen and plays guided flows, like a Figma prototype or a tasbih, mala or rosary counter app mock-up.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--page:light-dark(#e8e6e0,#090c0b);--pink:light-dark(#1b201f,#ecefed);--pmuted:light-dark(#4d5654,#a9b2af);--pcard:light-dark(#f6f5f1,#141918);--pline:light-dark(#d6d3cb,#262d2c);--pacc:light-dark(#3f7a68,#8fbfae);--pasoft:light-dark(#dcebe5,#1f3530)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--pink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;font-feature-settings:"tnum"}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--pacc);outline-offset:2px}
+.wrap{display:flex;flex-wrap:wrap;gap:32px;justify-content:center;align-items:flex-start;padding:24px 16px 48px;max-width:1240px;margin:0 auto}
+.stage{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:12px}
+.panel{flex:1 1 380px;max-width:560px;display:flex;flex-direction:column;gap:20px}
+.panel h1{font-size:34px;line-height:1.05;margin:0;font-weight:600}
+.panel p{margin:0;color:var(--pmuted)}
+.box{background:var(--pcard);border:1px solid var(--pline);border-radius:20px;padding:18px}
+.box h2{margin:0 0 12px;font-size:17px;font-weight:600}
+.map{display:flex;flex-direction:column;gap:14px}
+.grp b{display:block;font-size:13px;font-weight:600;color:var(--pmuted);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:36px;padding:0 12px;border-radius:9999px;border:1px solid var(--pline);background:transparent;font-size:14px;font-weight:500}
+.chips button.on{background:var(--pasoft);border-color:var(--pacc);color:var(--pacc);font-weight:600}
+.flows{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.flows li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--pline)}
+.flows li:first-child{border-top:0;padding-top:0}
+.flows span{font-size:15px}.flows small{display:block;color:var(--pmuted);font-size:13px;line-height:1.4}
+.btn{min-height:44px;padding:0 16px;border-radius:14px;border:0;background:var(--pacc);color:light-dark(#fff,#0f1312);font-weight:600;font-size:14px;flex:none}
+.btn.ghost{background:transparent;border:1px solid var(--pline);color:var(--pink)}
+.log{font-size:14px;color:var(--pmuted);min-height:22px}
+.log b{color:var(--pink);font-weight:600}
+.sim{display:flex;gap:8px;flex-wrap:wrap}
+.cur{font-size:13px;color:var(--pmuted)}
+
+/* phone */
+.phone-box{position:relative}
+.phone{width:414px;height:868px;border-radius:56px;padding:12px;background:#050606;box-shadow:0 30px 60px rgba(0,0,0,.35);transform-origin:top left}
+.app{--bg:#0f1312;--sf:#161b1a;--rs:#1f2524;--dv:#2a3130;--tp:#ecefed;--ts:#a9b2af;--tm:#7d8784;--ac:#8fbfae;--as:#1f3530;--oa:#0f1312;--ok:#a6cf9c;--dn:#e59a8f;--sc:rgba(0,0,0,.6);
+ position:relative;width:390px;height:844px;border-radius:44px;overflow:hidden;background:var(--bg);color:var(--tp);user-select:none;-webkit-tap-highlight-color:transparent}
+.app.light{--bg:#f6f5f1;--sf:#fff;--rs:#efeee9;--dv:#e2e0d9;--tp:#1b201f;--ts:#4d5654;--tm:#646d6a;--ac:#3f7a68;--as:#dcebe5;--oa:#fff;--ok:#3d7a45;--dn:#b4473a;--sc:rgba(27,32,31,.4)}
+.app svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.scr{position:absolute;inset:0;padding:56px 16px 0}
+.top{display:flex;align-items:center;justify-content:space-between;height:44px}
+.ib{width:44px;height:44px;border-radius:9999px;border:0;background:transparent;color:var(--ts);display:grid;place-items:center}
+.ib.f{background:var(--rs);width:56px;height:56px}
+.ib.on{background:var(--as);color:var(--ac)}
+.ib:disabled,.dis{opacity:.35;pointer-events:none}
+.name{height:44px;padding:0 12px;border-radius:9999px;border:0;background:transparent;color:var(--ts);font-weight:600;font-size:16px;display:flex;align-items:center;gap:6px}
+.tapz{position:absolute;left:0;right:0;top:150px;bottom:130px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:var(--tp);padding:0}
+.ring{position:relative;width:272px;height:272px}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring .fill{transition:stroke-dashoffset .24s cubic-bezier(.2,0,0,1)}
+.ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.num{font-size:96px;line-height:96px;font-weight:300;letter-spacing:-2px;transition:transform .12s}
+.num.tick{transform:scale(1.04)}
+.cap{font-size:13px;font-weight:500;color:var(--tm)}
+.cap.ok{color:var(--ok)}
+.hint{font-size:13px;font-weight:500;color:var(--tm)}
+.bloom{position:absolute;left:-20px;top:170px;width:430px;height:430px;border-radius:50%;background:var(--as);animation:bl .6s ease-out}
+@keyframes bl{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.beads{position:relative;display:flex;gap:12px;align-items:center;justify-content:center;width:390px;height:60px}
+.beads:before{content:"";position:absolute;left:0;right:0;top:29px;height:2px;background:var(--dv)}
+.bd{position:relative;width:24px;height:24px;border-radius:50%;border:2px solid var(--dv);background:var(--rs);transition:all .24s}
+.bd.d,.bd.c{background:var(--ac);border-color:var(--ac)}.bd.c{width:34px;height:34px}.bd.h{visibility:hidden}
+.bottom{position:absolute;left:32px;right:32px;bottom:44px;display:flex;justify-content:space-between;align-items:center}
+.sess{position:absolute;left:16px;right:16px;top:104px;height:40px;display:flex;align-items:center;justify-content:space-between}
+.chip{height:32px;padding:0 12px;border-radius:9999px;background:var(--rs);color:var(--ts);display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.dot.p{background:var(--tm)}
+.fin{height:32px;padding:0 14px;border-radius:9999px;border:0;background:var(--as);color:var(--ac);font-size:13px;font-weight:600}
+.steps{display:flex;gap:6px;justify-content:center}
+.steps i{height:6px;width:26px;border-radius:9999px;background:var(--dv)}
+.steps i.d{background:var(--ac)}.steps i.c{background:var(--ac);opacity:.55}
+.lbl{font-size:20px;font-weight:600;color:var(--tp)}
+.lockp{position:absolute;left:50%;top:112px;transform:translateX(-50%);height:32px;padding:0 12px;border-radius:9999px;background:var(--rs);color:var(--ts);display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;white-space:nowrap}
+h3{margin:0;font-size:28px;line-height:34px;font-weight:600}
+h4{margin:0;font-size:20px;line-height:26px;font-weight:600}
+.hdr{display:flex;align-items:center;justify-content:space-between;height:44px;margin-bottom:16px}
+.pill{height:40px;padding:0 14px;border-radius:9999px;border:0;background:var(--as);color:var(--ac);display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.seg{display:flex;padding:3px;border-radius:9999px;background:var(--rs);margin-bottom:14px}
+.seg button{flex:1;height:34px;border:0;border-radius:9999px;background:transparent;color:var(--ts);font-size:14px;font-weight:600}
+.seg button.on{background:var(--sf);color:var(--tp)}
+.seg.sm{margin:0}.seg.sm button{flex:none;height:28px;padding:0 12px;font-size:12px}.seg.sm button.on{background:var(--ac);color:var(--oa)}
+.list{display:flex;flex-direction:column;gap:10px}
+.card{min-height:72px;padding:0 8px 0 16px;border-radius:16px;background:var(--sf);display:flex;align-items:center;gap:14px;border:0;width:100%;text-align:left;color:var(--tp)}
+.card .cd{width:10px;height:10px;border-radius:50%;flex:none}
+.card .tx{flex:1;display:flex;flex-direction:column;gap:2px;padding:12px 0}
+.card .tx b{font-size:16px;font-weight:600;line-height:22px}
+.card .tx small{font-size:12px;line-height:16px;font-weight:500;color:var(--tm)}
+.card .n{font-size:26px;font-weight:300}
+.card .go{width:40px;height:40px;border-radius:9999px;border:0;background:var(--as);color:var(--ac);display:grid;place-items:center;flex:none}
+.note{margin:6px 0 0;text-align:center;font-size:12px;color:var(--tm)}
+.nav{position:absolute;left:0;right:0;bottom:0;height:84px;padding:8px 8px 24px;background:var(--sf);border-top:1px solid var(--dv);display:flex;justify-content:space-around}
+.nav button{width:80px;border:0;background:transparent;color:var(--tm);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:600}
+.nav button.on{color:var(--ac)}
+.body{position:absolute;left:16px;right:16px;top:116px;bottom:96px;overflow-y:auto;scrollbar-width:none}
+.body.full{bottom:24px}
+.stats{display:flex;gap:12px}
+.st{flex:1;padding:14px;border-radius:16px;background:var(--sf);display:flex;flex-direction:column}
+.st b{font-size:26px;line-height:32px;font-weight:300}.st small{font-size:12px;color:var(--tm);font-weight:500}
+.streak{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sbadge{height:32px;padding:0 12px;border-radius:9999px;background:var(--as);color:var(--ac);display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.sec{font-size:14px;font-weight:600;margin:18px 0 8px}
+.cal{display:grid;grid-template-columns:repeat(7,32px);justify-content:space-between;row-gap:8px}
+.cal span{width:32px;height:32px;border-radius:50%;background:var(--rs)}
+.cal .w{background:none;text-align:center;font-size:11px;line-height:32px;color:var(--tm)}
+.cal .l1{background:var(--as)}.cal .l2{background:color-mix(in srgb,var(--ac) 55%,var(--bg))}.cal .l3{background:var(--ac)}
+.cal .t{outline:2px solid var(--tp);outline-offset:2px}.cal .f{opacity:.4}.cal .x{background:none}
+.rows{border-radius:16px;overflow:hidden;display:flex;flex-direction:column;gap:1px;background:var(--dv)}
+.row{min-height:56px;padding:8px 16px;background:var(--sf);display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;width:100%;text-align:left;color:var(--tp)}
+.row .tx{display:flex;flex-direction:column}.row .tx span{font-size:16px;line-height:22px}.row .tx small{font-size:12px;color:var(--tm)}
+.row .v{font-size:20px;font-weight:300}
+.gt{font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--tm);margin:16px 0 8px}
+.sw{position:relative;width:48px;height:28px;border-radius:9999px;background:var(--rs);border:0;flex:none;padding:0}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--tm);transition:left .2s}
+.sw.on{background:var(--ac)}.sw.on:after{left:23px;background:var(--oa)}
+.bars{height:110px;display:flex;align-items:flex-end;gap:6px}
+.bars i{flex:1;border-radius:4px;background:var(--rs)}.bars i.t{background:var(--ac)}
+/* overlays */
+.scrim{position:absolute;inset:0;background:var(--sc);animation:fd .2s}
+@keyframes fd{from{opacity:0}}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92%;overflow-y:auto;padding:16px 24px 36px;background:var(--sf);border-radius:28px 28px 0 0;display:flex;flex-direction:column;gap:14px;animation:up .24s cubic-bezier(.2,0,0,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.grab{width:36px;height:4px;border-radius:9999px;background:var(--dv);align-self:center}
+.dlg{position:absolute;left:32px;right:32px;top:290px;padding:24px;background:var(--sf);border-radius:28px;display:flex;flex-direction:column;gap:8px}
+.dlg p,.sheet p{margin:0;color:var(--ts);font-size:16px;line-height:24px}
+.acts{display:flex;gap:10px;margin-top:6px}
+.b{flex:1;height:48px;border-radius:16px;border:0;background:var(--rs);color:var(--tp);font-size:14px;font-weight:600}
+.b.p{background:var(--ac);color:var(--oa)}.b.g{background:transparent;color:var(--ts);flex:none;padding:0 16px}.b.d{background:transparent;color:var(--dn);flex:none;padding:0 16px}
+.fld{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:var(--ts)}
+.fld input{height:48px;padding:0 16px;border-radius:16px;border:1px solid var(--dv);background:var(--rs);color:var(--tp);font-size:16px;font-weight:400;user-select:text}
+.tchips{display:flex;gap:8px;flex-wrap:wrap}
+.tchips button{height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--dv);background:transparent;color:var(--ts);font-size:14px;font-weight:600}
+.tchips button.on{background:var(--as);border-color:var(--ac);color:var(--ac)}
+.colors{display:flex;gap:14px;padding-left:4px}
+.colors button{width:32px;height:32px;border-radius:50%;border:0}
+.colors button.on{outline:2px solid var(--tp);outline-offset:3px}
+.stepr{display:flex;gap:8px;align-items:center}
+.stepr input{flex:1;height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--dv);background:var(--rs);color:var(--tp);font-size:15px;user-select:text}
+.stepr input.t{flex:0 0 72px;text-align:center}
+.big{font-size:64px;line-height:68px;font-weight:300;text-align:center}
+.sum{display:flex;gap:12px}
+.bg{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#a9b2af;text-align:center;padding:32px}
+.bg .clock{font-size:72px;font-weight:200;color:#ecefed}
+.toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);padding:10px 16px;border-radius:9999px;background:var(--tp);color:var(--bg);font-size:13px;font-weight:600;white-space:nowrap;animation:fd .2s}
+.onb{position:absolute;inset:0;padding:60px 24px 48px;display:flex;flex-direction:column}
+.onb .art{flex:1;display:flex;align-items:center;justify-content:center;gap:16px}
+.onb h3{font-size:32px;line-height:38px}
+.odots{display:flex;gap:6px}.odots i{width:8px;height:8px;border-radius:9999px;background:var(--dv)}.odots i.on{width:24px;background:var(--ac)}
+.empty{text-align:center;padding:60px 16px;display:flex;flex-direction:column;align-items:center;gap:12px}
+@media (max-width:480px){.wrap{padding:16px 8px 40px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage">
+    <div class="phone-box" id="pbox"><div class="phone" id="phone"><div class="app" id="app"></div></div></div>
+    <div class="log" id="log" aria-live="polite">Tap the counter screen to count.</div>
+  </div>
+  <div class="panel">
+    <div>
+      <h1>Prayer bead counter, clickable prototype</h1>
+      <p style="margin-top:10px">Every screen of the app in the Calm design system. Use the phone like the real app, or jump anywhere from the screen map. Data is sample data and resets on reload.</p>
+    </div>
+    <div class="box">
+      <h2>Flows to try</h2>
+      <ul class="flows" id="flows"></ul>
+    </div>
+    <div class="box">
+      <h2>Simulate</h2>
+      <div class="sim">
+        <button class="btn ghost" id="simLeave">Leave the app (call, lock)</button>
+        <button class="btn ghost" id="simReturn">Return to the app</button>
+      </div>
+      <p class="cur" style="margin-top:10px">Leaving auto-pauses a running session. Returning asks “Continue session?”.</p>
+    </div>
+    <div class="box">
+      <h2>Screen map</h2>
+      <div class="map" id="map"></div>
+      <p class="cur" id="cur" style="margin-top:12px"></p>
+    </div>
+  </div>
+</div>
+<script>
+{
+const IC={menu:'<path d="M4 7h16M4 12h16M4 17h10"/>',chev:'<path d="m6 9 6 6 6-6"/>',right:'<path d="m9 6 6 6-6 6"/>',back:'<path d="m15 6-6 6 6 6"/>',undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',reset:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',beads:'<circle cx="5" cy="12" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/>',ring:'<circle cx="12" cy="12" r="8"/>',count:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/>',list:'<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',plus:'<path d="M12 5v14M5 12h14"/>',play:'<path d="M8 5v14l11-7z"/>',skip:'<path d="m5 5 9 7-9 7z"/><path d="M19 5v14"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',stats:'<path d="M5 20V10M12 20V4M19 20v-7"/>',tap:'<path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a5 5 0 0 1-4-2l-2-3a2 2 0 0 1 3-2l1 1"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'};
+const ic=(n,s=22)=>`<svg class="i" aria-hidden="true" viewBox="0 0 24 24" style="width:${s}px;height:${s}px">${IC[n]}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS=['var(--ac)','#c8b48a','#8aa0b8','#c49a9a','#a3a39a'];
+const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const nf=n=>n.toLocaleString('en-US');
+
+function fresh(){return{
+  screen:'counter',tab:'counters',overlay:null,theme:'dark',view:'ring',locked:false,reached:false,leftApp:false,
+  haptics:'Light',sound:false,awake:true,lefty:false,onbStep:1,
+  counters:[
+    {id:1,name:'Morning remembrance',target:33,color:0,count:21,rounds:1,today:87,total:4210,auto:true},
+    {id:2,name:'Evening mantra',target:108,color:1,count:0,rounds:2,today:216,total:18240,auto:true},
+    {id:3,name:'Gratitude',target:100,color:2,count:12,rounds:0,today:12,total:930,auto:true},
+    {id:4,name:'Daily count',target:99,color:3,count:0,rounds:0,today:0,total:0,auto:true}],
+  activeId:1,
+  routines:[
+    {id:1,name:'Evening routine',steps:[{label:'Breathe',target:33},{label:'Gratitude',target:33},{label:'Peace',target:34}]},
+    {id:2,name:'Short pause',steps:[{label:'Stillness',target:11},{label:'Thanks',target:11}]}],
+  session:null,
+  history:[
+    {when:'Today, 6:10',label:'Evening mantra',count:108,rounds:1,ms:660000,kind:'counter'},
+    {when:'Yesterday, 21:05',label:'Evening routine',count:100,rounds:3,ms:780000,kind:'routine'},
+    {when:'Yesterday, 7:30',label:'Morning remembrance',count:99,rounds:3,ms:540000,kind:'counter'}],
+  summary:null,draft:null,rdraft:null,statsId:2,emptyHistory:false,toast:null};}
+let S=fresh();
+const app=document.getElementById('app'),logEl=document.getElementById('log');
+const C=()=>S.counters.find(c=>c.id===S.activeId);
+let toastT;
+function log(h){logEl.innerHTML=h}
+function toast(t){S.toast=t;clearTimeout(toastT);toastT=setTimeout(()=>{S.toast=null;render()},1800)}
+function buzz(kind){const p={tick:[8],undo:[6,80,6],goal:[20,120,40],reset:[40],step:[15,90,15,90,30],lock:[5]}[kind];try{if(S.haptics!=='Off'&&navigator.vibrate)navigator.vibrate(p)}catch(e){}
+  log('Haptic: <b>'+({tick:'light tick',undo:'soft double tick',goal:'target reached pulse',reset:'heavy thud',step:'step complete pattern',lock:'selection click'}[kind])+'</b>'+(S.haptics==='Off'?' (off in Settings)':''));}
+
+/* ---------- sessions ---------- */
+function sessMs(s){return s.activeMs+(s.paused?0:Date.now()-s.resumedAt)}
+function startSession(kind,extra){S.session=Object.assign({kind,start:Date.now(),resumedAt:Date.now(),activeMs:0,paused:false,count:0,rounds:0},extra);}
+function ensureSession(){if(!S.session)startSession('counter',{counterId:S.activeId});}
+function pause(){const s=S.session;if(s&&!s.paused){s.activeMs=sessMs(s);s.paused=true}}
+function resume(){const s=S.session;if(s&&s.paused){s.paused=false;s.resumedAt=Date.now()}}
+function finish(){const s=S.session;if(!s)return;pause();
+  let label,steps=null;
+  if(s.kind==='routine'){const r=S.routines.find(r=>r.id===s.routineId);label=r.name;steps=r.steps.map((st,i)=>({label:st.label,target:st.target,count:s.stepCounts[i]}))}
+  else label=S.counters.find(c=>c.id===s.counterId).name;
+  const c=s.kind==='counter'?S.counters.find(c=>c.id===s.counterId):null;
+  S.summary={label,count:s.count,rounds:s.rounds,ms:s.activeMs,steps,kind:s.kind,dayTotal:c?c.today:null,complete:s.complete};
+  if(s.count>0)S.history.unshift({when:'Today, now',label,count:s.count,rounds:s.rounds,ms:s.activeMs,kind:s.kind});
+  S.session=null;S.reached=false;S.overlay='summary';}
+
+function tap(){
+  if(S.overlay||S.leftApp)return;
+  const s=S.session;
+  if(s&&s.kind==='routine'){routineTap();return}
+  const c=C();
+  if(!s){startSession('counter',{counterId:c.id});log('Session started on the first tap. Timer is running.')}
+  if(S.reached){S.reached=false;c.count=0}
+  c.count++;c.today++;c.total++;S.session.count++;
+  if(c.count>=c.target){S.reached=true;c.rounds++;S.session.rounds++;buzz('goal')}else buzz('tick');
+  render(true);
+}
+function routineTap(){
+  const s=S.session,r=S.routines.find(r=>r.id===s.routineId),st=r.steps[s.step];
+  if(s.advancing)return;
+  s.stepCounts[s.step]++;s.count++;
+  if(s.stepCounts[s.step]>=st.target){
+    s.rounds++;S.reached=true;
+    if(s.step===r.steps.length-1){buzz('goal');s.complete=true;s.advancing=true;render(true);setTimeout(()=>{s.advancing=false;finish();render()},700);return}
+    buzz('step');s.advancing=true;render(true);
+    setTimeout(()=>{s.advancing=false;s.step++;S.reached=false;render()},700);return;
+  }
+  buzz('tick');render(true);
+}
+function startRoutine(id){if(S.session)finish(),S.overlay=null;const r=S.routines.find(r=>r.id===id);startSession('routine',{routineId:id,step:0,stepCounts:r.steps.map(()=>0)});S.screen='counter';S.reached=false;log('Routine <b>'+esc(r.name)+'</b> ready. Tap anywhere to count step 1.')}
+
+/* ---------- views ---------- */
+function ringSvg(frac){const C2=2*Math.PI*130;return `<svg viewBox="0 0 280 280" aria-hidden="true"><circle cx="140" cy="140" r="130" fill="none" stroke="var(--rs)" stroke-width="10"/><circle class="fill" cx="140" cy="140" r="130" fill="none" stroke="var(--ac)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C2.toFixed(1)}" stroke-dashoffset="${(C2*(1-Math.min(frac,1))).toFixed(1)}"/></svg>`}
+function beadRow(n,t){let h='';for(let i=-4;i<=4;i++){const k=n+i;h+=`<span class="bd ${i<0?'d':i===0&&n>0?'c':''} ${k<1||k>t?'h':''}"></span>`}return `<div class="beads" aria-hidden="true">${h}</div>`}
+
+function counterScreen(){
+  const s=S.session,routine=s&&s.kind==='routine'?S.routines.find(r=>r.id===s.routineId):null;
+  let count,target,cap,capOk=false,title;
+  if(routine){const st=routine.steps[s.step];count=s.stepCounts[s.step];target=st.target;title=routine.name;
+    const next=routine.steps[s.step+1];
+    cap=S.reached?(next?'Step complete · next: '+next.label:'Routine complete'):'of '+target+(next?' · next: '+next.label+' '+next.target:' · last step');capOk=S.reached}
+  else{const c=C();count=c.count;target=c.target;title=c.name;cap=S.reached?'Round complete · '+c.rounds+' rounds':'of '+target+' · round '+(c.rounds+1);capOk=S.reached}
+  const L=S.locked?' dis':'';
+  const center=S.view==='ring'
+    ?`<div class="ring">${ringSvg(count/target)}<div class="ctr"><span class="num" id="num">${count}</span><span class="cap ${capOk?'ok':''}">${esc(cap)}</span></div></div>`
+    :`<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><span class="num" id="num">${count}</span><span class="cap ${capOk?'ok':''}">${esc(cap)}</span></div>${beadRow(count,target)}`;
+  const routineHead=routine?`<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div class="steps" aria-label="Step ${s.step+1} of ${routine.steps.length}">${routine.steps.map((x,i)=>`<i class="${i<s.step?'d':i===s.step?'c':''}"></i>`).join('')}</div><span class="lbl">${esc(routine.steps[s.step].label)}</span></div>`:'';
+  const sess=s?`<div class="sess${L}"><span class="chip"><span class="dot ${s.paused?'p':''}"></span><span id="timer">${fmt(sessMs(s))}</span>${routine?' · step '+(s.step+1)+' of '+routine.steps.length:' · session'}</span><button class="fin" data-a="finish">Finish</button></div>`:'';
+  return `${S.reached?'<div class="bloom" aria-hidden="true"></div>':''}
+  <button class="tapz" data-a="tap" aria-label="Count. Tap anywhere">${routineHead}${center}<span class="hint">${S.locked?'Locked · taps still count':s?'Tap anywhere to count':'Tap anywhere to start a session'}</span></button>
+  <div class="scr" style="pointer-events:none;bottom:auto;height:110px"><div class="top" style="pointer-events:auto">
+    <button class="ib${L}" data-a="go" data-v="counters" aria-label="Menu">${ic('menu')}</button>
+    <button class="name${L}" data-a="ov" data-v="switcher">${esc(title)}${ic('chev',18)}</button>
+    <button class="ib${L}" data-a="view" aria-label="Switch view">${ic(S.view==='ring'?'beads':'ring')}</button></div></div>
+  ${S.locked?`<div class="lockp">${ic('lock',16)}Locked · hold the lock to unlock</div>`:sess}
+  <div class="bottom">
+    <button class="ib f${L}" data-a="undo" aria-label="Undo">${ic('undo')}</button>
+    ${routine?`<button class="ib f${L}" data-a="skip" aria-label="Skip to next step">${ic('skip')}</button>`:`<button class="ib f${L}" data-a="ov" data-v="reset" aria-label="Reset count">${ic('reset')}</button>`}
+    <button class="ib f ${S.locked?'on':''}" data-a="lock" id="lockBtn" aria-label="${S.locked?'Hold to unlock':'Lock controls'}">${ic('lock')}</button>
+  </div>`;
+}
+function nav(){const t=[['counter','count','Count'],['counters','list','Counters'],['history','cal','History'],['settings','gear','Settings']];
+  return `<nav class="nav" aria-label="Main">${t.map(([k,i,l])=>`<button class="${S.screen===k?'on':''}" data-a="go" data-v="${k}">${ic(i)}${l}</button>`).join('')}</nav>`}
+function counterCard(c){return `<div class="card"><span class="cd" style="background:${COLORS[c.color]}"></span><button class="tx" data-a="pick" data-v="${c.id}" style="border:0;background:none;color:inherit;text-align:left;padding:12px 0"><b>${esc(c.name)}</b><small>Target ${c.target}${c.id===S.activeId?' · <span style="color:var(--ac)">Active</span>':' · '+nf(c.today)+' today'}</small></button><span class="n">${c.count}</span><button class="go" data-a="stats" data-v="${c.id}" aria-label="Stats for ${esc(c.name)}">${ic('stats',18)}</button></div>`}
+function countersScreen(){
+  const isC=S.tab==='counters';
+  return `<div class="scr"><div class="hdr"><h3>${isC?'Counters':'Routines'}</h3><button class="pill" data-a="${isC?'newc':'newr'}">${ic('plus',18)}New</button></div>
+  <div class="seg" role="tablist"><button class="${isC?'on':''}" data-a="tab" data-v="counters">Counters</button><button class="${!isC?'on':''}" data-a="tab" data-v="routines">Routines</button></div>
+  <div class="list">${isC?S.counters.map(counterCard).join('')+'<p class="note">Tap a counter to count · hold and drag to reorder · swipe to archive</p>'
+   :S.routines.map(r=>`<div class="card"><span class="cd" style="background:var(--ac)"></span><button class="tx" data-a="editr" data-v="${r.id}" style="border:0;background:none;color:inherit;text-align:left;padding:12px 0"><b>${esc(r.name)}</b><small>${r.steps.map(s=>esc(s.label)+' '+s.target).join(' → ')}</small></button><button class="go" data-a="runr" data-v="${r.id}" aria-label="Start ${esc(r.name)}">${ic('play',18)}</button></div>`).join('')+'<p class="note">A routine runs its steps in order and moves on when each target is reached</p>'}</div></div>${nav()}`;
+}
+function historyScreen(){
+  if(S.emptyHistory)return `<div class="scr"><div class="hdr"><h3>History</h3></div><div class="empty"><div style="display:flex;gap:10px;align-items:center" aria-hidden="true"><i style="width:16px;height:16px;border-radius:50%;background:var(--dv)"></i><i style="width:16px;height:16px;border-radius:50%;background:var(--dv)"></i><i style="width:24px;height:24px;border-radius:50%;background:var(--ac)"></i><i style="width:16px;height:16px;border-radius:50%;background:var(--dv)"></i><i style="width:16px;height:16px;border-radius:50%;background:var(--dv)"></i></div><h4>No history yet</h4><p style="margin:0;color:var(--ts)">Your sessions will gather here, day by day.</p><button class="b p" style="flex:none;padding:0 24px" data-a="go" data-v="counter">Start counting</button></div></div>${nav()}`;
+  const today=S.counters.reduce((a,c)=>a+c.today,0);
+  const lv=[0,1,3,3,2,3,1,0,2,3,3,3,2];
+  let cal='MTWTFSS'.split('').map(d=>`<span class="w">${d}</span>`).join('')+'<span class="x"></span>';
+  for(let i=0;i<31;i++)cal+=`<span class="${i<12?'l'+lv[i]:i===12?'l'+(today>150?3:today>50?2:1)+' t':'f'}"></span>`;
+  return `<div class="scr"><div class="hdr"><h3>History</h3></div></div><div class="body" style="top:116px">
+  <div class="streak"><span class="sbadge"><span class="dot"></span>12-day streak</span><span class="cap">Best 21 days</span></div>
+  <div class="stats"><div class="st"><b>${nf(today)}</b><small>Today</small></div><div class="st"><b>${nf(900+today)}</b><small>This week</small></div><div class="st"><b>${(23380/1000+today/1000).toFixed(1)}k</b><small>All time</small></div></div>
+  <div class="sec">December</div><div class="cal">${cal}</div>
+  <div class="sec">Sessions</div><div class="rows">${S.history.map(h=>`<div class="row"><span class="tx"><span>${esc(h.label)}</span><small>${esc(h.when)} · ${h.kind==='routine'?'routine, '+h.rounds+' steps':h.rounds+' rounds'} · ${fmt(h.ms)}</small></span><span class="v">${h.count}</span></div>`).join('')}</div>
+  </div>${nav()}`;
+}
+function statsScreen(){const c=S.counters.find(c=>c.id===S.statsId);const bars=[40,62,55,80,30,2,70,90,65,72,100,58,84,76];
+  const sess=S.history.filter(h=>h.label===c.name);
+  return `<div class="scr"><div class="top" style="justify-content:flex-start;gap:4px;margin-left:-8px"><button class="ib" data-a="go" data-v="counters" aria-label="Back">${ic('back')}</button><span style="font-weight:600;color:var(--ts)">Counters</span></div></div>
+  <div class="body full" style="top:112px"><div style="display:flex;align-items:center;gap:8px"><span class="cd" style="width:10px;height:10px;border-radius:50%;background:${COLORS[c.color]}"></span><h4>${esc(c.name)}</h4></div>
+  <div style="font-size:48px;line-height:56px;font-weight:300">${nf(c.total)}</div><div class="cap" style="margin-bottom:16px">All time · target ${c.target}</div>
+  <div class="stats"><div class="st"><b>${nf(c.today)}</b><small>Today</small></div><div class="st"><b>540</b><small>Best day</small></div><div class="st"><b>12</b><small>Day streak</small></div></div>
+  <div class="st" style="margin-top:16px;gap:10px"><span style="font-size:14px;font-weight:600">Last 14 days</span><div class="bars" aria-hidden="true">${bars.map((b,i)=>`<i class="${i===13?'t':''}" style="height:${b}%"></i>`).join('')}</div></div>
+  <div class="sec">Sessions</div><div class="rows">${(sess.length?sess:[{when:'No sessions yet',count:'',rounds:0,ms:0}]).map(h=>`<div class="row"><span class="tx"><span>${esc(h.when)}</span><small>${h.rounds} rounds · ${fmt(h.ms)}</small></span><span class="v">${h.count}</span></div>`).join('')}</div>
+  <div style="height:24px"></div></div>`;
+}
+function seg(key,opts){return `<span class="seg sm">${opts.map(o=>`<button class="${S[key]===o.toLowerCase()||S[key]===o?'on':''}" data-a="set" data-k="${key}" data-v="${o}">${o}</button>`).join('')}</span>`}
+function sw(key){return `<button class="sw ${S[key]?'on':''}" data-a="tog" data-k="${key}" aria-pressed="${S[key]}" aria-label="${key}"></button>`}
+function row(l,v,sub){return `<div class="row"><span class="tx"><span>${l}</span>${sub?`<small>${sub}</small>`:''}</span>${v}</div>`}
+function settingsScreen(){
+  return `<div class="scr"><div class="hdr"><h3>Settings</h3></div></div><div class="body" style="top:108px">
+  <div class="gt" style="margin-top:0">Appearance</div><div class="rows">${row('Theme',seg('theme',['Dark','Light']))}${row('Counter view',seg('view',['Ring','Beads']))}</div>
+  <div class="gt">Feedback</div><div class="rows">${row('Haptics',seg('haptics',['Off','Light','Strong']))}${row('Sound on tap',sw('sound'))}</div>
+  <div class="gt">Counting</div><div class="rows">${row('Keep screen awake',sw('awake'))}${row('Left-handed layout',sw('lefty'))}</div>
+  <div class="gt">General</div><div class="rows">${row('Language','<span class="cap" style="display:flex;align-items:center;gap:4px">English'+ic('right',18)+'</span>')}${row('Privacy',ic('right',18),'All data stays on this device')}<button class="row" data-a="replay"><span class="tx"><span>Replay onboarding</span></span>${ic('right',18)}</button></div>
+  <div style="height:16px"></div></div>${nav()}`;
+}
+function onbScreen(){const st=S.onbStep;
+  const art=st===1?`<span style="width:20px;height:20px;border-radius:50%;background:var(--dv)"></span><span style="width:28px;height:28px;border-radius:50%;background:var(--rs);border:2px solid var(--dv)"></span><span style="width:56px;height:56px;border-radius:50%;background:var(--ac)"></span><span style="width:28px;height:28px;border-radius:50%;background:var(--rs);border:2px solid var(--dv)"></span><span style="width:20px;height:20px;border-radius:50%;background:var(--dv)"></span>`
+   :st===2?`<span style="width:200px;height:200px;border-radius:50%;background:var(--as);display:grid;place-items:center"><span style="width:140px;height:140px;border-radius:50%;border:2px solid var(--ac);display:grid;place-items:center;color:var(--ac)">${ic('tap',56)}</span></span>`:'';
+  const d=S.draft||{name:'',target:33};
+  const txt=st===1?['A quiet place to count','Count prayers, mantras or remembrance on your phone, the way you would on beads or a clicker.']:st===2?['Tap anywhere, eyes closed','The whole screen counts. A session starts on your first tap; you feel a light tick each time and a stronger pulse at your target.']:['Set up your first counter','Give it a name and a target. You can add more counters and routines later.'];
+  return `<div class="onb"><div style="display:flex;justify-content:space-between;align-items:center;height:32px"><div class="odots" aria-label="Step ${st} of 3">${[1,2,3].map(i=>`<i class="${i===st?'on':''}"></i>`).join('')}</div><button class="b g" style="height:32px" data-a="onbdone">Skip</button></div>
+  ${st<3?`<div class="art" aria-hidden="true">${art}</div><div style="display:flex;flex-direction:column;gap:12px;margin-bottom:40px"><h3>${txt[0]}</h3><p style="margin:0;color:var(--ts)">${txt[1]}</p></div><button class="b p" style="flex:none" data-a="onbnext">Continue</button>`
+  :`<div style="display:flex;flex-direction:column;gap:24px;margin-top:80px;flex:1"><div style="display:flex;flex-direction:column;gap:12px"><h3>${txt[0]}</h3><p style="margin:0;color:var(--ts)">${txt[1]}</p></div>
+   <label class="fld">Name<input id="fName" placeholder="Morning remembrance" value="${esc(d.name)}"></label>
+   <div class="fld">Target<div class="tchips">${[33,99,100,108].map(t=>`<button class="${d.target===t?'on':''}" data-a="dtarget" data-v="${t}">${t}</button>`).join('')}</div></div></div>
+   <button class="b p" style="flex:none" data-a="onbfinish">Start counting</button>`}</div>`;
+}
+
+/* ---------- overlays ---------- */
+function overlay(){
+  const o=S.overlay;if(!o)return '';
+  if(o==='switcher')return `<div class="scrim" data-a="close"></div><div class="sheet"><div class="grab"></div><h4>Switch counter</h4>
+   ${S.counters.map(c=>`<button class="card" style="background:var(--rs)" data-a="pick" data-v="${c.id}"><span class="cd" style="background:${COLORS[c.color]}"></span><span class="tx"><b>${esc(c.name)}</b><small>Target ${c.target}${c.id===S.activeId&&!(S.session&&S.session.kind==='routine')?' · <span style="color:var(--ac)">Active</span>':''}</small></span><span class="n" style="padding-right:8px">${c.count}</span></button>`).join('')}
+   <div class="sec" style="margin:4px 0 0">Routines</div>
+   ${S.routines.map(r=>`<button class="card" style="background:var(--rs)" data-a="runr" data-v="${r.id}"><span class="cd" style="background:var(--ac)"></span><span class="tx"><b>${esc(r.name)}</b><small>${r.steps.map(s=>s.target).join(' → ')}</small></span><span class="go" style="margin-right:4px">${ic('play',18)}</span></button>`).join('')}
+   <button class="b g" style="display:flex;align-items:center;gap:8px;color:var(--ac);padding:0" data-a="newc">${ic('plus',20)}New counter</button></div>`;
+  if(o==='reset')return `<div class="scrim" data-a="close"></div><div class="dlg" role="dialog" aria-label="Reset this count?"><h4>Reset this count?</h4><p>${esc(C().name)} goes back to 0. Today’s history and the running session are kept.</p><div class="acts" style="justify-content:flex-end"><button class="b g" data-a="close">Cancel</button><button class="b d" data-a="doreset">Reset</button></div></div>`;
+  if(o==='finishq')return '';
+  if(o==='resume'){const s=S.session;const r=s.kind==='routine'?S.routines.find(r=>r.id===s.routineId):null;
+   return `<div class="scrim"></div><div class="sheet" role="dialog" aria-label="Continue session?"><div class="grab"></div><h4>Continue session?</h4><p>${r?esc(r.name)+' · step '+(s.step+1)+' of '+r.steps.length:esc(S.counters.find(c=>c.id===s.counterId).name)} was paused when you left the app. Your count is saved.</p>
+   <div class="sum"><div class="st" style="background:var(--rs)"><b>${s.count}</b><small>Counted</small></div><div class="st" style="background:var(--rs)"><b>${fmt(s.activeMs)}</b><small>Active time</small></div></div>
+   <div class="acts"><button class="b" data-a="finish">Finish session</button><button class="b p" data-a="resume">Continue</button></div></div>`}
+  if(o==='summary'){const m=S.summary;
+   return `<div class="scrim"></div><div class="sheet" role="dialog" aria-label="Session summary"><div class="grab"></div>
+   <div style="text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center"><span class="sbadge" style="margin-bottom:8px">${m.kind==='routine'?(m.complete?'Routine complete':'Routine ended early'):'Session complete'}</span><h4>${esc(m.label)}</h4></div>
+   <div class="big">${m.count}</div><div class="cap" style="text-align:center;margin-top:-10px">counted</div>
+   <div class="sum"><div class="st" style="background:var(--rs)"><b>${fmt(m.ms)}</b><small>Active time</small></div><div class="st" style="background:var(--rs)"><b>${m.rounds}</b><small>${m.kind==='routine'?'Steps done':'Rounds'}</small></div>${m.dayTotal!=null?`<div class="st" style="background:var(--rs)"><b>${nf(m.dayTotal)}</b><small>Today total</small></div>`:''}</div>
+   ${m.steps?`<div class="rows">${m.steps.map(s=>`<div class="row" style="background:var(--rs)"><span class="tx"><span>${esc(s.label)}</span><small>target ${s.target}</small></span><span class="v" style="color:${s.count>=s.target?'var(--ok)':'var(--tp)'}">${s.count}</span></div>`).join('')}</div>`:''}
+   <div class="acts"><button class="b" data-a="gohist">View history</button><button class="b p" data-a="done">Done</button></div></div>`}
+  if(o==='editc'){const d=S.draft;
+   return `<div class="scrim" data-a="close"></div><div class="sheet"><div class="grab"></div><h4>${d.id?'Edit counter':'New counter'}</h4>
+   <label class="fld">Name<input id="fName" value="${esc(d.name)}" placeholder="e.g. Evening mantra"></label>
+   <div class="fld">Target<div class="tchips">${[33,99,100,108].map(t=>`<button class="${d.target===t?'on':''}" data-a="dtarget" data-v="${t}">${t}</button>`).join('')}<button data-a="dcustom">Custom</button></div></div>
+   ${row('Auto-reset each round',`<button class="sw ${d.auto?'on':''}" data-a="dauto" aria-pressed="${d.auto}" aria-label="Auto-reset"></button>`,'Start again from 0 at the target').replace('class="row"','class="row" style="padding:0;background:none"')}
+   <div class="fld">Colour<div class="colors">${COLORS.map((c,i)=>`<button class="${d.color===i?'on':''}" style="background:${c}" data-a="dcolor" data-v="${i}" aria-label="Colour ${i+1}"></button>`).join('')}</div></div>
+   <div class="acts"><button class="b" data-a="close">Cancel</button><button class="b p" data-a="savec">Save counter</button></div></div>`}
+  if(o==='editr'){const d=S.rdraft;
+   return `<div class="scrim" data-a="close"></div><div class="sheet"><div class="grab"></div><h4>${d.id?'Edit routine':'New routine'}</h4>
+   <label class="fld">Routine name<input id="rName" value="${esc(d.name)}" placeholder="e.g. Evening routine"></label>
+   <div class="fld">Steps, in order<div style="display:flex;flex-direction:column;gap:8px">${d.steps.map((s,i)=>`<div class="stepr"><span class="cap" style="width:16px">${i+1}</span><input data-step="${i}" data-f="label" value="${esc(s.label)}" aria-label="Step ${i+1} name"><input class="t" data-step="${i}" data-f="target" inputmode="numeric" value="${s.target}" aria-label="Step ${i+1} target"><button class="ib" data-a="rdel" data-v="${i}" aria-label="Remove step ${i+1}">${ic('trash',18)}</button></div>`).join('')}</div>
+   <button class="b g" style="display:flex;align-items:center;gap:8px;color:var(--ac);padding:0;height:40px" data-a="radd">${ic('plus',18)}Add step</button></div>
+   <div class="acts"><button class="b" data-a="close">Cancel</button><button class="b p" data-a="saver">Save routine</button></div>
+   ${d.id?`<button class="b p" style="flex:none" data-a="runr" data-v="${d.id}">Start this routine</button>`:''}</div>`}
+  return '';
+}
+
+/* ---------- render ---------- */
+let lastScreen;
+function render(ticked){
+  app.className='app'+(S.theme==='light'?' light':'');
+  let h='';
+  if(S.screen==='onb')h=onbScreen();
+  else if(S.screen==='counter')h=counterScreen();
+  else if(S.screen==='counters')h=countersScreen();
+  else if(S.screen==='history')h=historyScreen();
+  else if(S.screen==='stats')h=statsScreen();
+  else if(S.screen==='settings')h=settingsScreen();
+  h+=overlay();
+  if(S.leftApp)h+=`<div class="bg"><div class="clock">${new Date().toTimeString().slice(0,5)}</div><div>Lock screen · app in background</div><div style="font-size:13px">${S.session?'Session paused automatically':'No session running'}</div><button class="b p" style="flex:none;padding:0 24px;margin-top:12px" data-a="return">Return to app</button></div>`;
+  if(S.toast)h+=`<div class="toast">${esc(S.toast)}</div>`;
+  app.innerHTML=h;
+  if(ticked){const n=document.getElementById('num');if(n){n.classList.add('tick');setTimeout(()=>n.classList.remove('tick'),120)}}
+  document.querySelectorAll('#map button').forEach(b=>b.classList.toggle('on',b.dataset.k===current()));
+  document.getElementById('cur').textContent='Showing: '+(MAPLBL[current()]||'Custom state');
+}
+function current(){
+  if(S.leftApp)return 'bg';
+  if(S.overlay==='summary')return S.summary&&S.summary.kind==='routine'?'rsum':'ssum';
+  if(S.overlay)return {switcher:'switcher',reset:'reset',resume:'resume',editc:'editc',editr:'editr'}[S.overlay];
+  if(S.screen==='onb')return 'onb'+S.onbStep;
+  if(S.screen==='counter'){if(S.session&&S.session.kind==='routine')return S.reached?'rstep':'rrun';if(S.locked)return 'lock';if(S.reached)return 'reached';if(S.session)return 'srun';return S.view==='beads'?'beads':'ring'}
+  if(S.screen==='counters')return S.tab==='routines'?'routines':'counters';
+  if(S.screen==='history')return S.emptyHistory?'hempty':'history';
+  return S.screen;
+}
+
+/* ---------- actions ---------- */
+function readDraft(){const n=document.getElementById('fName');if(n&&S.draft)S.draft.name=n.value;
+  const rn=document.getElementById('rName');if(rn&&S.rdraft){S.rdraft.name=rn.value;document.querySelectorAll('[data-step]').forEach(i=>{const s=S.rdraft.steps[+i.dataset.step];if(i.dataset.f==='label')s.label=i.value;else s.target=Math.max(1,parseInt(i.value)||1)})}}
+const A={
+  tap,
+  go:v=>{S.screen=v;S.overlay=null;S.emptyHistory=false},
+  ov:v=>{S.overlay=v},
+  close:()=>{S.overlay=null},
+  view:()=>{S.view=S.view==='ring'?'beads':'ring'},
+  undo:()=>{const s=S.session;if(s&&s.kind==='routine'){if(s.stepCounts[s.step]>0){s.stepCounts[s.step]--;s.count--}}else{const c=C();if(c.count>0){c.count--;c.today--;c.total--;if(s&&s.count>0)s.count--}}S.reached=false;buzz('undo')},
+  doreset:()=>{C().count=0;S.reached=false;S.overlay=null;buzz('reset');toast('Count reset to 0')},
+  lock:()=>{if(!S.locked){S.locked=true;buzz('lock')}else log('Locked: <b>press and hold</b> the lock for about half a second to unlock.')},
+  finish:()=>{finish()},
+  resume:()=>{resume();S.overlay=null;log('Session continued. Timer running again.')},
+  done:()=>{S.overlay=null;S.summary=null;S.screen='counter';toast('Session saved to History')},
+  gohist:()=>{S.overlay=null;S.summary=null;S.screen='history'},
+  skip:()=>{const s=S.session,r=S.routines.find(r=>r.id===s.routineId);if(s.step<r.steps.length-1){s.step++;S.reached=false;buzz('step')}else finish()},
+  pick:v=>{const id=+v;if(S.session&&(S.session.kind==='routine'||S.session.counterId!==id)){finish();S.overlay=null;S.summary=null;toast('Previous session saved')}S.activeId=id;S.overlay=null;S.screen='counter';S.reached=false},
+  stats:v=>{S.statsId=+v;S.screen='stats'},
+  tab:v=>{S.tab=v},
+  newc:()=>{S.draft={name:'',target:33,auto:true,color:1};S.overlay='editc'},
+  dtarget:v=>{readDraft();S.draft.target=+v},
+  dcustom:()=>{readDraft();S.draft.target=S.draft.target===50?33:50;toast('Custom opens a number field (50 here)')},
+  dauto:()=>{readDraft();S.draft.auto=!S.draft.auto},
+  dcolor:v=>{readDraft();S.draft.color=+v},
+  savec:()=>{readDraft();const d=S.draft;const id=Math.max(...S.counters.map(c=>c.id))+1;S.counters.push({id,name:d.name.trim()||'New counter',target:d.target,color:d.color,count:0,rounds:0,today:0,total:0,auto:d.auto});S.overlay=null;S.tab='counters';toast('Counter saved')},
+  newr:()=>{S.rdraft={name:'',steps:[{label:'Step one',target:33},{label:'Step two',target:33}]};S.overlay='editr'},
+  editr:v=>{const r=S.routines.find(r=>r.id===+v);S.rdraft={id:r.id,name:r.name,steps:r.steps.map(s=>({...s}))};S.overlay='editr'},
+  radd:()=>{readDraft();S.rdraft.steps.push({label:'Step '+(S.rdraft.steps.length+1),target:33})},
+  rdel:v=>{readDraft();if(S.rdraft.steps.length>1)S.rdraft.steps.splice(+v,1)},
+  saver:()=>{readDraft();const d=S.rdraft;if(d.id){const r=S.routines.find(r=>r.id===d.id);r.name=d.name||r.name;r.steps=d.steps}else S.routines.push({id:Math.max(...S.routines.map(r=>r.id))+1,name:d.name.trim()||'New routine',steps:d.steps});S.overlay=null;S.tab='routines';toast('Routine saved')},
+  runr:v=>{S.overlay=null;startRoutine(+v)},
+  set:(v,b)=>{const k=b.dataset.k;S[k]=k==='haptics'?v:v.toLowerCase()},
+  tog:(v,b)=>{const k=b.dataset.k;S[k]=!S[k]},
+  replay:()=>{S.screen='onb';S.onbStep=1;S.draft={name:'',target:33}},
+  onbnext:()=>{S.onbStep++;if(S.onbStep===3)S.draft=S.draft||{name:'',target:33}},
+  onbdone:()=>{S.screen='counter'},
+  onbfinish:()=>{readDraft();const d=S.draft||{name:'',target:33};const id=Math.max(...S.counters.map(c=>c.id))+1;S.counters.unshift({id,name:d.name.trim()||'Morning remembrance',target:d.target,color:0,count:0,rounds:0,today:0,total:0,auto:true});S.activeId=id;S.session=null;S.reached=false;S.screen='counter';log('First counter created. Tap anywhere to start your first session.')},
+  return:()=>{doReturn()},
+};
+function doLeave(){if(S.leftApp)return;pause();S.leftApp=true;log(S.session?'Left the app: session <b>paused automatically</b>. Count is saved.':'Left the app. No session was running.');render()}
+function doReturn(){if(!S.leftApp)return;S.leftApp=false;if(S.session){S.screen='counter';S.overlay='resume'}render()}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!app.contains(b))return;const f=A[b.dataset.a];if(!f)return;if(b.dataset.a==='lock'&&holdDone){holdDone=false;return}f(b.dataset.v,b);render(b.dataset.a==='tap')});
+// long press to unlock
+let holdT,holdDone=false;
+app.addEventListener('pointerdown',e=>{holdDone=false;const b=e.target.closest('#lockBtn');if(b&&S.locked){holdT=setTimeout(()=>{S.locked=false;holdDone=true;buzz('lock');log('Unlocked by long press.');render()},550)}});
+['pointerup','pointerleave','pointercancel'].forEach(t=>app.addEventListener(t,()=>clearTimeout(holdT)));
+app.addEventListener('keydown',e=>{if(e.key===' '&&S.screen==='counter'&&!S.overlay&&document.activeElement===app){e.preventDefault();tap()}});
+setInterval(()=>{const t=document.getElementById('timer');if(t&&S.session)t.textContent=fmt(sessMs(S.session))},500);
+document.getElementById('simLeave').onclick=doLeave;
+document.getElementById('simReturn').onclick=doReturn;
+
+/* ---------- screen map + flows ---------- */
+function base(){const keep={theme:S.theme,view:S.view,haptics:S.haptics};S=fresh();Object.assign(S,keep);}
+function runRoutineTo(stepCounts,step,reached){startRoutine(1);const s=S.session;s.step=step;s.stepCounts=stepCounts;s.count=stepCounts.reduce((a,b)=>a+b,0);s.rounds=step+(reached?1:0);s.activeMs=312000;s.resumedAt=Date.now();S.reached=!!reached}
+const MAP=[
+ ['Onboarding',[['onb1','Welcome',()=>{S.screen='onb';S.onbStep=1}],['onb2','Tap anywhere',()=>{S.screen='onb';S.onbStep=2}],['onb3','First counter',()=>{S.screen='onb';S.onbStep=3;S.draft={name:'',target:33}}]]],
+ ['Counting',[['ring','Counter · ring',()=>{S.view='ring'}],['beads','Counter · beads',()=>{S.view='beads';C().count=14}],['reached','Target reached',()=>{C().count=33;C().rounds=2;S.reached=true}],['lock','Lock mode',()=>{S.locked=true;C().count=27}],['switcher','Switch counter',()=>{S.overlay='switcher'}],['reset','Reset confirm',()=>{S.overlay='reset'}]]],
+ ['Sessions',[['srun','Session running',()=>{startSession('counter',{counterId:1});S.session.count=21;S.session.activeMs=184000}],['resume','Continue session?',()=>{startSession('counter',{counterId:1});S.session.count=21;S.session.activeMs=184000;S.session.paused=true;S.overlay='resume'}],['bg','App in background',()=>{startSession('counter',{counterId:1});S.session.count=21;S.session.activeMs=184000;S.session.paused=true;S.leftApp=true}],['ssum','Session summary',()=>{startSession('counter',{counterId:1});S.session.count=54;S.session.rounds=1;S.session.activeMs=402000;finish()}]]],
+ ['Routines',[['rrun','Routine running',()=>runRoutineTo([33,12,0],1)],['rstep','Step complete',()=>runRoutineTo([33,33,0],1,true)],['rsum','Routine summary',()=>{runRoutineTo([33,33,34],2);S.session.rounds=3;S.session.complete=true;finish()}],['routines','Routines list',()=>{S.screen='counters';S.tab='routines'}],['editr','Routine editor',()=>{S.screen='counters';S.tab='routines';A.editr(1)}]]],
+ ['Manage and review',[['counters','Counters list',()=>{S.screen='counters';S.tab='counters'}],['editc','New counter',()=>{S.screen='counters';A.newc()}],['stats','Counter stats',()=>{S.screen='stats';S.statsId=2}],['history','History',()=>{S.screen='history'}],['hempty','History · empty',()=>{S.screen='history';S.emptyHistory=true}],['settings','Settings',()=>{S.screen='settings'}]]],
+];
+const MAPLBL={};MAP.forEach(([g,it])=>it.forEach(([k,l])=>MAPLBL[k]=g+' › '+l));
+document.getElementById('map').innerHTML=MAP.map(([g,it],gi)=>`<div class="grp"><b>${g}</b><div class="chips">${it.map(([k,l],i)=>`<button data-k="${k}" data-g="${gi}" data-i="${i}">${l}</button>`).join('')}</div></div>`).join('')+`<div class="grp"><b>Theme</b><div class="chips"><button data-theme-set="dark">Dark</button><button data-theme-set="light">Light</button></div></div>`;
+document.getElementById('map').addEventListener('click',e=>{const t=e.target.closest('[data-theme-set]');if(t){S.theme=t.dataset.themeSet;render();return}
+  const b=e.target.closest('button[data-k]');if(!b)return;base();MAP[+b.dataset.g][1][+b.dataset.i][2]();log('Jumped to <b>'+esc(MAPLBL[b.dataset.k])+'</b>.');render()});
+const FLOWS=[
+ ['First launch','Welcome → tap anywhere → name your first counter → count.',()=>{S.screen='onb';S.onbStep=1;log('Flow: tap <b>Continue</b> twice, name a counter, then <b>Start counting</b>.')}],
+ ['Count a session','First tap starts the timer. Count past 33, then tap Finish for the summary.',()=>{C().count=0;C().rounds=0;log('Flow: tap the screen to start a session. Watch the ring and the timer, then tap <b>Finish</b>.')}],
+ ['Run a routine','Three steps (33 → 33 → 34). Each target moves you on; the last ends with a summary.',()=>{startRoutine(1);log('Flow: tap to count Breathe. Near the target? Use <b>Skip</b> to jump ahead, or keep tapping.')}],
+ ['Interrupt and resume','Start a session, leave the app, come back to “Continue session?”.',()=>{startSession('counter',{counterId:1});S.session.count=8;C().count=8;S.session.activeMs=46000;log('Flow: tap a few times, then use <b>Leave the app</b> and <b>Return to the app</b> on the right.')}],
+ ['Lock mode','Lock the controls, keep counting, hold the lock to unlock.',()=>{log('Flow: tap the <b>lock</b> (bottom right), count a few taps, then press and hold the lock.')}],
+ ['Make a routine','Create your own routine with steps, then start it.',()=>{S.screen='counters';S.tab='routines';A.newr();log('Flow: edit the steps, add one, then <b>Save routine</b> and press play on it.')}],
+];
+document.getElementById('flows').innerHTML=FLOWS.map(([t,d],i)=>`<li><span>${t}<small>${d}</small></span><button class="btn" data-f="${i}">Play</button></li>`).join('');
+document.getElementById('flows').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;base();FLOWS[+b.dataset.f][2]();render();app.scrollIntoView({block:'nearest',behavior:'smooth'})});
+
+/* fit phone to viewport */
+const phone=document.getElementById('phone'),pbox=document.getElementById('pbox');
+function fit(){const s=Math.min(1,(innerHeight-70)/868,(innerWidth-16)/414);const k=Math.max(.55,s);phone.style.transform=`scale(${k})`;pbox.style.width=414*k+'px';pbox.style.height=868*k+'px'}
+const ro=new ResizeObserver(fit);ro.observe(document.body);fit();
+render();
+}
+</script>
+</body>
+</html>

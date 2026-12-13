@@ -1,0 +1,11 @@
+# Changelog
+
+All notable changes to this project are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
+
+## Unreleased
+
+### Added
+- Project setup: Flutter app in `app/`, Calm design system tokens, theme and haptics in Dart.
+- Navigation skeleton: full-screen counter plus Counters, History and Settings tabs.
+- Documentation: architecture, roadmap, development guide, design system, prototype, decision records.
+- GitHub: CI (format, analyze, test, Android build), issue and pull request templates, Dependabot.

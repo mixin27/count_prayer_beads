@@ -1,0 +1,17 @@
+<!-- @dsCard group="Counter" height=340 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div class="cm-col" style="align-items:center">
+<div class="cm-ring" id="ring" role="button" aria-label="Count">
+<svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="54" fill="none" stroke-width="5"/><circle class="fill" id="fill" cx="60" cy="60" r="54" fill="none" stroke-width="5" stroke-linecap="round"/></svg>
+<div class="center"><div class="count" id="count">21</div><div class="cm-caption" id="cap">of 33 · round 1</div></div>
+</div></div>
+<script>
+var n=21,t=33,r=1,C=2*Math.PI*54,f=document.getElementById('fill');f.style.strokeDasharray=C;
+function draw(){f.style.strokeDashoffset=C*(1-n/t);var c=document.getElementById('count');c.textContent=n;document.getElementById('cap').textContent='of '+t+' · round '+r;c.classList.add('tick');setTimeout(function(){c.classList.remove('tick')},120)}
+document.getElementById('ring').onclick=function(){n++;if(n>t){n=1;r++}draw()};draw();
+</script>
+</body>
+</html>
