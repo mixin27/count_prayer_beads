@@ -47,17 +47,18 @@ Each feature holds: `*_screen.dart` (widgets), `*_controller.dart` (Riverpod not
 | `counters` | id, name, target, auto_reset, color, sort_order, created_at, archived |
 | `counter_state` | counter_id, current_count, rounds_completed, updated_at (written on every tap) |
 | `daily_totals` | counter_id, date (local), total |
-| `sessions` | id, counter_id?, routine_id?, started_at, last_tap_at, ended_at?, active_ms, total_count, rounds, status (active / paused / finished) |
+| `sessions` | id, counter_id?, routine_id?, started_at, last_tap_at, ended_at?, active_ms, resumed_at?, total_count, rounds, status (active / paused / finished) |
 | `session_steps` | session_id, step_index, label, target, count |
 | `routines` | id, name, sort_order, archived |
 | `routine_steps` | routine_id, idx, label, target, counter_id? |
 | `settings` | key, value |
 
-Migrations are versioned with drift's schema tools from v1 onward.
+Schema history: v1 counters, counter_states, daily_totals, settings; v2 sessions. Each upgrade has a step in `AppDatabase.migration` and a test that opens a database at the old version (`test/data/migration_test.dart`).
 
 ## Sessions and routines
 
-- A **session** starts on the first tap. Leaving the app (`AppLifecycleState.paused`) pauses its timer; on resume the app shows "Continue session?". A session paused for more than 12 hours is finished at its last tap.
+- A **session** starts on the first tap. Active time is `active_ms` plus the running span since `resumed_at`. Leaving the app (`AppLifecycleListener.onHide`) pauses the timer; coming back (`onShow`) shows "Continue session?". A session paused for more than 12 hours is finished at its last tap. If the app was killed mid-session, the next launch pauses it at its last known moment and asks the same question.
+- Each tap's counter write and session write share one transaction.
 - A **routine** is an ordered list of steps (label + target, optionally a counter). Reaching a step's target plays the step haptic and moves to the next step; the last step finishes the session with a combined summary.
 
 ## Navigation

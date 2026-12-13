@@ -252,6 +252,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coming in the next build step.'**
   String get comingSoon;
+
+  /// No description provided for @counterStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap anywhere to start a session'**
+  String get counterStartHint;
+
+  /// No description provided for @sessionChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} · session'**
+  String sessionChip(String time);
+
+  /// No description provided for @sessionTimerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Session time {time}'**
+  String sessionTimerLabel(String time);
+
+  /// No description provided for @sessionFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get sessionFinish;
+
+  /// No description provided for @summaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session complete'**
+  String get summaryTitle;
+
+  /// No description provided for @summaryCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'counted'**
+  String get summaryCounted;
+
+  /// No description provided for @statActiveTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Active time'**
+  String get statActiveTime;
+
+  /// No description provided for @statRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds'**
+  String get statRounds;
+
+  /// No description provided for @statTodayTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Today total'**
+  String get statTodayTotal;
+
+  /// No description provided for @statCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted'**
+  String get statCounted;
+
+  /// No description provided for @actionViewHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'View history'**
+  String get actionViewHistory;
+
+  /// No description provided for @actionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get actionDone;
+
+  /// No description provided for @resumeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue session?'**
+  String get resumeTitle;
+
+  /// No description provided for @resumeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was paused when you left the app. Your count is saved.'**
+  String resumeBody(String name);
+
+  /// No description provided for @actionFinishSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish session'**
+  String get actionFinishSession;
+
+  /// No description provided for @actionContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get actionContinue;
 }
 
 class _AppLocalizationsDelegate

@@ -1293,6 +1293,663 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
   }
 }
 
+class $SessionsTable extends Sessions with TableInfo<$SessionsTable, Session> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SessionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _counterIdMeta = const VerificationMeta(
+    'counterId',
+  );
+  @override
+  late final GeneratedColumn<int> counterId = GeneratedColumn<int>(
+    'counter_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES counters (id) ON DELETE SET NULL',
+    ),
+  );
+  static const VerificationMeta _routineIdMeta = const VerificationMeta(
+    'routineId',
+  );
+  @override
+  late final GeneratedColumn<int> routineId = GeneratedColumn<int>(
+    'routine_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _startedAtMeta = const VerificationMeta(
+    'startedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> startedAt = GeneratedColumn<DateTime>(
+    'started_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lastTapAtMeta = const VerificationMeta(
+    'lastTapAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastTapAt = GeneratedColumn<DateTime>(
+    'last_tap_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _endedAtMeta = const VerificationMeta(
+    'endedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> endedAt = GeneratedColumn<DateTime>(
+    'ended_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _activeMsMeta = const VerificationMeta(
+    'activeMs',
+  );
+  @override
+  late final GeneratedColumn<int> activeMs = GeneratedColumn<int>(
+    'active_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _resumedAtMeta = const VerificationMeta(
+    'resumedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> resumedAt = GeneratedColumn<DateTime>(
+    'resumed_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _totalCountMeta = const VerificationMeta(
+    'totalCount',
+  );
+  @override
+  late final GeneratedColumn<int> totalCount = GeneratedColumn<int>(
+    'total_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _roundsMeta = const VerificationMeta('rounds');
+  @override
+  late final GeneratedColumn<int> rounds = GeneratedColumn<int>(
+    'rounds',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<SessionStatus, String> status =
+      GeneratedColumn<String>(
+        'status',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<SessionStatus>($SessionsTable.$converterstatus);
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    counterId,
+    routineId,
+    startedAt,
+    lastTapAt,
+    endedAt,
+    activeMs,
+    resumedAt,
+    totalCount,
+    rounds,
+    status,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sessions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Session> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('counter_id')) {
+      context.handle(
+        _counterIdMeta,
+        counterId.isAcceptableOrUnknown(data['counter_id']!, _counterIdMeta),
+      );
+    }
+    if (data.containsKey('routine_id')) {
+      context.handle(
+        _routineIdMeta,
+        routineId.isAcceptableOrUnknown(data['routine_id']!, _routineIdMeta),
+      );
+    }
+    if (data.containsKey('started_at')) {
+      context.handle(
+        _startedAtMeta,
+        startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startedAtMeta);
+    }
+    if (data.containsKey('last_tap_at')) {
+      context.handle(
+        _lastTapAtMeta,
+        lastTapAt.isAcceptableOrUnknown(data['last_tap_at']!, _lastTapAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_lastTapAtMeta);
+    }
+    if (data.containsKey('ended_at')) {
+      context.handle(
+        _endedAtMeta,
+        endedAt.isAcceptableOrUnknown(data['ended_at']!, _endedAtMeta),
+      );
+    }
+    if (data.containsKey('active_ms')) {
+      context.handle(
+        _activeMsMeta,
+        activeMs.isAcceptableOrUnknown(data['active_ms']!, _activeMsMeta),
+      );
+    }
+    if (data.containsKey('resumed_at')) {
+      context.handle(
+        _resumedAtMeta,
+        resumedAt.isAcceptableOrUnknown(data['resumed_at']!, _resumedAtMeta),
+      );
+    }
+    if (data.containsKey('total_count')) {
+      context.handle(
+        _totalCountMeta,
+        totalCount.isAcceptableOrUnknown(data['total_count']!, _totalCountMeta),
+      );
+    }
+    if (data.containsKey('rounds')) {
+      context.handle(
+        _roundsMeta,
+        rounds.isAcceptableOrUnknown(data['rounds']!, _roundsMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Session map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Session(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      counterId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}counter_id'],
+      ),
+      routineId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}routine_id'],
+      ),
+      startedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}started_at'],
+      )!,
+      lastTapAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_tap_at'],
+      )!,
+      endedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}ended_at'],
+      ),
+      activeMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}active_ms'],
+      )!,
+      resumedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}resumed_at'],
+      ),
+      totalCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_count'],
+      )!,
+      rounds: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rounds'],
+      )!,
+      status: $SessionsTable.$converterstatus.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}status'],
+        )!,
+      ),
+    );
+  }
+
+  @override
+  $SessionsTable createAlias(String alias) {
+    return $SessionsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<SessionStatus, String, String> $converterstatus =
+      const EnumNameConverter<SessionStatus>(SessionStatus.values);
+}
+
+class Session extends DataClass implements Insertable<Session> {
+  final int id;
+  final int? counterId;
+
+  /// Set for routine sessions (routines arrive in a later schema version).
+  final int? routineId;
+  final DateTime startedAt;
+  final DateTime lastTapAt;
+  final DateTime? endedAt;
+
+  /// Active time banked so far, excluding the running span.
+  final int activeMs;
+
+  /// Start of the running span; null while paused or finished.
+  final DateTime? resumedAt;
+  final int totalCount;
+  final int rounds;
+  final SessionStatus status;
+  const Session({
+    required this.id,
+    this.counterId,
+    this.routineId,
+    required this.startedAt,
+    required this.lastTapAt,
+    this.endedAt,
+    required this.activeMs,
+    this.resumedAt,
+    required this.totalCount,
+    required this.rounds,
+    required this.status,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    if (!nullToAbsent || counterId != null) {
+      map['counter_id'] = Variable<int>(counterId);
+    }
+    if (!nullToAbsent || routineId != null) {
+      map['routine_id'] = Variable<int>(routineId);
+    }
+    map['started_at'] = Variable<DateTime>(startedAt);
+    map['last_tap_at'] = Variable<DateTime>(lastTapAt);
+    if (!nullToAbsent || endedAt != null) {
+      map['ended_at'] = Variable<DateTime>(endedAt);
+    }
+    map['active_ms'] = Variable<int>(activeMs);
+    if (!nullToAbsent || resumedAt != null) {
+      map['resumed_at'] = Variable<DateTime>(resumedAt);
+    }
+    map['total_count'] = Variable<int>(totalCount);
+    map['rounds'] = Variable<int>(rounds);
+    {
+      map['status'] = Variable<String>(
+        $SessionsTable.$converterstatus.toSql(status),
+      );
+    }
+    return map;
+  }
+
+  SessionsCompanion toCompanion(bool nullToAbsent) {
+    return SessionsCompanion(
+      id: Value(id),
+      counterId: counterId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(counterId),
+      routineId: routineId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(routineId),
+      startedAt: Value(startedAt),
+      lastTapAt: Value(lastTapAt),
+      endedAt: endedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endedAt),
+      activeMs: Value(activeMs),
+      resumedAt: resumedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(resumedAt),
+      totalCount: Value(totalCount),
+      rounds: Value(rounds),
+      status: Value(status),
+    );
+  }
+
+  factory Session.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Session(
+      id: serializer.fromJson<int>(json['id']),
+      counterId: serializer.fromJson<int?>(json['counterId']),
+      routineId: serializer.fromJson<int?>(json['routineId']),
+      startedAt: serializer.fromJson<DateTime>(json['startedAt']),
+      lastTapAt: serializer.fromJson<DateTime>(json['lastTapAt']),
+      endedAt: serializer.fromJson<DateTime?>(json['endedAt']),
+      activeMs: serializer.fromJson<int>(json['activeMs']),
+      resumedAt: serializer.fromJson<DateTime?>(json['resumedAt']),
+      totalCount: serializer.fromJson<int>(json['totalCount']),
+      rounds: serializer.fromJson<int>(json['rounds']),
+      status: $SessionsTable.$converterstatus.fromJson(
+        serializer.fromJson<String>(json['status']),
+      ),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'counterId': serializer.toJson<int?>(counterId),
+      'routineId': serializer.toJson<int?>(routineId),
+      'startedAt': serializer.toJson<DateTime>(startedAt),
+      'lastTapAt': serializer.toJson<DateTime>(lastTapAt),
+      'endedAt': serializer.toJson<DateTime?>(endedAt),
+      'activeMs': serializer.toJson<int>(activeMs),
+      'resumedAt': serializer.toJson<DateTime?>(resumedAt),
+      'totalCount': serializer.toJson<int>(totalCount),
+      'rounds': serializer.toJson<int>(rounds),
+      'status': serializer.toJson<String>(
+        $SessionsTable.$converterstatus.toJson(status),
+      ),
+    };
+  }
+
+  Session copyWith({
+    int? id,
+    Value<int?> counterId = const Value.absent(),
+    Value<int?> routineId = const Value.absent(),
+    DateTime? startedAt,
+    DateTime? lastTapAt,
+    Value<DateTime?> endedAt = const Value.absent(),
+    int? activeMs,
+    Value<DateTime?> resumedAt = const Value.absent(),
+    int? totalCount,
+    int? rounds,
+    SessionStatus? status,
+  }) => Session(
+    id: id ?? this.id,
+    counterId: counterId.present ? counterId.value : this.counterId,
+    routineId: routineId.present ? routineId.value : this.routineId,
+    startedAt: startedAt ?? this.startedAt,
+    lastTapAt: lastTapAt ?? this.lastTapAt,
+    endedAt: endedAt.present ? endedAt.value : this.endedAt,
+    activeMs: activeMs ?? this.activeMs,
+    resumedAt: resumedAt.present ? resumedAt.value : this.resumedAt,
+    totalCount: totalCount ?? this.totalCount,
+    rounds: rounds ?? this.rounds,
+    status: status ?? this.status,
+  );
+  Session copyWithCompanion(SessionsCompanion data) {
+    return Session(
+      id: data.id.present ? data.id.value : this.id,
+      counterId: data.counterId.present ? data.counterId.value : this.counterId,
+      routineId: data.routineId.present ? data.routineId.value : this.routineId,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      lastTapAt: data.lastTapAt.present ? data.lastTapAt.value : this.lastTapAt,
+      endedAt: data.endedAt.present ? data.endedAt.value : this.endedAt,
+      activeMs: data.activeMs.present ? data.activeMs.value : this.activeMs,
+      resumedAt: data.resumedAt.present ? data.resumedAt.value : this.resumedAt,
+      totalCount: data.totalCount.present
+          ? data.totalCount.value
+          : this.totalCount,
+      rounds: data.rounds.present ? data.rounds.value : this.rounds,
+      status: data.status.present ? data.status.value : this.status,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Session(')
+          ..write('id: $id, ')
+          ..write('counterId: $counterId, ')
+          ..write('routineId: $routineId, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('lastTapAt: $lastTapAt, ')
+          ..write('endedAt: $endedAt, ')
+          ..write('activeMs: $activeMs, ')
+          ..write('resumedAt: $resumedAt, ')
+          ..write('totalCount: $totalCount, ')
+          ..write('rounds: $rounds, ')
+          ..write('status: $status')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    counterId,
+    routineId,
+    startedAt,
+    lastTapAt,
+    endedAt,
+    activeMs,
+    resumedAt,
+    totalCount,
+    rounds,
+    status,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Session &&
+          other.id == this.id &&
+          other.counterId == this.counterId &&
+          other.routineId == this.routineId &&
+          other.startedAt == this.startedAt &&
+          other.lastTapAt == this.lastTapAt &&
+          other.endedAt == this.endedAt &&
+          other.activeMs == this.activeMs &&
+          other.resumedAt == this.resumedAt &&
+          other.totalCount == this.totalCount &&
+          other.rounds == this.rounds &&
+          other.status == this.status);
+}
+
+class SessionsCompanion extends UpdateCompanion<Session> {
+  final Value<int> id;
+  final Value<int?> counterId;
+  final Value<int?> routineId;
+  final Value<DateTime> startedAt;
+  final Value<DateTime> lastTapAt;
+  final Value<DateTime?> endedAt;
+  final Value<int> activeMs;
+  final Value<DateTime?> resumedAt;
+  final Value<int> totalCount;
+  final Value<int> rounds;
+  final Value<SessionStatus> status;
+  const SessionsCompanion({
+    this.id = const Value.absent(),
+    this.counterId = const Value.absent(),
+    this.routineId = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.lastTapAt = const Value.absent(),
+    this.endedAt = const Value.absent(),
+    this.activeMs = const Value.absent(),
+    this.resumedAt = const Value.absent(),
+    this.totalCount = const Value.absent(),
+    this.rounds = const Value.absent(),
+    this.status = const Value.absent(),
+  });
+  SessionsCompanion.insert({
+    this.id = const Value.absent(),
+    this.counterId = const Value.absent(),
+    this.routineId = const Value.absent(),
+    required DateTime startedAt,
+    required DateTime lastTapAt,
+    this.endedAt = const Value.absent(),
+    this.activeMs = const Value.absent(),
+    this.resumedAt = const Value.absent(),
+    this.totalCount = const Value.absent(),
+    this.rounds = const Value.absent(),
+    required SessionStatus status,
+  }) : startedAt = Value(startedAt),
+       lastTapAt = Value(lastTapAt),
+       status = Value(status);
+  static Insertable<Session> custom({
+    Expression<int>? id,
+    Expression<int>? counterId,
+    Expression<int>? routineId,
+    Expression<DateTime>? startedAt,
+    Expression<DateTime>? lastTapAt,
+    Expression<DateTime>? endedAt,
+    Expression<int>? activeMs,
+    Expression<DateTime>? resumedAt,
+    Expression<int>? totalCount,
+    Expression<int>? rounds,
+    Expression<String>? status,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (counterId != null) 'counter_id': counterId,
+      if (routineId != null) 'routine_id': routineId,
+      if (startedAt != null) 'started_at': startedAt,
+      if (lastTapAt != null) 'last_tap_at': lastTapAt,
+      if (endedAt != null) 'ended_at': endedAt,
+      if (activeMs != null) 'active_ms': activeMs,
+      if (resumedAt != null) 'resumed_at': resumedAt,
+      if (totalCount != null) 'total_count': totalCount,
+      if (rounds != null) 'rounds': rounds,
+      if (status != null) 'status': status,
+    });
+  }
+
+  SessionsCompanion copyWith({
+    Value<int>? id,
+    Value<int?>? counterId,
+    Value<int?>? routineId,
+    Value<DateTime>? startedAt,
+    Value<DateTime>? lastTapAt,
+    Value<DateTime?>? endedAt,
+    Value<int>? activeMs,
+    Value<DateTime?>? resumedAt,
+    Value<int>? totalCount,
+    Value<int>? rounds,
+    Value<SessionStatus>? status,
+  }) {
+    return SessionsCompanion(
+      id: id ?? this.id,
+      counterId: counterId ?? this.counterId,
+      routineId: routineId ?? this.routineId,
+      startedAt: startedAt ?? this.startedAt,
+      lastTapAt: lastTapAt ?? this.lastTapAt,
+      endedAt: endedAt ?? this.endedAt,
+      activeMs: activeMs ?? this.activeMs,
+      resumedAt: resumedAt ?? this.resumedAt,
+      totalCount: totalCount ?? this.totalCount,
+      rounds: rounds ?? this.rounds,
+      status: status ?? this.status,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (counterId.present) {
+      map['counter_id'] = Variable<int>(counterId.value);
+    }
+    if (routineId.present) {
+      map['routine_id'] = Variable<int>(routineId.value);
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<DateTime>(startedAt.value);
+    }
+    if (lastTapAt.present) {
+      map['last_tap_at'] = Variable<DateTime>(lastTapAt.value);
+    }
+    if (endedAt.present) {
+      map['ended_at'] = Variable<DateTime>(endedAt.value);
+    }
+    if (activeMs.present) {
+      map['active_ms'] = Variable<int>(activeMs.value);
+    }
+    if (resumedAt.present) {
+      map['resumed_at'] = Variable<DateTime>(resumedAt.value);
+    }
+    if (totalCount.present) {
+      map['total_count'] = Variable<int>(totalCount.value);
+    }
+    if (rounds.present) {
+      map['rounds'] = Variable<int>(rounds.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(
+        $SessionsTable.$converterstatus.toSql(status.value),
+      );
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SessionsCompanion(')
+          ..write('id: $id, ')
+          ..write('counterId: $counterId, ')
+          ..write('routineId: $routineId, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('lastTapAt: $lastTapAt, ')
+          ..write('endedAt: $endedAt, ')
+          ..write('activeMs: $activeMs, ')
+          ..write('resumedAt: $resumedAt, ')
+          ..write('totalCount: $totalCount, ')
+          ..write('rounds: $rounds, ')
+          ..write('status: $status')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1300,6 +1957,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $CounterStatesTable counterStates = $CounterStatesTable(this);
   late final $DailyTotalsTable dailyTotals = $DailyTotalsTable(this);
   late final $SettingsTable settings = $SettingsTable(this);
+  late final $SessionsTable sessions = $SessionsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1309,6 +1967,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     counterStates,
     dailyTotals,
     settings,
+    sessions,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -1325,6 +1984,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('daily_totals', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'counters',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('sessions', kind: UpdateKind.update)],
     ),
   ]);
 }
@@ -1385,6 +2051,25 @@ final class $$CountersTableReferences
     ).filter((f) => f.counterId.id.sqlEquals($_itemColumn<int>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_dailyTotalsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$SessionsTable, List<Session>> _sessionsRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.sessions,
+    aliasName: 'counters__id__sessions__counter_id',
+  );
+
+  $$SessionsTableProcessedTableManager get sessionsRefs {
+    final manager = $$SessionsTableTableManager(
+      $_db,
+      $_db.sessions,
+    ).filter((f) => f.counterId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_sessionsRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -1481,6 +2166,31 @@ class $$CountersTableFilterComposer
           }) => $$DailyTotalsTableFilterComposer(
             $db: $db,
             $table: $db.dailyTotals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> sessionsRefs(
+    Expression<bool> Function($$SessionsTableFilterComposer f) f,
+  ) {
+    final $$SessionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.sessions,
+      getReferencedColumn: (t) => t.counterId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SessionsTableFilterComposer(
+            $db: $db,
+            $table: $db.sessions,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -1625,6 +2335,31 @@ class $$CountersTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> sessionsRefs<T extends Object>(
+    Expression<T> Function($$SessionsTableAnnotationComposer a) f,
+  ) {
+    final $$SessionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.sessions,
+      getReferencedColumn: (t) => t.counterId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SessionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.sessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$CountersTableTableManager
@@ -1640,7 +2375,11 @@ class $$CountersTableTableManager
           $$CountersTableUpdateCompanionBuilder,
           (Counter, $$CountersTableReferences),
           Counter,
-          PrefetchHooks Function({bool counterStatesRefs, bool dailyTotalsRefs})
+          PrefetchHooks Function({
+            bool counterStatesRefs,
+            bool dailyTotalsRefs,
+            bool sessionsRefs,
+          })
         > {
   $$CountersTableTableManager(_$AppDatabase db, $CountersTable table)
     : super(
@@ -1702,12 +2441,17 @@ class $$CountersTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({counterStatesRefs = false, dailyTotalsRefs = false}) {
+              ({
+                counterStatesRefs = false,
+                dailyTotalsRefs = false,
+                sessionsRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (counterStatesRefs) db.counterStates,
                     if (dailyTotalsRefs) db.dailyTotals,
+                    if (sessionsRefs) db.sessions,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -1752,6 +2496,26 @@ class $$CountersTableTableManager
                           referencedColumn: 'counter_id',
                           typedResults: items,
                         ),
+                      if (sessionsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Counter,
+                          $CountersTable,
+                          Session,
+                          $SessionsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CountersTableReferences
+                              ._sessionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CountersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).sessionsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'counter_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -1772,7 +2536,11 @@ typedef $$CountersTableProcessedTableManager =
       $$CountersTableUpdateCompanionBuilder,
       (Counter, $$CountersTableReferences),
       Counter,
-      PrefetchHooks Function({bool counterStatesRefs, bool dailyTotalsRefs})
+      PrefetchHooks Function({
+        bool counterStatesRefs,
+        bool dailyTotalsRefs,
+        bool sessionsRefs,
+      })
     >;
 typedef $$CounterStatesTableCreateCompanionBuilder =
     CounterStatesCompanion Function({
@@ -2483,6 +3251,430 @@ typedef $$SettingsTableProcessedTableManager =
       Setting,
       PrefetchHooks Function()
     >;
+typedef $$SessionsTableCreateCompanionBuilder = SessionsCompanion Function({
+  Value<int> id,
+  Value<int?> counterId,
+  Value<int?> routineId,
+  required DateTime startedAt,
+  required DateTime lastTapAt,
+  Value<DateTime?> endedAt,
+  Value<int> activeMs,
+  Value<DateTime?> resumedAt,
+  Value<int> totalCount,
+  Value<int> rounds,
+  required SessionStatus status,
+});
+typedef $$SessionsTableUpdateCompanionBuilder = SessionsCompanion Function({
+  Value<int> id,
+  Value<int?> counterId,
+  Value<int?> routineId,
+  Value<DateTime> startedAt,
+  Value<DateTime> lastTapAt,
+  Value<DateTime?> endedAt,
+  Value<int> activeMs,
+  Value<DateTime?> resumedAt,
+  Value<int> totalCount,
+  Value<int> rounds,
+  Value<SessionStatus> status,
+});
+
+final class $$SessionsTableReferences
+    extends BaseReferences<_$AppDatabase, $SessionsTable, Session> {
+  $$SessionsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $CountersTable _counterIdTable(_$AppDatabase db) =>
+      db.counters.createAlias('sessions__counter_id__counters__id');
+
+  $$CountersTableProcessedTableManager? get counterId {
+    final $_column = $_itemColumn<int>('counter_id');
+    if ($_column == null) return null;
+    final manager = $$CountersTableTableManager(
+      $_db,
+      $_db.counters,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_counterIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$SessionsTableFilterComposer
+    extends Composer<_$AppDatabase, $SessionsTable> {
+  $$SessionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get routineId => $composableBuilder(
+    column: $table.routineId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastTapAt => $composableBuilder(
+    column: $table.lastTapAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get endedAt => $composableBuilder(
+    column: $table.endedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get activeMs => $composableBuilder(
+    column: $table.activeMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get resumedAt => $composableBuilder(
+    column: $table.resumedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get totalCount => $composableBuilder(
+    column: $table.totalCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get rounds => $composableBuilder(
+    column: $table.rounds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<SessionStatus, SessionStatus, String>
+  get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  $$CountersTableFilterComposer get counterId {
+    final $$CountersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.counterId,
+      referencedTable: $db.counters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CountersTableFilterComposer(
+            $db: $db,
+            $table: $db.counters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SessionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SessionsTable> {
+  $$SessionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get routineId => $composableBuilder(
+    column: $table.routineId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastTapAt => $composableBuilder(
+    column: $table.lastTapAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get endedAt => $composableBuilder(
+    column: $table.endedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get activeMs => $composableBuilder(
+    column: $table.activeMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get resumedAt => $composableBuilder(
+    column: $table.resumedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get totalCount => $composableBuilder(
+    column: $table.totalCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get rounds => $composableBuilder(
+    column: $table.rounds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CountersTableOrderingComposer get counterId {
+    final $$CountersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.counterId,
+      referencedTable: $db.counters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CountersTableOrderingComposer(
+            $db: $db,
+            $table: $db.counters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SessionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SessionsTable> {
+  $$SessionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get routineId =>
+      $composableBuilder(column: $table.routineId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get lastTapAt =>
+      $composableBuilder(column: $table.lastTapAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get endedAt =>
+      $composableBuilder(column: $table.endedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get activeMs =>
+      $composableBuilder(column: $table.activeMs, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get resumedAt =>
+      $composableBuilder(column: $table.resumedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get totalCount => $composableBuilder(
+    column: $table.totalCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get rounds =>
+      $composableBuilder(column: $table.rounds, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<SessionStatus, String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  $$CountersTableAnnotationComposer get counterId {
+    final $$CountersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.counterId,
+      referencedTable: $db.counters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CountersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.counters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SessionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SessionsTable,
+          Session,
+          $$SessionsTableFilterComposer,
+          $$SessionsTableOrderingComposer,
+          $$SessionsTableAnnotationComposer,
+          $$SessionsTableCreateCompanionBuilder,
+          $$SessionsTableUpdateCompanionBuilder,
+          (Session, $$SessionsTableReferences),
+          Session,
+          PrefetchHooks Function({bool counterId})
+        > {
+  $$SessionsTableTableManager(_$AppDatabase db, $SessionsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SessionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SessionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SessionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int?> counterId = const Value.absent(),
+                Value<int?> routineId = const Value.absent(),
+                Value<DateTime> startedAt = const Value.absent(),
+                Value<DateTime> lastTapAt = const Value.absent(),
+                Value<DateTime?> endedAt = const Value.absent(),
+                Value<int> activeMs = const Value.absent(),
+                Value<DateTime?> resumedAt = const Value.absent(),
+                Value<int> totalCount = const Value.absent(),
+                Value<int> rounds = const Value.absent(),
+                Value<SessionStatus> status = const Value.absent(),
+              }) => SessionsCompanion(
+                id: id,
+                counterId: counterId,
+                routineId: routineId,
+                startedAt: startedAt,
+                lastTapAt: lastTapAt,
+                endedAt: endedAt,
+                activeMs: activeMs,
+                resumedAt: resumedAt,
+                totalCount: totalCount,
+                rounds: rounds,
+                status: status,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int?> counterId = const Value.absent(),
+                Value<int?> routineId = const Value.absent(),
+                required DateTime startedAt,
+                required DateTime lastTapAt,
+                Value<DateTime?> endedAt = const Value.absent(),
+                Value<int> activeMs = const Value.absent(),
+                Value<DateTime?> resumedAt = const Value.absent(),
+                Value<int> totalCount = const Value.absent(),
+                Value<int> rounds = const Value.absent(),
+                required SessionStatus status,
+              }) => SessionsCompanion.insert(
+                id: id,
+                counterId: counterId,
+                routineId: routineId,
+                startedAt: startedAt,
+                lastTapAt: lastTapAt,
+                endedAt: endedAt,
+                activeMs: activeMs,
+                resumedAt: resumedAt,
+                totalCount: totalCount,
+                rounds: rounds,
+                status: status,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SessionsTable, Session>(table),
+                  $$SessionsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({counterId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (counterId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.counterId,
+                        referencedTable: $$SessionsTableReferences
+                            ._counterIdTable(db),
+                        referencedColumn: $$SessionsTableReferences
+                            ._counterIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$SessionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SessionsTable,
+      Session,
+      $$SessionsTableFilterComposer,
+      $$SessionsTableOrderingComposer,
+      $$SessionsTableAnnotationComposer,
+      $$SessionsTableCreateCompanionBuilder,
+      $$SessionsTableUpdateCompanionBuilder,
+      (Session, $$SessionsTableReferences),
+      Session,
+      PrefetchHooks Function({bool counterId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2495,4 +3687,6 @@ class $AppDatabaseManager {
       $$DailyTotalsTableTableManager(_db, _db.dailyTotals);
   $$SettingsTableTableManager get settings =>
       $$SettingsTableTableManager(_db, _db.settings);
+  $$SessionsTableTableManager get sessions =>
+      $$SessionsTableTableManager(_db, _db.sessions);
 }
