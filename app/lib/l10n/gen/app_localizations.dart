@@ -343,12 +343,6 @@ abstract class AppLocalizations {
   /// **'Continue'**
   String get actionContinue;
 
-  /// No description provided for @comingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming in the next build step.'**
-  String get comingSoon;
-
   /// No description provided for @actionNew.
   ///
   /// In en, this message translates to:
@@ -702,6 +696,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last 14 days: {total} in all, today {today}'**
   String chartLabel(int total, int today);
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// No description provided for @settingsTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsTheme;
+
+  /// No description provided for @themeAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get themeAuto;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @settingsCounterView.
+  ///
+  /// In en, this message translates to:
+  /// **'Counter view'**
+  String get settingsCounterView;
+
+  /// No description provided for @viewRing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ring'**
+  String get viewRing;
+
+  /// No description provided for @viewBeads.
+  ///
+  /// In en, this message translates to:
+  /// **'Beads'**
+  String get viewBeads;
+
+  /// No description provided for @settingsFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get settingsFeedback;
+
+  /// No description provided for @settingsHaptics.
+  ///
+  /// In en, this message translates to:
+  /// **'Haptics'**
+  String get settingsHaptics;
+
+  /// No description provided for @hapticsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get hapticsOff;
+
+  /// No description provided for @hapticsLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get hapticsLight;
+
+  /// No description provided for @hapticsStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get hapticsStrong;
+
+  /// No description provided for @settingsSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound on tap'**
+  String get settingsSound;
+
+  /// No description provided for @settingsCounting.
+  ///
+  /// In en, this message translates to:
+  /// **'Counting'**
+  String get settingsCounting;
+
+  /// No description provided for @settingsKeepAwake.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep screen awake'**
+  String get settingsKeepAwake;
+
+  /// No description provided for @settingsKeepAwakeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'While the counter is open'**
+  String get settingsKeepAwakeHint;
+
+  /// No description provided for @settingsLeftHanded.
+  ///
+  /// In en, this message translates to:
+  /// **'Left-handed layout'**
+  String get settingsLeftHanded;
+
+  /// No description provided for @settingsLeftHandedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves the counter controls to the other side'**
+  String get settingsLeftHandedHint;
+
+  /// No description provided for @settingsGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get settingsGeneral;
+
+  /// No description provided for @settingsArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived counters'**
+  String get settingsArchived;
+
+  /// No description provided for @settingsArchivedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{None} =1{1 counter} other{{count} counters}}'**
+  String settingsArchivedCount(int count);
+
+  /// No description provided for @settingsPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get settingsPrivacy;
+
+  /// No description provided for @settingsPrivacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All data stays on this device'**
+  String get settingsPrivacyBody;
+
+  /// No description provided for @archivedEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing archived'**
+  String get archivedEmptyTitle;
+
+  /// No description provided for @archivedEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Counters you archive rest here with their history. Restore one any time.'**
+  String get archivedEmptyBody;
+
+  /// No description provided for @actionRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get actionRestore;
+
+  /// No description provided for @restoredToast.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} restored'**
+  String restoredToast(String name);
+
+  /// No description provided for @backToSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get backToSettings;
 }
 
 class _AppLocalizationsDelegate

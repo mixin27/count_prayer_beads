@@ -156,9 +156,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionContinue => 'Continue';
 
   @override
-  String get comingSoon => 'Coming in the next build step.';
-
-  @override
   String get actionNew => 'New';
 
   @override
@@ -386,4 +383,104 @@ class AppLocalizationsEn extends AppLocalizations {
   String chartLabel(int total, int today) {
     return 'Last 14 days: $total in all, today $today';
   }
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get settingsTheme => 'Theme';
+
+  @override
+  String get themeAuto => 'Auto';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get settingsCounterView => 'Counter view';
+
+  @override
+  String get viewRing => 'Ring';
+
+  @override
+  String get viewBeads => 'Beads';
+
+  @override
+  String get settingsFeedback => 'Feedback';
+
+  @override
+  String get settingsHaptics => 'Haptics';
+
+  @override
+  String get hapticsOff => 'Off';
+
+  @override
+  String get hapticsLight => 'Light';
+
+  @override
+  String get hapticsStrong => 'Strong';
+
+  @override
+  String get settingsSound => 'Sound on tap';
+
+  @override
+  String get settingsCounting => 'Counting';
+
+  @override
+  String get settingsKeepAwake => 'Keep screen awake';
+
+  @override
+  String get settingsKeepAwakeHint => 'While the counter is open';
+
+  @override
+  String get settingsLeftHanded => 'Left-handed layout';
+
+  @override
+  String get settingsLeftHandedHint =>
+      'Moves the counter controls to the other side';
+
+  @override
+  String get settingsGeneral => 'General';
+
+  @override
+  String get settingsArchived => 'Archived counters';
+
+  @override
+  String settingsArchivedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count counters',
+      one: '1 counter',
+      zero: 'None',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsPrivacy => 'Privacy';
+
+  @override
+  String get settingsPrivacyBody => 'All data stays on this device';
+
+  @override
+  String get archivedEmptyTitle => 'Nothing archived';
+
+  @override
+  String get archivedEmptyBody =>
+      'Counters you archive rest here with their history. Restore one any time.';
+
+  @override
+  String get actionRestore => 'Restore';
+
+  @override
+  String restoredToast(String name) {
+    return '$name restored';
+  }
+
+  @override
+  String get backToSettings => 'Settings';
 }

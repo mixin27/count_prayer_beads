@@ -1,10 +1,11 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show SystemSound, SystemSoundType;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/database.dart';
 import '../../data/providers.dart';
-import '../../design_system/haptics_provider.dart';
+import '../settings/settings_providers.dart';
 import '../sessions/domain/session_clock.dart';
 import 'domain/tally.dart';
 
@@ -208,6 +209,9 @@ class CounterController extends AsyncNotifier<CounterView> {
 
     final h = ref.read(hapticsProvider);
     next.atTarget ? h.targetReached() : h.tick();
+    if (ref.read(settingsProvider).sound) {
+      SystemSound.play(SystemSoundType.click);
+    }
 
     _enqueue(() async {
       final sessions = ref.read(sessionRepositoryProvider);

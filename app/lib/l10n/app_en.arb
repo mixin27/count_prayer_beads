@@ -94,7 +94,6 @@
   },
   "actionFinishSession": "Finish session",
   "actionContinue": "Continue",
-  "comingSoon": "Coming in the next build step.",
   "actionNew": "New",
   "countersHint": "Tap a counter to count · hold and drag to reorder · swipe left to archive or delete",
   "counterTargetLine": "Target {target}",
@@ -274,5 +273,48 @@
         "type": "int"
       }
     }
-  }
+  },
+  "settingsAppearance": "Appearance",
+  "settingsTheme": "Theme",
+  "themeAuto": "Auto",
+  "themeDark": "Dark",
+  "themeLight": "Light",
+  "settingsCounterView": "Counter view",
+  "viewRing": "Ring",
+  "viewBeads": "Beads",
+  "settingsFeedback": "Feedback",
+  "settingsHaptics": "Haptics",
+  "hapticsOff": "Off",
+  "hapticsLight": "Light",
+  "hapticsStrong": "Strong",
+  "settingsSound": "Sound on tap",
+  "settingsCounting": "Counting",
+  "settingsKeepAwake": "Keep screen awake",
+  "settingsKeepAwakeHint": "While the counter is open",
+  "settingsLeftHanded": "Left-handed layout",
+  "settingsLeftHandedHint": "Moves the counter controls to the other side",
+  "settingsGeneral": "General",
+  "settingsArchived": "Archived counters",
+  "settingsArchivedCount": "{count, plural, =0{None} =1{1 counter} other{{count} counters}}",
+  "@settingsArchivedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsPrivacy": "Privacy",
+  "settingsPrivacyBody": "All data stays on this device",
+  "archivedEmptyTitle": "Nothing archived",
+  "archivedEmptyBody": "Counters you archive rest here with their history. Restore one any time.",
+  "actionRestore": "Restore",
+  "restoredToast": "{name} restored",
+  "@restoredToast": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backToSettings": "Settings"
 }

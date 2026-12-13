@@ -1,18 +1,22 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../design_system/theme.dart';
+import '../features/settings/domain/app_settings.dart';
+import '../features/settings/settings_providers.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'router.dart';
 
-class CountPrayerBeadsApp extends StatefulWidget {
+class CountPrayerBeadsApp extends ConsumerStatefulWidget {
   const CountPrayerBeadsApp({super.key});
 
   @override
-  State<CountPrayerBeadsApp> createState() => _CountPrayerBeadsAppState();
+  ConsumerState<CountPrayerBeadsApp> createState() =>
+      _CountPrayerBeadsAppState();
 }
 
-class _CountPrayerBeadsAppState extends State<CountPrayerBeadsApp> {
+class _CountPrayerBeadsAppState extends ConsumerState<CountPrayerBeadsApp> {
   late final GoRouter _router = buildRouter();
 
   @override
@@ -23,13 +27,17 @@ class _CountPrayerBeadsAppState extends State<CountPrayerBeadsApp> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = ref.watch(settingsProvider.select((s) => s.theme));
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
       theme: buildCalmTheme(Brightness.light),
       darkTheme: buildCalmTheme(Brightness.dark),
-      // Dark first. A theme setting (system / dark / light) comes with Settings.
-      themeMode: ThemeMode.dark,
+      themeMode: switch (theme) {
+        ThemeChoice.system => ThemeMode.system,
+        ThemeChoice.dark => ThemeMode.dark,
+        ThemeChoice.light => ThemeMode.light,
+      },
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: _router,

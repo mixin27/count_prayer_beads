@@ -23,7 +23,7 @@
 
 ```
 app/lib/
-  main.dart            ProviderScope + app
+  main.dart            opens the database, reads settings, ProviderScope + app
   app/                 MaterialApp.router, router, bottom-nav shell
   design_system/       Calm tokens, theme, haptics, shared widgets
   features/
@@ -65,7 +65,9 @@ Schema history: v1 counters, counter_states, daily_totals, settings; v2 sessions
 
 - `/`: the counter, full screen, no bottom nav. It opens on launch at the last active counter.
 - `/counters`, `/history`, `/settings`: tabs of a `StatefulShellRoute` with the bottom nav. "Count" in the nav returns to `/`.
+- `/counters/:id` (counter stats) and `/settings/archived` (archived counters) are nested in their tabs.
 - Raw SQL writes use `customUpdate(..., updates: {table})`, never `customStatement`, so streams watching that table re-emit.
+- Settings live as key/value rows in `settings` (`AppSettings.toMap` / `fromMap`, unknown values fall back to defaults). `main` reads them before `runApp` and passes them in through `initialSettingsProvider`; `settingsProvider` holds the current value and saves each change in order. `hapticsProvider` follows the haptics setting.
 - History reads (`HistoryRepository`) are streams over `daily_totals` and finished `sessions`; streaks and totals are computed in `features/history/domain` (pure Dart, local calendar days via UTC dates so clock changes never skip a day).
 - Sheets (switcher, edit counter, edit routine, summaries) are modal bottom sheets on the root navigator (`useRootNavigator: true`), so they cover the bottom nav. They are not routes.
 

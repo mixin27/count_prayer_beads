@@ -15,6 +15,8 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - History: current and best streak (a run ending yesterday still counts), Today / This week / All time, a month heatmap with arrows back to the first counted month, and finished sessions. Empty state with "Start counting".
 - Counter stats (⋯ → Stats): all-time total, today, best day, day streak, last 14 days as bars, and that counter's sessions.
 - Design system: StreakBadge, HistoryCalendar, DayBars, RowGroup, ValueRow, EmptyState, SectionLabel.
+- Settings: theme (Dark / Light / Auto), counter view (Ring / Beads, also switched from the counter screen), haptics (Off / Light / Strong), sound on tap, keep screen awake, left-handed layout (mirrors the counter controls), and Archived counters with Restore and Delete. Changes apply at once and are saved; settings load before the first frame so the saved theme shows from launch.
+- Design system: GroupLabel, SettingRow, CalmSegmented, CalmSwitch.
 
 ### Fixed
 - Tap writes now notify drift watchers of `daily_totals` and `sessions`, so live views of those tables update.
