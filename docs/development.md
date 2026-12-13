@@ -21,7 +21,11 @@
 
 - `main` is always releasable. Work on `feat/…`, `fix/…`, `chore/…`, `docs/…` branches and open a pull request.
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/): `feat(counter): add lock mode`.
-- CI (analyze, format, test, Android build) must pass before merging.
+- CI must pass before merging. Two jobs run in parallel:
+  - **Format, analyze, test:** also fails if generated files (l10n, drift) are stale.
+  - **Android build:** an arm64 debug APK, with Gradle cached from `main`.
+- CI skips changes that only touch `docs/`, `design/` or Markdown files.
+- The Flutter version CI uses is `FLUTTER_VERSION` in `.github/workflows/ci.yml`; bump it together with your local Flutter.
 
 ## Releases
 
