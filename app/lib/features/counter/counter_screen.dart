@@ -1,78 +1,342 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../app/router.dart';
+import '../../design_system/haptics_provider.dart';
 import '../../design_system/theme.dart';
 import '../../design_system/tokens.dart';
+import '../../design_system/widgets/bead_string.dart';
+import '../../design_system/widgets/progress_ring.dart';
 import '../../l10n/gen/app_localizations.dart';
+import 'counter_controller.dart';
+import 'domain/tally.dart';
 
-/// Full-screen counter. Skeleton only: the real counter (ring / beads,
-/// persistence on every tap, sessions, lock) is built in Phase 1.
-class CounterScreen extends StatefulWidget {
+enum CounterViewMode { ring, beads }
+
+/// Full-screen counter. The whole screen is the tap surface; the edge
+/// controls sit on top of it. See the "Counter, ring view" screen design.
+class CounterScreen extends ConsumerStatefulWidget {
   const CounterScreen({super.key});
 
   @override
-  State<CounterScreen> createState() => _CounterScreenState();
+  ConsumerState<CounterScreen> createState() => _CounterScreenState();
 }
 
-class _CounterScreenState extends State<CounterScreen> {
-  // TODO(phase-1): replace with a persisted counter (written on every tap).
-  int _count = 0;
-  static const _target = 33;
+class _CounterScreenState extends ConsumerState<CounterScreen> {
+  // TODO(settings): persist the default view and keep-awake preference.
+  CounterViewMode _mode = CounterViewMode.ring;
+  bool _locked = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WakelockPlus.enable().catchError((_) {});
+  }
+
+  @override
+  void dispose() {
+    WakelockPlus.disable().catchError((_) {});
+    super.dispose();
+  }
+
+  void _setLocked(bool v) {
+    setState(() => _locked = v);
+    ref.read(hapticsProvider).lock();
+  }
+
+  Future<void> _confirmReset(CounterView v) async {
+    final l = AppLocalizations.of(context);
+    final c = context.calm;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(
+          l.resetTitle,
+          style: CalmText.title.copyWith(color: c.textPrimary),
+        ),
+        content: Text(
+          l.resetBody(v.name),
+          style: CalmText.body.copyWith(color: c.textSecondary),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(
+              l.actionCancel,
+              style: CalmText.label.copyWith(color: c.textSecondary),
+            ),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(
+              l.actionReset,
+              style: CalmText.label.copyWith(color: c.danger),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (ok == true) ref.read(counterControllerProvider.notifier).reset();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final async = ref.watch(counterControllerProvider);
+    return Scaffold(
+      body: SafeArea(
+        child: switch (async) {
+          AsyncData(:final value) => _body(context, value),
+          AsyncError(:final error) => Center(child: Text('$error')),
+          _ => const SizedBox.shrink(),
+        },
+      ),
+    );
+  }
+
+  Widget _body(BuildContext context, CounterView v) {
+    final c = context.calm;
+    final l = AppLocalizations.of(context);
+    final controller = ref.read(counterControllerProvider.notifier);
+    final t = v.tally;
+    final reached = t.atTarget;
+    final reduce = MediaQuery.disableAnimationsOf(context);
+    final edge = _locked ? 0.35 : 1.0;
+
+    return Stack(
+      children: [
+        // Tap surface: the whole screen.
+        Positioned.fill(
+          child: Semantics(
+            button: true,
+            label: l.counterTapLabel,
+            value: '${t.count}',
+            child: GestureDetector(
+              key: const Key('tap-surface'),
+              behavior: HitTestBehavior.opaque,
+              onTap: controller.tap,
+              child: Center(
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    // Bloom behind the ring when a round completes.
+                    AnimatedOpacity(
+                      opacity: reached ? 0.9 : 0,
+                      duration: reduce ? Duration.zero : CalmDuration.bloom,
+                      curve: Curves.easeOut,
+                      child: AnimatedScale(
+                        scale: reached ? 1 : 0.8,
+                        duration: reduce ? Duration.zero : CalmDuration.bloom,
+                        curve: Curves.easeOutCubic,
+                        child: Container(
+                          width: 420,
+                          height: 420,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: c.accentSoft,
+                          ),
+                        ),
+                      ),
+                    ),
+                    _countView(context, v),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        // Top row: menu, name, view toggle.
+        Positioned(
+          left: CalmSpace.s4,
+          right: CalmSpace.s4,
+          top: CalmSpace.s4,
+          child: Row(
+            children: [
+              Opacity(
+                opacity: edge,
+                child: IconButton(
+                  tooltip: l.menuLabel,
+                  icon: Icon(Icons.menu, color: c.textSecondary),
+                  onPressed: _locked ? null : () => context.go(Routes.counters),
+                ),
+              ),
+              Expanded(
+                child: Text(
+                  v.name,
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                  style: CalmText.label.copyWith(color: c.textSecondary),
+                ),
+              ),
+              Opacity(
+                opacity: edge,
+                child: IconButton(
+                  tooltip: _mode == CounterViewMode.ring
+                      ? l.counterToBeads
+                      : l.counterToRing,
+                  icon: Icon(
+                    _mode == CounterViewMode.ring
+                        ? Icons.more_horiz
+                        : Icons.radio_button_unchecked,
+                    color: c.textSecondary,
+                  ),
+                  onPressed: _locked
+                      ? null
+                      : () => setState(
+                          () => _mode = _mode == CounterViewMode.ring
+                              ? CounterViewMode.beads
+                              : CounterViewMode.ring,
+                        ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        // Bottom row: undo, reset, lock.
+        Positioned(
+          left: CalmSpace.s8,
+          right: CalmSpace.s8,
+          bottom: CalmSpace.s8,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                _locked ? l.counterLockedHint : l.counterTapHint,
+                style: CalmText.caption.copyWith(color: c.textMuted),
+              ),
+              const SizedBox(height: CalmSpace.s4),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _EdgeButton(
+                    icon: Icons.undo,
+                    label: l.counterUndo,
+                    opacity: edge,
+                    onTap: _locked ? null : controller.undo,
+                  ),
+                  _EdgeButton(
+                    icon: Icons.refresh,
+                    label: l.counterReset,
+                    opacity: edge,
+                    onTap: _locked || t.count == 0
+                        ? null
+                        : () => _confirmReset(v),
+                  ),
+                  _EdgeButton(
+                    icon: _locked ? Icons.lock : Icons.lock_open,
+                    label: _locked ? l.counterUnlock : l.counterLock,
+                    active: _locked,
+                    onTap: _locked ? null : () => _setLocked(true),
+                    onLongPress: _locked ? () => _setLocked(false) : null,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _countView(BuildContext context, CounterView v) {
+    final c = context.calm;
+    final l = AppLocalizations.of(context);
+    final t = v.tally;
+    final caption = Text(
+      _caption(l, t, v.today),
+      key: const Key('counter-caption'),
+      style: CalmText.body.copyWith(
+        color: t.atTarget ? c.success : c.textMuted,
+      ),
+    );
+    final count = SizedBox(
+      width: 220,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          '${t.count}',
+          key: const Key('counter-count'),
+          style: CalmText.countDisplay.copyWith(color: c.textPrimary),
+        ),
+      ),
+    );
+    return switch (_mode) {
+      CounterViewMode.ring => ProgressRing(
+        progress: t.progress,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            count,
+            const SizedBox(height: CalmSpace.s1),
+            caption,
+          ],
+        ),
+      ),
+      CounterViewMode.beads => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          count,
+          const SizedBox(height: CalmSpace.s2),
+          caption,
+          const SizedBox(height: CalmSpace.s8),
+          BeadString(count: t.count, target: t.target),
+        ],
+      ),
+    };
+  }
+
+  String _caption(AppLocalizations l, Tally t, int today) {
+    if (!t.hasTarget) return l.counterNoTarget(today);
+    if (t.atTarget) return l.counterRoundComplete(t.rounds);
+    return l.counterOfTarget(t.target, t.currentRound);
+  }
+}
+
+/// A 56-pt round edge control from the screen design.
+class _EdgeButton extends StatelessWidget {
+  const _EdgeButton({
+    required this.icon,
+    required this.label,
+    this.onTap,
+    this.onLongPress,
+    this.opacity = 1,
+    this.active = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
+  final double opacity;
+  final bool active;
+
+  static const double _size = 56;
 
   @override
   Widget build(BuildContext context) {
     final c = context.calm;
-    final l = AppLocalizations.of(context);
-    return Scaffold(
-      body: SafeArea(
-        child: Stack(
-          children: [
-            Positioned.fill(
-              child: Semantics(
-                button: true,
-                label: l.counterTapLabel,
-                value: '$_count',
-                child: GestureDetector(
-                  key: const Key('tap-surface'),
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => setState(() => _count++),
-                  child: Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          '$_count',
-                          style: CalmText.countDisplay.copyWith(
-                            color: c.textPrimary,
-                          ),
-                        ),
-                        const SizedBox(height: CalmSpace.s2),
-                        Text(
-                          l.counterOfTarget(_target, _count ~/ _target + 1),
-                          style: CalmText.body.copyWith(color: c.textSecondary),
-                        ),
-                        const SizedBox(height: CalmSpace.s8),
-                        Text(
-                          l.counterTapHint,
-                          style: CalmText.caption.copyWith(color: c.textMuted),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+    return Opacity(
+      opacity: opacity,
+      child: Tooltip(
+        message: label,
+        child: Semantics(
+          button: true,
+          label: label,
+          enabled: onTap != null || onLongPress != null,
+          child: Material(
+            color: active ? c.accentSoft : c.surfaceRaised,
+            shape: const CircleBorder(),
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: onTap,
+              onLongPress: onLongPress,
+              child: SizedBox.square(
+                dimension: _size,
+                child: Icon(icon, color: active ? c.accent : c.textSecondary),
               ),
             ),
-            Positioned(
-              top: CalmSpace.s2,
-              left: CalmSpace.s2,
-              child: IconButton(
-                tooltip: l.menuLabel,
-                icon: Icon(Icons.menu, color: c.textSecondary),
-                onPressed: () => context.go(Routes.counters),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

@@ -5,18 +5,57 @@
   "navCounters": "Counters",
   "navHistory": "History",
   "navSettings": "Settings",
-  "counterTapHint": "Tap anywhere to start a session",
   "counterOfTarget": "of {target} · round {round}",
   "@counterOfTarget": {
     "placeholders": {
-      "target": { "type": "int" },
-      "round": { "type": "int" }
+      "target": {
+        "type": "int"
+      },
+      "round": {
+        "type": "int"
+      }
     }
   },
-  "counterTapLabel": "Count. Tap anywhere",
+  "counterTapLabel": "Count. Tap anywhere on the screen",
   "menuLabel": "Menu",
   "countersTitle": "Counters",
   "historyTitle": "History",
   "settingsTitle": "Settings",
+  "counterTapHint": "Tap anywhere to count",
+  "counterLockedHint": "Locked · taps still count",
+  "counterLockedBanner": "Locked · hold to unlock",
+  "counterRoundComplete": "Round complete · {rounds, plural, =1{1 round} other{{rounds} rounds}}",
+  "@counterRoundComplete": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "counterNoTarget": "No target · {today} today",
+  "@counterNoTarget": {
+    "placeholders": {
+      "today": {
+        "type": "int"
+      }
+    }
+  },
+  "counterUndo": "Undo last count",
+  "counterReset": "Reset count",
+  "counterLock": "Lock controls",
+  "counterUnlock": "Hold to unlock controls",
+  "counterToBeads": "Switch to bead view",
+  "counterToRing": "Switch to ring view",
+  "resetTitle": "Reset this count?",
+  "resetBody": "{name} goes back to 0. Today’s history is kept.",
+  "@resetBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actionCancel": "Cancel",
+  "actionReset": "Reset",
   "comingSoon": "Coming in the next build step."
 }

@@ -7,5 +7,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 ### Added
 - Project setup: Flutter app in `app/`, Calm design system tokens, theme and haptics in Dart.
 - Navigation skeleton: full-screen counter plus Counters, History and Settings tabs.
+- Counter: tap anywhere to count, ring and bead views, undo, confirmed reset, lock mode (hold to unlock), round-complete bloom, haptics and keep-awake.
+- Storage (drift / SQLite): every tap saves the count and today's total in one transaction; the last counter reopens on launch.
 - Documentation: architecture, roadmap, development guide, design system, prototype, decision records.
 - GitHub: CI (format, analyze, test, Android build), issue and pull request templates, Dependabot.

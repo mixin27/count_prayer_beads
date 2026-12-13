@@ -1,0 +1,2498 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'database.dart';
+
+// ignore_for_file: type=lint
+class $CountersTable extends Counters with TableInfo<$CountersTable, Counter> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CountersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 40,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _targetMeta = const VerificationMeta('target');
+  @override
+  late final GeneratedColumn<int> target = GeneratedColumn<int>(
+    'target',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(33),
+  );
+  static const VerificationMeta _autoResetMeta = const VerificationMeta(
+    'autoReset',
+  );
+  @override
+  late final GeneratedColumn<bool> autoReset = GeneratedColumn<bool>(
+    'auto_reset',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("auto_reset" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _colorIndexMeta = const VerificationMeta(
+    'colorIndex',
+  );
+  @override
+  late final GeneratedColumn<int> colorIndex = GeneratedColumn<int>(
+    'color_index',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _archivedMeta = const VerificationMeta(
+    'archived',
+  );
+  @override
+  late final GeneratedColumn<bool> archived = GeneratedColumn<bool>(
+    'archived',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("archived" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    target,
+    autoReset,
+    colorIndex,
+    sortOrder,
+    createdAt,
+    archived,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'counters';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Counter> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('target')) {
+      context.handle(
+        _targetMeta,
+        target.isAcceptableOrUnknown(data['target']!, _targetMeta),
+      );
+    }
+    if (data.containsKey('auto_reset')) {
+      context.handle(
+        _autoResetMeta,
+        autoReset.isAcceptableOrUnknown(data['auto_reset']!, _autoResetMeta),
+      );
+    }
+    if (data.containsKey('color_index')) {
+      context.handle(
+        _colorIndexMeta,
+        colorIndex.isAcceptableOrUnknown(data['color_index']!, _colorIndexMeta),
+      );
+    }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('archived')) {
+      context.handle(
+        _archivedMeta,
+        archived.isAcceptableOrUnknown(data['archived']!, _archivedMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Counter map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Counter(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      target: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}target'],
+      )!,
+      autoReset: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}auto_reset'],
+      )!,
+      colorIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}color_index'],
+      )!,
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      archived: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}archived'],
+      )!,
+    );
+  }
+
+  @override
+  $CountersTable createAlias(String alias) {
+    return $CountersTable(attachedDatabase, alias);
+  }
+}
+
+class Counter extends DataClass implements Insertable<Counter> {
+  final int id;
+  final String name;
+
+  /// 0 means no target.
+  final int target;
+  final bool autoReset;
+
+  /// Index into `CalmColors.counterSwatches`.
+  final int colorIndex;
+  final int sortOrder;
+  final DateTime createdAt;
+  final bool archived;
+  const Counter({
+    required this.id,
+    required this.name,
+    required this.target,
+    required this.autoReset,
+    required this.colorIndex,
+    required this.sortOrder,
+    required this.createdAt,
+    required this.archived,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['name'] = Variable<String>(name);
+    map['target'] = Variable<int>(target);
+    map['auto_reset'] = Variable<bool>(autoReset);
+    map['color_index'] = Variable<int>(colorIndex);
+    map['sort_order'] = Variable<int>(sortOrder);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['archived'] = Variable<bool>(archived);
+    return map;
+  }
+
+  CountersCompanion toCompanion(bool nullToAbsent) {
+    return CountersCompanion(
+      id: Value(id),
+      name: Value(name),
+      target: Value(target),
+      autoReset: Value(autoReset),
+      colorIndex: Value(colorIndex),
+      sortOrder: Value(sortOrder),
+      createdAt: Value(createdAt),
+      archived: Value(archived),
+    );
+  }
+
+  factory Counter.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Counter(
+      id: serializer.fromJson<int>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      target: serializer.fromJson<int>(json['target']),
+      autoReset: serializer.fromJson<bool>(json['autoReset']),
+      colorIndex: serializer.fromJson<int>(json['colorIndex']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      archived: serializer.fromJson<bool>(json['archived']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'name': serializer.toJson<String>(name),
+      'target': serializer.toJson<int>(target),
+      'autoReset': serializer.toJson<bool>(autoReset),
+      'colorIndex': serializer.toJson<int>(colorIndex),
+      'sortOrder': serializer.toJson<int>(sortOrder),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'archived': serializer.toJson<bool>(archived),
+    };
+  }
+
+  Counter copyWith({
+    int? id,
+    String? name,
+    int? target,
+    bool? autoReset,
+    int? colorIndex,
+    int? sortOrder,
+    DateTime? createdAt,
+    bool? archived,
+  }) => Counter(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    target: target ?? this.target,
+    autoReset: autoReset ?? this.autoReset,
+    colorIndex: colorIndex ?? this.colorIndex,
+    sortOrder: sortOrder ?? this.sortOrder,
+    createdAt: createdAt ?? this.createdAt,
+    archived: archived ?? this.archived,
+  );
+  Counter copyWithCompanion(CountersCompanion data) {
+    return Counter(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      target: data.target.present ? data.target.value : this.target,
+      autoReset: data.autoReset.present ? data.autoReset.value : this.autoReset,
+      colorIndex: data.colorIndex.present
+          ? data.colorIndex.value
+          : this.colorIndex,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      archived: data.archived.present ? data.archived.value : this.archived,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Counter(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('target: $target, ')
+          ..write('autoReset: $autoReset, ')
+          ..write('colorIndex: $colorIndex, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('archived: $archived')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    name,
+    target,
+    autoReset,
+    colorIndex,
+    sortOrder,
+    createdAt,
+    archived,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Counter &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.target == this.target &&
+          other.autoReset == this.autoReset &&
+          other.colorIndex == this.colorIndex &&
+          other.sortOrder == this.sortOrder &&
+          other.createdAt == this.createdAt &&
+          other.archived == this.archived);
+}
+
+class CountersCompanion extends UpdateCompanion<Counter> {
+  final Value<int> id;
+  final Value<String> name;
+  final Value<int> target;
+  final Value<bool> autoReset;
+  final Value<int> colorIndex;
+  final Value<int> sortOrder;
+  final Value<DateTime> createdAt;
+  final Value<bool> archived;
+  const CountersCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.target = const Value.absent(),
+    this.autoReset = const Value.absent(),
+    this.colorIndex = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.archived = const Value.absent(),
+  });
+  CountersCompanion.insert({
+    this.id = const Value.absent(),
+    required String name,
+    this.target = const Value.absent(),
+    this.autoReset = const Value.absent(),
+    this.colorIndex = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+    required DateTime createdAt,
+    this.archived = const Value.absent(),
+  }) : name = Value(name),
+       createdAt = Value(createdAt);
+  static Insertable<Counter> custom({
+    Expression<int>? id,
+    Expression<String>? name,
+    Expression<int>? target,
+    Expression<bool>? autoReset,
+    Expression<int>? colorIndex,
+    Expression<int>? sortOrder,
+    Expression<DateTime>? createdAt,
+    Expression<bool>? archived,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (target != null) 'target': target,
+      if (autoReset != null) 'auto_reset': autoReset,
+      if (colorIndex != null) 'color_index': colorIndex,
+      if (sortOrder != null) 'sort_order': sortOrder,
+      if (createdAt != null) 'created_at': createdAt,
+      if (archived != null) 'archived': archived,
+    });
+  }
+
+  CountersCompanion copyWith({
+    Value<int>? id,
+    Value<String>? name,
+    Value<int>? target,
+    Value<bool>? autoReset,
+    Value<int>? colorIndex,
+    Value<int>? sortOrder,
+    Value<DateTime>? createdAt,
+    Value<bool>? archived,
+  }) {
+    return CountersCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      target: target ?? this.target,
+      autoReset: autoReset ?? this.autoReset,
+      colorIndex: colorIndex ?? this.colorIndex,
+      sortOrder: sortOrder ?? this.sortOrder,
+      createdAt: createdAt ?? this.createdAt,
+      archived: archived ?? this.archived,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (target.present) {
+      map['target'] = Variable<int>(target.value);
+    }
+    if (autoReset.present) {
+      map['auto_reset'] = Variable<bool>(autoReset.value);
+    }
+    if (colorIndex.present) {
+      map['color_index'] = Variable<int>(colorIndex.value);
+    }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (archived.present) {
+      map['archived'] = Variable<bool>(archived.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CountersCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('target: $target, ')
+          ..write('autoReset: $autoReset, ')
+          ..write('colorIndex: $colorIndex, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('archived: $archived')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CounterStatesTable extends CounterStates
+    with TableInfo<$CounterStatesTable, CounterState> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CounterStatesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _counterIdMeta = const VerificationMeta(
+    'counterId',
+  );
+  @override
+  late final GeneratedColumn<int> counterId = GeneratedColumn<int>(
+    'counter_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES counters (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _currentCountMeta = const VerificationMeta(
+    'currentCount',
+  );
+  @override
+  late final GeneratedColumn<int> currentCount = GeneratedColumn<int>(
+    'current_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _roundsCompletedMeta = const VerificationMeta(
+    'roundsCompleted',
+  );
+  @override
+  late final GeneratedColumn<int> roundsCompleted = GeneratedColumn<int>(
+    'rounds_completed',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    counterId,
+    currentCount,
+    roundsCompleted,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'counter_states';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CounterState> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('counter_id')) {
+      context.handle(
+        _counterIdMeta,
+        counterId.isAcceptableOrUnknown(data['counter_id']!, _counterIdMeta),
+      );
+    }
+    if (data.containsKey('current_count')) {
+      context.handle(
+        _currentCountMeta,
+        currentCount.isAcceptableOrUnknown(
+          data['current_count']!,
+          _currentCountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('rounds_completed')) {
+      context.handle(
+        _roundsCompletedMeta,
+        roundsCompleted.isAcceptableOrUnknown(
+          data['rounds_completed']!,
+          _roundsCompletedMeta,
+        ),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {counterId};
+  @override
+  CounterState map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CounterState(
+      counterId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}counter_id'],
+      )!,
+      currentCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}current_count'],
+      )!,
+      roundsCompleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rounds_completed'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $CounterStatesTable createAlias(String alias) {
+    return $CounterStatesTable(attachedDatabase, alias);
+  }
+}
+
+class CounterState extends DataClass implements Insertable<CounterState> {
+  final int counterId;
+  final int currentCount;
+  final int roundsCompleted;
+  final DateTime updatedAt;
+  const CounterState({
+    required this.counterId,
+    required this.currentCount,
+    required this.roundsCompleted,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['counter_id'] = Variable<int>(counterId);
+    map['current_count'] = Variable<int>(currentCount);
+    map['rounds_completed'] = Variable<int>(roundsCompleted);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  CounterStatesCompanion toCompanion(bool nullToAbsent) {
+    return CounterStatesCompanion(
+      counterId: Value(counterId),
+      currentCount: Value(currentCount),
+      roundsCompleted: Value(roundsCompleted),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory CounterState.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CounterState(
+      counterId: serializer.fromJson<int>(json['counterId']),
+      currentCount: serializer.fromJson<int>(json['currentCount']),
+      roundsCompleted: serializer.fromJson<int>(json['roundsCompleted']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'counterId': serializer.toJson<int>(counterId),
+      'currentCount': serializer.toJson<int>(currentCount),
+      'roundsCompleted': serializer.toJson<int>(roundsCompleted),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  CounterState copyWith({
+    int? counterId,
+    int? currentCount,
+    int? roundsCompleted,
+    DateTime? updatedAt,
+  }) => CounterState(
+    counterId: counterId ?? this.counterId,
+    currentCount: currentCount ?? this.currentCount,
+    roundsCompleted: roundsCompleted ?? this.roundsCompleted,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  CounterState copyWithCompanion(CounterStatesCompanion data) {
+    return CounterState(
+      counterId: data.counterId.present ? data.counterId.value : this.counterId,
+      currentCount: data.currentCount.present
+          ? data.currentCount.value
+          : this.currentCount,
+      roundsCompleted: data.roundsCompleted.present
+          ? data.roundsCompleted.value
+          : this.roundsCompleted,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CounterState(')
+          ..write('counterId: $counterId, ')
+          ..write('currentCount: $currentCount, ')
+          ..write('roundsCompleted: $roundsCompleted, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(counterId, currentCount, roundsCompleted, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CounterState &&
+          other.counterId == this.counterId &&
+          other.currentCount == this.currentCount &&
+          other.roundsCompleted == this.roundsCompleted &&
+          other.updatedAt == this.updatedAt);
+}
+
+class CounterStatesCompanion extends UpdateCompanion<CounterState> {
+  final Value<int> counterId;
+  final Value<int> currentCount;
+  final Value<int> roundsCompleted;
+  final Value<DateTime> updatedAt;
+  const CounterStatesCompanion({
+    this.counterId = const Value.absent(),
+    this.currentCount = const Value.absent(),
+    this.roundsCompleted = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  CounterStatesCompanion.insert({
+    this.counterId = const Value.absent(),
+    this.currentCount = const Value.absent(),
+    this.roundsCompleted = const Value.absent(),
+    required DateTime updatedAt,
+  }) : updatedAt = Value(updatedAt);
+  static Insertable<CounterState> custom({
+    Expression<int>? counterId,
+    Expression<int>? currentCount,
+    Expression<int>? roundsCompleted,
+    Expression<DateTime>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (counterId != null) 'counter_id': counterId,
+      if (currentCount != null) 'current_count': currentCount,
+      if (roundsCompleted != null) 'rounds_completed': roundsCompleted,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  CounterStatesCompanion copyWith({
+    Value<int>? counterId,
+    Value<int>? currentCount,
+    Value<int>? roundsCompleted,
+    Value<DateTime>? updatedAt,
+  }) {
+    return CounterStatesCompanion(
+      counterId: counterId ?? this.counterId,
+      currentCount: currentCount ?? this.currentCount,
+      roundsCompleted: roundsCompleted ?? this.roundsCompleted,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (counterId.present) {
+      map['counter_id'] = Variable<int>(counterId.value);
+    }
+    if (currentCount.present) {
+      map['current_count'] = Variable<int>(currentCount.value);
+    }
+    if (roundsCompleted.present) {
+      map['rounds_completed'] = Variable<int>(roundsCompleted.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CounterStatesCompanion(')
+          ..write('counterId: $counterId, ')
+          ..write('currentCount: $currentCount, ')
+          ..write('roundsCompleted: $roundsCompleted, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $DailyTotalsTable extends DailyTotals
+    with TableInfo<$DailyTotalsTable, DailyTotal> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DailyTotalsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _counterIdMeta = const VerificationMeta(
+    'counterId',
+  );
+  @override
+  late final GeneratedColumn<int> counterId = GeneratedColumn<int>(
+    'counter_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES counters (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _dayMeta = const VerificationMeta('day');
+  @override
+  late final GeneratedColumn<String> day = GeneratedColumn<String>(
+    'day',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 10,
+      maxTextLength: 10,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _totalMeta = const VerificationMeta('total');
+  @override
+  late final GeneratedColumn<int> total = GeneratedColumn<int>(
+    'total',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [counterId, day, total];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'daily_totals';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DailyTotal> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('counter_id')) {
+      context.handle(
+        _counterIdMeta,
+        counterId.isAcceptableOrUnknown(data['counter_id']!, _counterIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_counterIdMeta);
+    }
+    if (data.containsKey('day')) {
+      context.handle(
+        _dayMeta,
+        day.isAcceptableOrUnknown(data['day']!, _dayMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dayMeta);
+    }
+    if (data.containsKey('total')) {
+      context.handle(
+        _totalMeta,
+        total.isAcceptableOrUnknown(data['total']!, _totalMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {counterId, day};
+  @override
+  DailyTotal map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DailyTotal(
+      counterId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}counter_id'],
+      )!,
+      day: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}day'],
+      )!,
+      total: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total'],
+      )!,
+    );
+  }
+
+  @override
+  $DailyTotalsTable createAlias(String alias) {
+    return $DailyTotalsTable(attachedDatabase, alias);
+  }
+}
+
+class DailyTotal extends DataClass implements Insertable<DailyTotal> {
+  final int counterId;
+  final String day;
+  final int total;
+  const DailyTotal({
+    required this.counterId,
+    required this.day,
+    required this.total,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['counter_id'] = Variable<int>(counterId);
+    map['day'] = Variable<String>(day);
+    map['total'] = Variable<int>(total);
+    return map;
+  }
+
+  DailyTotalsCompanion toCompanion(bool nullToAbsent) {
+    return DailyTotalsCompanion(
+      counterId: Value(counterId),
+      day: Value(day),
+      total: Value(total),
+    );
+  }
+
+  factory DailyTotal.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DailyTotal(
+      counterId: serializer.fromJson<int>(json['counterId']),
+      day: serializer.fromJson<String>(json['day']),
+      total: serializer.fromJson<int>(json['total']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'counterId': serializer.toJson<int>(counterId),
+      'day': serializer.toJson<String>(day),
+      'total': serializer.toJson<int>(total),
+    };
+  }
+
+  DailyTotal copyWith({int? counterId, String? day, int? total}) => DailyTotal(
+    counterId: counterId ?? this.counterId,
+    day: day ?? this.day,
+    total: total ?? this.total,
+  );
+  DailyTotal copyWithCompanion(DailyTotalsCompanion data) {
+    return DailyTotal(
+      counterId: data.counterId.present ? data.counterId.value : this.counterId,
+      day: data.day.present ? data.day.value : this.day,
+      total: data.total.present ? data.total.value : this.total,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DailyTotal(')
+          ..write('counterId: $counterId, ')
+          ..write('day: $day, ')
+          ..write('total: $total')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(counterId, day, total);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DailyTotal &&
+          other.counterId == this.counterId &&
+          other.day == this.day &&
+          other.total == this.total);
+}
+
+class DailyTotalsCompanion extends UpdateCompanion<DailyTotal> {
+  final Value<int> counterId;
+  final Value<String> day;
+  final Value<int> total;
+  final Value<int> rowid;
+  const DailyTotalsCompanion({
+    this.counterId = const Value.absent(),
+    this.day = const Value.absent(),
+    this.total = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DailyTotalsCompanion.insert({
+    required int counterId,
+    required String day,
+    this.total = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : counterId = Value(counterId),
+       day = Value(day);
+  static Insertable<DailyTotal> custom({
+    Expression<int>? counterId,
+    Expression<String>? day,
+    Expression<int>? total,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (counterId != null) 'counter_id': counterId,
+      if (day != null) 'day': day,
+      if (total != null) 'total': total,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DailyTotalsCompanion copyWith({
+    Value<int>? counterId,
+    Value<String>? day,
+    Value<int>? total,
+    Value<int>? rowid,
+  }) {
+    return DailyTotalsCompanion(
+      counterId: counterId ?? this.counterId,
+      day: day ?? this.day,
+      total: total ?? this.total,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (counterId.present) {
+      map['counter_id'] = Variable<int>(counterId.value);
+    }
+    if (day.present) {
+      map['day'] = Variable<String>(day.value);
+    }
+    if (total.present) {
+      map['total'] = Variable<int>(total.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DailyTotalsCompanion(')
+          ..write('counterId: $counterId, ')
+          ..write('day: $day, ')
+          ..write('total: $total, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SettingsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _keyMeta = const VerificationMeta('key');
+  @override
+  late final GeneratedColumn<String> key = GeneratedColumn<String>(
+    'key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _valueMeta = const VerificationMeta('value');
+  @override
+  late final GeneratedColumn<String> value = GeneratedColumn<String>(
+    'value',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [key, value];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'settings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Setting> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('key')) {
+      context.handle(
+        _keyMeta,
+        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_keyMeta);
+    }
+    if (data.containsKey('value')) {
+      context.handle(
+        _valueMeta,
+        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_valueMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {key};
+  @override
+  Setting map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Setting(
+      key: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}key'],
+      )!,
+      value: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}value'],
+      )!,
+    );
+  }
+
+  @override
+  $SettingsTable createAlias(String alias) {
+    return $SettingsTable(attachedDatabase, alias);
+  }
+}
+
+class Setting extends DataClass implements Insertable<Setting> {
+  final String key;
+  final String value;
+  const Setting({required this.key, required this.value});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['key'] = Variable<String>(key);
+    map['value'] = Variable<String>(value);
+    return map;
+  }
+
+  SettingsCompanion toCompanion(bool nullToAbsent) {
+    return SettingsCompanion(key: Value(key), value: Value(value));
+  }
+
+  factory Setting.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Setting(
+      key: serializer.fromJson<String>(json['key']),
+      value: serializer.fromJson<String>(json['value']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'key': serializer.toJson<String>(key),
+      'value': serializer.toJson<String>(value),
+    };
+  }
+
+  Setting copyWith({String? key, String? value}) =>
+      Setting(key: key ?? this.key, value: value ?? this.value);
+  Setting copyWithCompanion(SettingsCompanion data) {
+    return Setting(
+      key: data.key.present ? data.key.value : this.key,
+      value: data.value.present ? data.value.value : this.value,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Setting(')
+          ..write('key: $key, ')
+          ..write('value: $value')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(key, value);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Setting && other.key == this.key && other.value == this.value);
+}
+
+class SettingsCompanion extends UpdateCompanion<Setting> {
+  final Value<String> key;
+  final Value<String> value;
+  final Value<int> rowid;
+  const SettingsCompanion({
+    this.key = const Value.absent(),
+    this.value = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SettingsCompanion.insert({
+    required String key,
+    required String value,
+    this.rowid = const Value.absent(),
+  }) : key = Value(key),
+       value = Value(value);
+  static Insertable<Setting> custom({
+    Expression<String>? key,
+    Expression<String>? value,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (key != null) 'key': key,
+      if (value != null) 'value': value,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SettingsCompanion copyWith({
+    Value<String>? key,
+    Value<String>? value,
+    Value<int>? rowid,
+  }) {
+    return SettingsCompanion(
+      key: key ?? this.key,
+      value: value ?? this.value,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (key.present) {
+      map['key'] = Variable<String>(key.value);
+    }
+    if (value.present) {
+      map['value'] = Variable<String>(value.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SettingsCompanion(')
+          ..write('key: $key, ')
+          ..write('value: $value, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+abstract class _$AppDatabase extends GeneratedDatabase {
+  _$AppDatabase(QueryExecutor e) : super(e);
+  $AppDatabaseManager get managers => $AppDatabaseManager(this);
+  late final $CountersTable counters = $CountersTable(this);
+  late final $CounterStatesTable counterStates = $CounterStatesTable(this);
+  late final $DailyTotalsTable dailyTotals = $DailyTotalsTable(this);
+  late final $SettingsTable settings = $SettingsTable(this);
+  @override
+  Iterable<TableInfo<Table, Object?>> get allTables =>
+      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  @override
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    counters,
+    counterStates,
+    dailyTotals,
+    settings,
+  ];
+  @override
+  StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'counters',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('counter_states', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'counters',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('daily_totals', kind: UpdateKind.delete)],
+    ),
+  ]);
+}
+
+typedef $$CountersTableCreateCompanionBuilder = CountersCompanion Function({
+  Value<int> id,
+  required String name,
+  Value<int> target,
+  Value<bool> autoReset,
+  Value<int> colorIndex,
+  Value<int> sortOrder,
+  required DateTime createdAt,
+  Value<bool> archived,
+});
+typedef $$CountersTableUpdateCompanionBuilder = CountersCompanion Function({
+  Value<int> id,
+  Value<String> name,
+  Value<int> target,
+  Value<bool> autoReset,
+  Value<int> colorIndex,
+  Value<int> sortOrder,
+  Value<DateTime> createdAt,
+  Value<bool> archived,
+});
+
+final class $$CountersTableReferences
+    extends BaseReferences<_$AppDatabase, $CountersTable, Counter> {
+  $$CountersTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$CounterStatesTable, List<CounterState>>
+  _counterStatesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.counterStates,
+    aliasName: 'counters__id__counter_states__counter_id',
+  );
+
+  $$CounterStatesTableProcessedTableManager get counterStatesRefs {
+    final manager = $$CounterStatesTableTableManager(
+      $_db,
+      $_db.counterStates,
+    ).filter((f) => f.counterId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_counterStatesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$DailyTotalsTable, List<DailyTotal>>
+  _dailyTotalsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.dailyTotals,
+    aliasName: 'counters__id__daily_totals__counter_id',
+  );
+
+  $$DailyTotalsTableProcessedTableManager get dailyTotalsRefs {
+    final manager = $$DailyTotalsTableTableManager(
+      $_db,
+      $_db.dailyTotals,
+    ).filter((f) => f.counterId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_dailyTotalsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$CountersTableFilterComposer
+    extends Composer<_$AppDatabase, $CountersTable> {
+  $$CountersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get target => $composableBuilder(
+    column: $table.target,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get autoReset => $composableBuilder(
+    column: $table.autoReset,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get colorIndex => $composableBuilder(
+    column: $table.colorIndex,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get archived => $composableBuilder(
+    column: $table.archived,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> counterStatesRefs(
+    Expression<bool> Function($$CounterStatesTableFilterComposer f) f,
+  ) {
+    final $$CounterStatesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.counterStates,
+      getReferencedColumn: (t) => t.counterId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CounterStatesTableFilterComposer(
+            $db: $db,
+            $table: $db.counterStates,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> dailyTotalsRefs(
+    Expression<bool> Function($$DailyTotalsTableFilterComposer f) f,
+  ) {
+    final $$DailyTotalsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.dailyTotals,
+      getReferencedColumn: (t) => t.counterId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DailyTotalsTableFilterComposer(
+            $db: $db,
+            $table: $db.dailyTotals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$CountersTableOrderingComposer
+    extends Composer<_$AppDatabase, $CountersTable> {
+  $$CountersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get target => $composableBuilder(
+    column: $table.target,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get autoReset => $composableBuilder(
+    column: $table.autoReset,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get colorIndex => $composableBuilder(
+    column: $table.colorIndex,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get archived => $composableBuilder(
+    column: $table.archived,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CountersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CountersTable> {
+  $$CountersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<int> get target =>
+      $composableBuilder(column: $table.target, builder: (column) => column);
+
+  GeneratedColumn<bool> get autoReset =>
+      $composableBuilder(column: $table.autoReset, builder: (column) => column);
+
+  GeneratedColumn<int> get colorIndex => $composableBuilder(
+    column: $table.colorIndex,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get archived =>
+      $composableBuilder(column: $table.archived, builder: (column) => column);
+
+  Expression<T> counterStatesRefs<T extends Object>(
+    Expression<T> Function($$CounterStatesTableAnnotationComposer a) f,
+  ) {
+    final $$CounterStatesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.counterStates,
+      getReferencedColumn: (t) => t.counterId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CounterStatesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.counterStates,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> dailyTotalsRefs<T extends Object>(
+    Expression<T> Function($$DailyTotalsTableAnnotationComposer a) f,
+  ) {
+    final $$DailyTotalsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.dailyTotals,
+      getReferencedColumn: (t) => t.counterId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DailyTotalsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.dailyTotals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$CountersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CountersTable,
+          Counter,
+          $$CountersTableFilterComposer,
+          $$CountersTableOrderingComposer,
+          $$CountersTableAnnotationComposer,
+          $$CountersTableCreateCompanionBuilder,
+          $$CountersTableUpdateCompanionBuilder,
+          (Counter, $$CountersTableReferences),
+          Counter,
+          PrefetchHooks Function({bool counterStatesRefs, bool dailyTotalsRefs})
+        > {
+  $$CountersTableTableManager(_$AppDatabase db, $CountersTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CountersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CountersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CountersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> target = const Value.absent(),
+                Value<bool> autoReset = const Value.absent(),
+                Value<int> colorIndex = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<bool> archived = const Value.absent(),
+              }) => CountersCompanion(
+                id: id,
+                name: name,
+                target: target,
+                autoReset: autoReset,
+                colorIndex: colorIndex,
+                sortOrder: sortOrder,
+                createdAt: createdAt,
+                archived: archived,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String name,
+                Value<int> target = const Value.absent(),
+                Value<bool> autoReset = const Value.absent(),
+                Value<int> colorIndex = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+                required DateTime createdAt,
+                Value<bool> archived = const Value.absent(),
+              }) => CountersCompanion.insert(
+                id: id,
+                name: name,
+                target: target,
+                autoReset: autoReset,
+                colorIndex: colorIndex,
+                sortOrder: sortOrder,
+                createdAt: createdAt,
+                archived: archived,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CountersTable, Counter>(table),
+                  $$CountersTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({counterStatesRefs = false, dailyTotalsRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (counterStatesRefs) db.counterStates,
+                    if (dailyTotalsRefs) db.dailyTotals,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (counterStatesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Counter,
+                          $CountersTable,
+                          CounterState,
+                          $CounterStatesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CountersTableReferences
+                              ._counterStatesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CountersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).counterStatesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'counter_id',
+                          typedResults: items,
+                        ),
+                      if (dailyTotalsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Counter,
+                          $CountersTable,
+                          DailyTotal,
+                          $DailyTotalsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$CountersTableReferences
+                              ._dailyTotalsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$CountersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).dailyTotalsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'counter_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$CountersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CountersTable,
+      Counter,
+      $$CountersTableFilterComposer,
+      $$CountersTableOrderingComposer,
+      $$CountersTableAnnotationComposer,
+      $$CountersTableCreateCompanionBuilder,
+      $$CountersTableUpdateCompanionBuilder,
+      (Counter, $$CountersTableReferences),
+      Counter,
+      PrefetchHooks Function({bool counterStatesRefs, bool dailyTotalsRefs})
+    >;
+typedef $$CounterStatesTableCreateCompanionBuilder =
+    CounterStatesCompanion Function({
+      Value<int> counterId,
+      Value<int> currentCount,
+      Value<int> roundsCompleted,
+      required DateTime updatedAt,
+    });
+typedef $$CounterStatesTableUpdateCompanionBuilder =
+    CounterStatesCompanion Function({
+      Value<int> counterId,
+      Value<int> currentCount,
+      Value<int> roundsCompleted,
+      Value<DateTime> updatedAt,
+    });
+
+final class $$CounterStatesTableReferences
+    extends BaseReferences<_$AppDatabase, $CounterStatesTable, CounterState> {
+  $$CounterStatesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $CountersTable _counterIdTable(_$AppDatabase db) =>
+      db.counters.createAlias('counter_states__counter_id__counters__id');
+
+  $$CountersTableProcessedTableManager get counterId {
+    final $_column = $_itemColumn<int>('counter_id')!;
+
+    final manager = $$CountersTableTableManager(
+      $_db,
+      $_db.counters,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_counterIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$CounterStatesTableFilterComposer
+    extends Composer<_$AppDatabase, $CounterStatesTable> {
+  $$CounterStatesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get currentCount => $composableBuilder(
+    column: $table.currentCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get roundsCompleted => $composableBuilder(
+    column: $table.roundsCompleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$CountersTableFilterComposer get counterId {
+    final $$CountersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.counterId,
+      referencedTable: $db.counters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CountersTableFilterComposer(
+            $db: $db,
+            $table: $db.counters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$CounterStatesTableOrderingComposer
+    extends Composer<_$AppDatabase, $CounterStatesTable> {
+  $$CounterStatesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get currentCount => $composableBuilder(
+    column: $table.currentCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get roundsCompleted => $composableBuilder(
+    column: $table.roundsCompleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CountersTableOrderingComposer get counterId {
+    final $$CountersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.counterId,
+      referencedTable: $db.counters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CountersTableOrderingComposer(
+            $db: $db,
+            $table: $db.counters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$CounterStatesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CounterStatesTable> {
+  $$CounterStatesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get currentCount => $composableBuilder(
+    column: $table.currentCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get roundsCompleted => $composableBuilder(
+    column: $table.roundsCompleted,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$CountersTableAnnotationComposer get counterId {
+    final $$CountersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.counterId,
+      referencedTable: $db.counters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CountersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.counters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$CounterStatesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CounterStatesTable,
+          CounterState,
+          $$CounterStatesTableFilterComposer,
+          $$CounterStatesTableOrderingComposer,
+          $$CounterStatesTableAnnotationComposer,
+          $$CounterStatesTableCreateCompanionBuilder,
+          $$CounterStatesTableUpdateCompanionBuilder,
+          (CounterState, $$CounterStatesTableReferences),
+          CounterState,
+          PrefetchHooks Function({bool counterId})
+        > {
+  $$CounterStatesTableTableManager(_$AppDatabase db, $CounterStatesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CounterStatesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CounterStatesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CounterStatesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> counterId = const Value.absent(),
+                Value<int> currentCount = const Value.absent(),
+                Value<int> roundsCompleted = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+              }) => CounterStatesCompanion(
+                counterId: counterId,
+                currentCount: currentCount,
+                roundsCompleted: roundsCompleted,
+                updatedAt: updatedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> counterId = const Value.absent(),
+                Value<int> currentCount = const Value.absent(),
+                Value<int> roundsCompleted = const Value.absent(),
+                required DateTime updatedAt,
+              }) => CounterStatesCompanion.insert(
+                counterId: counterId,
+                currentCount: currentCount,
+                roundsCompleted: roundsCompleted,
+                updatedAt: updatedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CounterStatesTable, CounterState>(table),
+                  $$CounterStatesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({counterId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (counterId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.counterId,
+                        referencedTable: $$CounterStatesTableReferences
+                            ._counterIdTable(db),
+                        referencedColumn: $$CounterStatesTableReferences
+                            ._counterIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$CounterStatesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CounterStatesTable,
+      CounterState,
+      $$CounterStatesTableFilterComposer,
+      $$CounterStatesTableOrderingComposer,
+      $$CounterStatesTableAnnotationComposer,
+      $$CounterStatesTableCreateCompanionBuilder,
+      $$CounterStatesTableUpdateCompanionBuilder,
+      (CounterState, $$CounterStatesTableReferences),
+      CounterState,
+      PrefetchHooks Function({bool counterId})
+    >;
+typedef $$DailyTotalsTableCreateCompanionBuilder =
+    DailyTotalsCompanion Function({
+      required int counterId,
+      required String day,
+      Value<int> total,
+      Value<int> rowid,
+    });
+typedef $$DailyTotalsTableUpdateCompanionBuilder =
+    DailyTotalsCompanion Function({
+      Value<int> counterId,
+      Value<String> day,
+      Value<int> total,
+      Value<int> rowid,
+    });
+
+final class $$DailyTotalsTableReferences
+    extends BaseReferences<_$AppDatabase, $DailyTotalsTable, DailyTotal> {
+  $$DailyTotalsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $CountersTable _counterIdTable(_$AppDatabase db) =>
+      db.counters.createAlias('daily_totals__counter_id__counters__id');
+
+  $$CountersTableProcessedTableManager get counterId {
+    final $_column = $_itemColumn<int>('counter_id')!;
+
+    final manager = $$CountersTableTableManager(
+      $_db,
+      $_db.counters,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_counterIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$DailyTotalsTableFilterComposer
+    extends Composer<_$AppDatabase, $DailyTotalsTable> {
+  $$DailyTotalsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get total => $composableBuilder(
+    column: $table.total,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$CountersTableFilterComposer get counterId {
+    final $$CountersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.counterId,
+      referencedTable: $db.counters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CountersTableFilterComposer(
+            $db: $db,
+            $table: $db.counters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$DailyTotalsTableOrderingComposer
+    extends Composer<_$AppDatabase, $DailyTotalsTable> {
+  $$DailyTotalsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get total => $composableBuilder(
+    column: $table.total,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CountersTableOrderingComposer get counterId {
+    final $$CountersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.counterId,
+      referencedTable: $db.counters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CountersTableOrderingComposer(
+            $db: $db,
+            $table: $db.counters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$DailyTotalsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DailyTotalsTable> {
+  $$DailyTotalsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get day =>
+      $composableBuilder(column: $table.day, builder: (column) => column);
+
+  GeneratedColumn<int> get total =>
+      $composableBuilder(column: $table.total, builder: (column) => column);
+
+  $$CountersTableAnnotationComposer get counterId {
+    final $$CountersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.counterId,
+      referencedTable: $db.counters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CountersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.counters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$DailyTotalsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DailyTotalsTable,
+          DailyTotal,
+          $$DailyTotalsTableFilterComposer,
+          $$DailyTotalsTableOrderingComposer,
+          $$DailyTotalsTableAnnotationComposer,
+          $$DailyTotalsTableCreateCompanionBuilder,
+          $$DailyTotalsTableUpdateCompanionBuilder,
+          (DailyTotal, $$DailyTotalsTableReferences),
+          DailyTotal,
+          PrefetchHooks Function({bool counterId})
+        > {
+  $$DailyTotalsTableTableManager(_$AppDatabase db, $DailyTotalsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DailyTotalsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DailyTotalsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DailyTotalsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> counterId = const Value.absent(),
+                Value<String> day = const Value.absent(),
+                Value<int> total = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DailyTotalsCompanion(
+                counterId: counterId,
+                day: day,
+                total: total,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required int counterId,
+                required String day,
+                Value<int> total = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DailyTotalsCompanion.insert(
+                counterId: counterId,
+                day: day,
+                total: total,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DailyTotalsTable, DailyTotal>(table),
+                  $$DailyTotalsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({counterId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (counterId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.counterId,
+                        referencedTable: $$DailyTotalsTableReferences
+                            ._counterIdTable(db),
+                        referencedColumn: $$DailyTotalsTableReferences
+                            ._counterIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$DailyTotalsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DailyTotalsTable,
+      DailyTotal,
+      $$DailyTotalsTableFilterComposer,
+      $$DailyTotalsTableOrderingComposer,
+      $$DailyTotalsTableAnnotationComposer,
+      $$DailyTotalsTableCreateCompanionBuilder,
+      $$DailyTotalsTableUpdateCompanionBuilder,
+      (DailyTotal, $$DailyTotalsTableReferences),
+      DailyTotal,
+      PrefetchHooks Function({bool counterId})
+    >;
+typedef $$SettingsTableCreateCompanionBuilder = SettingsCompanion Function({
+  required String key,
+  required String value,
+  Value<int> rowid,
+});
+typedef $$SettingsTableUpdateCompanionBuilder = SettingsCompanion Function({
+  Value<String> key,
+  Value<String> value,
+  Value<int> rowid,
+});
+
+class $$SettingsTableFilterComposer
+    extends Composer<_$AppDatabase, $SettingsTable> {
+  $$SettingsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SettingsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SettingsTable> {
+  $$SettingsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SettingsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SettingsTable> {
+  $$SettingsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => column);
+
+  GeneratedColumn<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => column);
+}
+
+class $$SettingsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SettingsTable,
+          Setting,
+          $$SettingsTableFilterComposer,
+          $$SettingsTableOrderingComposer,
+          $$SettingsTableAnnotationComposer,
+          $$SettingsTableCreateCompanionBuilder,
+          $$SettingsTableUpdateCompanionBuilder,
+          (Setting, BaseReferences<_$AppDatabase, $SettingsTable, Setting>),
+          Setting,
+          PrefetchHooks Function()
+        > {
+  $$SettingsTableTableManager(_$AppDatabase db, $SettingsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SettingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SettingsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SettingsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> key = const Value.absent(),
+            Value<String> value = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => SettingsCompanion(key: key, value: value, rowid: rowid),
+          createCompanionCallback: ({
+            required String key,
+            required String value,
+            Value<int> rowid = const Value.absent(),
+          }) => SettingsCompanion.insert(key: key, value: value, rowid: rowid),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SettingsTable, Setting>(table),
+                  BaseReferences<_$AppDatabase, $SettingsTable, Setting>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SettingsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SettingsTable,
+      Setting,
+      $$SettingsTableFilterComposer,
+      $$SettingsTableOrderingComposer,
+      $$SettingsTableAnnotationComposer,
+      $$SettingsTableCreateCompanionBuilder,
+      $$SettingsTableUpdateCompanionBuilder,
+      (Setting, BaseReferences<_$AppDatabase, $SettingsTable, Setting>),
+      Setting,
+      PrefetchHooks Function()
+    >;
+
+class $AppDatabaseManager {
+  final _$AppDatabase _db;
+  $AppDatabaseManager(this._db);
+  $$CountersTableTableManager get counters =>
+      $$CountersTableTableManager(_db, _db.counters);
+  $$CounterStatesTableTableManager get counterStates =>
+      $$CounterStatesTableTableManager(_db, _db.counterStates);
+  $$DailyTotalsTableTableManager get dailyTotals =>
+      $$DailyTotalsTableTableManager(_db, _db.dailyTotals);
+  $$SettingsTableTableManager get settings =>
+      $$SettingsTableTableManager(_db, _db.settings);
+}
