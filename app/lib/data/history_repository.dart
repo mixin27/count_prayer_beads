@@ -9,6 +9,8 @@ class SessionEntry {
   const SessionEntry({
     required this.id,
     required this.counterName,
+    this.routineName,
+    this.isRoutine = false,
     required this.startedAt,
     required this.count,
     required this.rounds,
@@ -19,8 +21,14 @@ class SessionEntry {
 
   /// Null when the counter was deleted.
   final String? counterName;
+
+  /// For a routine session; null when the routine was deleted.
+  final String? routineName;
+  final bool isRoutine;
   final DateTime startedAt;
   final int count;
+
+  /// Rounds completed, or steps done for a routine.
   final int rounds;
   final Duration active;
 }
@@ -77,6 +85,7 @@ class HistoryRepository {
                 _db.dailyTotals,
                 _db.sessions,
                 _db.counters,
+                _db.routines,
               ]),
             )
             .listen((_) => refresh());
@@ -88,18 +97,27 @@ class HistoryRepository {
 
   Future<HistoryData> _load(int? counterId) => _db.transaction(() async {
     final one = counterId != null;
+    // Routine taps have no counter, so they count from their sessions, on
+    // the local day each session started.
     final dayRows = await _db
         .customSelect(
-          'SELECT day, SUM(total) AS t FROM daily_totals '
-          '${one ? 'WHERE counter_id = ? ' : ''}'
-          'GROUP BY day HAVING t > 0',
+          one
+              ? 'SELECT day, SUM(total) AS t FROM daily_totals '
+                    'WHERE counter_id = ? GROUP BY day HAVING t > 0'
+              : 'SELECT day, SUM(n) AS t FROM ('
+                    'SELECT day, total AS n FROM daily_totals UNION ALL '
+                    "SELECT date(started_at, 'unixepoch', 'localtime') AS day, "
+                    'total_count AS n FROM sessions WHERE routine_id IS NOT NULL'
+                    ') GROUP BY day HAVING t > 0',
           variables: [if (one) Variable.withInt(counterId)],
         )
         .get();
     final sessionRows = await _db
         .customSelect(
-          'SELECT s.*, c.name AS counter_name FROM sessions s '
+          'SELECT s.*, c.name AS counter_name, r.name AS routine_name '
+          'FROM sessions s '
           'LEFT JOIN counters c ON c.id = s.counter_id '
+          'LEFT JOIN routines r ON r.id = s.routine_id '
           "WHERE s.status = 'finished' AND s.total_count > 0 "
           '${one ? 'AND s.counter_id = ? ' : ''}'
           'ORDER BY s.started_at DESC, s.id DESC LIMIT $sessionLimit',
@@ -115,6 +133,8 @@ class HistoryRepository {
             return SessionEntry(
               id: s.id,
               counterName: r.readNullable<String>('counter_name'),
+              routineName: r.readNullable<String>('routine_name'),
+              isRoutine: s.routineId != null,
               startedAt: s.startedAt,
               count: s.totalCount,
               rounds: s.rounds,

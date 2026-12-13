@@ -12,6 +12,7 @@ import '../../design_system/widgets/progress_ring.dart';
 import '../../data/providers.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../counters/switcher_sheet.dart';
+import '../routines/domain/routine_run.dart';
 import '../sessions/session_chip.dart';
 import '../sessions/session_sheets.dart';
 import '../settings/domain/app_settings.dart';
@@ -46,6 +47,10 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
   bool _locked = false;
   bool _resumeOpen = false;
 
+  /// The routine that just completed, held on screen (and taps ignored)
+  /// while its bloom plays, until the summary opens.
+  RoutineRun? _finale;
+
   @override
   void initState() {
     super.initState();
@@ -68,9 +73,13 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
     // Wait for the frame: this can fire during build or app resume.
     await WidgetsBinding.instance.endOfFrame;
     if (!mounted) return;
+    final run = v.routine;
     final choice = await showResumeSession(
       context,
-      name: v.name,
+      name: run == null
+          ? v.name
+          : AppLocalizations.of(context)
+                .routineResumeName(run.name, run.step + 1, run.steps.length),
       session: v.session!,
       now: ref.read(clockProvider)(),
     );
@@ -88,6 +97,28 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
     final summary = ref
         .read(counterControllerProvider.notifier)
         .finishSession();
+    if (summary != null && mounted) await showSessionSummary(context, summary);
+  }
+
+  void _tap() {
+    if (_finale != null) return;
+    final before = ref.read(counterControllerProvider).value?.routine;
+    final summary = ref.read(counterControllerProvider.notifier).tap();
+    if (summary != null && before != null) _complete(before.tap().$1, summary);
+  }
+
+  /// Hold the completed routine for the bloom, then show its summary.
+  Future<void> _complete(RoutineRun done, SessionSummary summary) async {
+    setState(() => _finale = done);
+    final reduce = MediaQuery.disableAnimationsOf(context);
+    await Future<void>.delayed(reduce ? Duration.zero : CalmDuration.bloom);
+    if (!mounted) return;
+    setState(() => _finale = null);
+    await showSessionSummary(context, summary);
+  }
+
+  Future<void> _skip() async {
+    final summary = ref.read(counterControllerProvider.notifier).skipStep();
     if (summary != null && mounted) await showSessionSummary(context, summary);
   }
 
@@ -170,7 +201,8 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
     final l = AppLocalizations.of(context);
     final controller = ref.read(counterControllerProvider.notifier);
     final t = v.tally;
-    final reached = t.atTarget;
+    final run = _finale ?? v.routine;
+    final reached = run?.stepReached ?? t.atTarget;
     final reduce = MediaQuery.disableAnimationsOf(context);
     final edge = _locked ? 0.35 : 1.0;
     final mode = ref.watch(settingsProvider.select((s) => s.counterView));
@@ -191,7 +223,7 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
             child: GestureDetector(
               key: const Key('tap-surface'),
               behavior: HitTestBehavior.opaque,
-              onTap: controller.tap,
+              onTap: _tap,
               child: Center(
                 child: Stack(
                   alignment: Alignment.center,
@@ -215,7 +247,17 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
                         ),
                       ),
                     ),
-                    _countView(context, v, mode),
+                    if (run != null)
+                      Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _StepHeader(run: run),
+                          const SizedBox(height: CalmSpace.s6),
+                          _routineView(context, run, mode),
+                        ],
+                      )
+                    else
+                      _countView(context, v, mode),
                   ],
                 ),
               ),
@@ -242,7 +284,7 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
                 child: Center(
                   child: Semantics(
                     button: true,
-                    label: l.counterSwitchLabel(v.name),
+                    label: l.counterSwitchLabel(run?.name ?? v.name),
                     excludeSemantics: true,
                     child: InkWell(
                       key: const Key('counter-title'),
@@ -261,7 +303,7 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
                             children: [
                               Flexible(
                                 child: Text(
-                                  v.name,
+                                  run?.name ?? v.name,
                                   overflow: TextOverflow.ellipsis,
                                   style: CalmText.label.copyWith(
                                     color: c.textSecondary,
@@ -310,7 +352,12 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
               textDirection: rows,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                SessionChip(session: session),
+                SessionChip(
+                  session: session,
+                  routineStep: run == null
+                      ? null
+                      : (step: run.step + 1, total: run.steps.length),
+                ),
                 SessionFinishButton(onPressed: _finish),
               ],
             ),
@@ -326,7 +373,7 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
               Text(
                 _locked
                     ? l.counterLockedHint
-                    : v.session == null
+                    : v.session == null && _finale == null
                     ? l.counterStartHint
                     : l.counterTapHint,
                 style: CalmText.caption.copyWith(color: c.textMuted),
@@ -340,16 +387,24 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
                     icon: Icons.undo,
                     label: l.counterUndo,
                     opacity: edge,
-                    onTap: _locked ? null : controller.undo,
+                    onTap: _locked || _finale != null ? null : controller.undo,
                   ),
-                  _EdgeButton(
-                    icon: Icons.refresh,
-                    label: l.counterReset,
-                    opacity: edge,
-                    onTap: _locked || t.count == 0
-                        ? null
-                        : () => _confirmReset(v),
-                  ),
+                  if (run != null)
+                    _EdgeButton(
+                      icon: Icons.skip_next,
+                      label: l.routineSkip,
+                      opacity: edge,
+                      onTap: _locked || _finale != null ? null : _skip,
+                    )
+                  else
+                    _EdgeButton(
+                      icon: Icons.refresh,
+                      label: l.counterReset,
+                      opacity: edge,
+                      onTap: _locked || t.count == 0
+                          ? null
+                          : () => _confirmReset(v),
+                    ),
                   _EdgeButton(
                     icon: _locked ? Icons.lock : Icons.lock_open,
                     label: _locked ? l.counterUnlock : l.counterLock,
@@ -367,22 +422,64 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
   }
 
   Widget _countView(BuildContext context, CounterView v, CounterViewMode mode) {
-    final c = context.calm;
-    final l = AppLocalizations.of(context);
     final t = v.tally;
-    final caption = Text(
-      _caption(l, t, v.today),
-      key: const Key('counter-caption'),
-      style: CalmText.body.copyWith(
-        color: t.atTarget ? c.success : c.textMuted,
-      ),
+    return _display(
+      context,
+      mode: mode,
+      count: t.count,
+      target: t.target,
+      progress: t.progress,
+      caption: _caption(AppLocalizations.of(context), t, v.today),
+      reached: t.atTarget,
     );
-    final count = SizedBox(
+  }
+
+  Widget _routineView(
+    BuildContext context,
+    RoutineRun run,
+    CounterViewMode mode,
+  ) {
+    final l = AppLocalizations.of(context);
+    final next = run.next;
+    final caption = run.stepReached
+        ? (next == null ? l.routineComplete : l.routineStepComplete(next.label))
+        : next == null
+        ? l.routineCaptionLast(run.current.target)
+        : l.routineCaptionNext(run.current.target, next.label, next.target);
+    return _display(
+      context,
+      mode: mode,
+      count: run.count,
+      target: run.current.target,
+      progress: run.progress,
+      caption: caption,
+      reached: run.stepReached,
+    );
+  }
+
+  /// The count with its ring or bead string and caption line.
+  Widget _display(
+    BuildContext context, {
+    required CounterViewMode mode,
+    required int count,
+    required int target,
+    required double progress,
+    required String caption,
+    required bool reached,
+  }) {
+    final c = context.calm;
+    final captionText = Text(
+      caption,
+      key: const Key('counter-caption'),
+      textAlign: TextAlign.center,
+      style: CalmText.body.copyWith(color: reached ? c.success : c.textMuted),
+    );
+    final countText = SizedBox(
       width: 220,
       child: FittedBox(
         fit: BoxFit.scaleDown,
         child: Text(
-          '${t.count}',
+          '$count',
           key: const Key('counter-count'),
           style: CalmText.countDisplay.copyWith(color: c.textPrimary),
         ),
@@ -390,24 +487,24 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
     );
     return switch (mode) {
       CounterViewMode.ring => ProgressRing(
-        progress: t.progress,
+        progress: progress,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            count,
+            countText,
             const SizedBox(height: CalmSpace.s1),
-            caption,
+            captionText,
           ],
         ),
       ),
       CounterViewMode.beads => Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          count,
+          countText,
           const SizedBox(height: CalmSpace.s2),
-          caption,
+          captionText,
           const SizedBox(height: CalmSpace.s8),
-          BeadString(count: t.count, target: t.target),
+          BeadString(count: count, target: target),
         ],
       ),
     };
@@ -417,6 +514,53 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
     if (!t.hasTarget) return l.counterNoTarget(today);
     if (t.atTarget) return l.counterRoundComplete(t.rounds);
     return l.counterOfTarget(t.target, t.currentRound);
+  }
+}
+
+/// Step dots and the current step's label, above a routine's count.
+class _StepHeader extends StatelessWidget {
+  const _StepHeader({required this.run});
+
+  final RoutineRun run;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.calm;
+    final l = AppLocalizations.of(context);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Semantics(
+          label: l.routineStepOf(run.step + 1, run.steps.length),
+          excludeSemantics: true,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var i = 0; i < run.steps.length; i++)
+                Container(
+                  width: 26,
+                  height: 6,
+                  margin: const EdgeInsets.symmetric(horizontal: 3),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(CalmRadius.full),
+                    color: i < run.step
+                        ? c.accent
+                        : i == run.step
+                        ? c.accent.withValues(alpha: 0.55)
+                        : c.divider,
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: CalmSpace.s2),
+        Text(
+          run.current.label,
+          key: const Key('routine-step-label'),
+          style: CalmText.title.copyWith(color: c.textPrimary),
+        ),
+      ],
+    );
   }
 }
 

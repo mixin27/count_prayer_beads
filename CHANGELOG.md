@@ -17,8 +17,11 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Design system: StreakBadge, HistoryCalendar, DayBars, RowGroup, ValueRow, EmptyState, SectionLabel.
 - Settings: theme (Dark / Light / Auto), counter view (Ring / Beads, also switched from the counter screen), haptics (Off / Light / Strong), sound on tap, keep screen awake, left-handed layout (mirrors the counter controls), and Archived counters with Restore and Delete. Changes apply at once and are saved; settings load before the first frame so the saved theme shows from launch.
 - Design system: GroupLabel, SettingRow, CalmSegmented, CalmSwitch.
+- Routines: a Counters | Routines switch on the Counters tab; New / Edit routine sheet (name, up to 20 steps with label and target, add and remove steps, start, delete); start from the list, the switcher or the editor. A running routine shows step dots, the step label, "of 33 · next: Gratitude 33", a "step 2 of 3" timer chip and Skip. Reaching a step's target holds it with a three-pulse haptic; the next tap counts on the next step. The last target, Finish or skipping the last step shows a summary with steps done and each step's count. Routine runs survive a restart and ask "Continue session?". Routine taps count toward History's days and streaks; routine sessions are listed by name. Database schema v3 with a tested migration.
+- Design system: SegmentTabs.
 
 ### Fixed
+- Editing or removing the active counter no longer pauses a running session and asks to continue.
 - Tap writes now notify drift watchers of `daily_totals` and `sessions`, so live views of those tables update.
 - Storage (drift / SQLite): every tap saves the count and today's total in one transaction; the last counter reopens on launch.
 - Documentation: architecture, roadmap, development guide, design system, prototype, decision records.

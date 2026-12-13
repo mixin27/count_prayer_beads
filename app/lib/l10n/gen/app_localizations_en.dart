@@ -483,4 +483,143 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backToSettings => 'Settings';
+
+  @override
+  String get routinesTitle => 'Routines';
+
+  @override
+  String get routinesNote =>
+      'A routine runs its steps in order and moves on when each target is reached';
+
+  @override
+  String get routinesEmptyTitle => 'No routines yet';
+
+  @override
+  String get routinesEmptyBody =>
+      'Put a few steps in order, like 33, 33 and 34, and count them as one session.';
+
+  @override
+  String get newRoutine => 'New routine';
+
+  @override
+  String get editRoutine => 'Edit routine';
+
+  @override
+  String routineStartLabel(String name) {
+    return 'Start $name';
+  }
+
+  @override
+  String routineEditLabel(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String get fieldRoutineName => 'Routine name';
+
+  @override
+  String get fieldRoutineNameHint => 'e.g. Evening routine';
+
+  @override
+  String get fieldSteps => 'Steps, in order';
+
+  @override
+  String stepDefault(int index) {
+    return 'Step $index';
+  }
+
+  @override
+  String stepNameLabel(int index) {
+    return 'Step $index name';
+  }
+
+  @override
+  String stepTargetLabel(int index) {
+    return 'Step $index target';
+  }
+
+  @override
+  String stepRemoveLabel(int index) {
+    return 'Remove step $index';
+  }
+
+  @override
+  String get actionAddStep => 'Add step';
+
+  @override
+  String get actionSaveRoutine => 'Save routine';
+
+  @override
+  String get actionStartRoutine => 'Start this routine';
+
+  @override
+  String get actionDeleteRoutine => 'Delete routine';
+
+  @override
+  String get deleteRoutineBody =>
+      'Its past sessions stay in history. This can’t be undone.';
+
+  @override
+  String get routineSavedToast => 'Routine saved';
+
+  @override
+  String routineStepOf(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String routineChip(String time, int step, int total) {
+    return '$time · step $step of $total';
+  }
+
+  @override
+  String routineCaptionNext(int target, String next, int nextTarget) {
+    return 'of $target · next: $next $nextTarget';
+  }
+
+  @override
+  String routineCaptionLast(int target) {
+    return 'of $target · last step';
+  }
+
+  @override
+  String routineStepComplete(String next) {
+    return 'Step complete · next: $next';
+  }
+
+  @override
+  String get routineComplete => 'Routine complete';
+
+  @override
+  String get routineEndedEarly => 'Routine ended early';
+
+  @override
+  String get routineSkip => 'Skip to next step';
+
+  @override
+  String routineResumeName(String name, int step, int total) {
+    return '$name · step $step of $total';
+  }
+
+  @override
+  String get statStepsDone => 'Steps done';
+
+  @override
+  String stepsDoneValue(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String sessionSteps(int steps) {
+    String _temp0 = intl.Intl.pluralLogic(
+      steps,
+      locale: localeName,
+      other: '$steps steps',
+      one: '1 step',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get removedRoutine => 'Removed routine';
 }

@@ -870,6 +870,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get backToSettings;
+
+  /// No description provided for @routinesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Routines'**
+  String get routinesTitle;
+
+  /// No description provided for @routinesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A routine runs its steps in order and moves on when each target is reached'**
+  String get routinesNote;
+
+  /// No description provided for @routinesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No routines yet'**
+  String get routinesEmptyTitle;
+
+  /// No description provided for @routinesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Put a few steps in order, like 33, 33 and 34, and count them as one session.'**
+  String get routinesEmptyBody;
+
+  /// No description provided for @newRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'New routine'**
+  String get newRoutine;
+
+  /// No description provided for @editRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit routine'**
+  String get editRoutine;
+
+  /// No description provided for @routineStartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Start {name}'**
+  String routineStartLabel(String name);
+
+  /// No description provided for @routineEditLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String routineEditLabel(String name);
+
+  /// No description provided for @fieldRoutineName.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine name'**
+  String get fieldRoutineName;
+
+  /// No description provided for @fieldRoutineNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Evening routine'**
+  String get fieldRoutineNameHint;
+
+  /// No description provided for @fieldSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps, in order'**
+  String get fieldSteps;
+
+  /// Default label of a new routine step.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {index}'**
+  String stepDefault(int index);
+
+  /// No description provided for @stepNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {index} name'**
+  String stepNameLabel(int index);
+
+  /// No description provided for @stepTargetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {index} target'**
+  String stepTargetLabel(int index);
+
+  /// No description provided for @stepRemoveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove step {index}'**
+  String stepRemoveLabel(int index);
+
+  /// No description provided for @actionAddStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Add step'**
+  String get actionAddStep;
+
+  /// No description provided for @actionSaveRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Save routine'**
+  String get actionSaveRoutine;
+
+  /// No description provided for @actionStartRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Start this routine'**
+  String get actionStartRoutine;
+
+  /// No description provided for @actionDeleteRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete routine'**
+  String get actionDeleteRoutine;
+
+  /// No description provided for @deleteRoutineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its past sessions stay in history. This can’t be undone.'**
+  String get deleteRoutineBody;
+
+  /// No description provided for @routineSavedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine saved'**
+  String get routineSavedToast;
+
+  /// No description provided for @routineStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String routineStepOf(int step, int total);
+
+  /// No description provided for @routineChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} · step {step} of {total}'**
+  String routineChip(String time, int step, int total);
+
+  /// No description provided for @routineCaptionNext.
+  ///
+  /// In en, this message translates to:
+  /// **'of {target} · next: {next} {nextTarget}'**
+  String routineCaptionNext(int target, String next, int nextTarget);
+
+  /// No description provided for @routineCaptionLast.
+  ///
+  /// In en, this message translates to:
+  /// **'of {target} · last step'**
+  String routineCaptionLast(int target);
+
+  /// No description provided for @routineStepComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Step complete · next: {next}'**
+  String routineStepComplete(String next);
+
+  /// No description provided for @routineComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine complete'**
+  String get routineComplete;
+
+  /// No description provided for @routineEndedEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine ended early'**
+  String get routineEndedEarly;
+
+  /// No description provided for @routineSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip to next step'**
+  String get routineSkip;
+
+  /// No description provided for @routineResumeName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · step {step} of {total}'**
+  String routineResumeName(String name, int step, int total);
+
+  /// No description provided for @statStepsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps done'**
+  String get statStepsDone;
+
+  /// No description provided for @stepsDoneValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String stepsDoneValue(int done, int total);
+
+  /// No description provided for @sessionSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'{steps, plural, =1{1 step} other{{steps} steps}}'**
+  String sessionSteps(int steps);
+
+  /// No description provided for @removedRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed routine'**
+  String get removedRoutine;
 }
 
 class _AppLocalizationsDelegate

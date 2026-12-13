@@ -316,5 +316,162 @@
       }
     }
   },
-  "backToSettings": "Settings"
+  "backToSettings": "Settings",
+  "routinesTitle": "Routines",
+  "routinesNote": "A routine runs its steps in order and moves on when each target is reached",
+  "routinesEmptyTitle": "No routines yet",
+  "routinesEmptyBody": "Put a few steps in order, like 33, 33 and 34, and count them as one session.",
+  "newRoutine": "New routine",
+  "editRoutine": "Edit routine",
+  "routineStartLabel": "Start {name}",
+  "@routineStartLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "routineEditLabel": "Edit {name}",
+  "@routineEditLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldRoutineName": "Routine name",
+  "fieldRoutineNameHint": "e.g. Evening routine",
+  "fieldSteps": "Steps, in order",
+  "stepDefault": "Step {index}",
+  "@stepDefault": {
+    "description": "Default label of a new routine step.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "stepNameLabel": "Step {index} name",
+  "@stepNameLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "stepTargetLabel": "Step {index} target",
+  "@stepTargetLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "stepRemoveLabel": "Remove step {index}",
+  "@stepRemoveLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "actionAddStep": "Add step",
+  "actionSaveRoutine": "Save routine",
+  "actionStartRoutine": "Start this routine",
+  "actionDeleteRoutine": "Delete routine",
+  "deleteRoutineBody": "Its past sessions stay in history. This can’t be undone.",
+  "routineSavedToast": "Routine saved",
+  "routineStepOf": "Step {step} of {total}",
+  "@routineStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "routineChip": "{time} · step {step} of {total}",
+  "@routineChip": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "routineCaptionNext": "of {target} · next: {next} {nextTarget}",
+  "@routineCaptionNext": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      },
+      "next": {
+        "type": "String"
+      },
+      "nextTarget": {
+        "type": "int"
+      }
+    }
+  },
+  "routineCaptionLast": "of {target} · last step",
+  "@routineCaptionLast": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "routineStepComplete": "Step complete · next: {next}",
+  "@routineStepComplete": {
+    "placeholders": {
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "routineComplete": "Routine complete",
+  "routineEndedEarly": "Routine ended early",
+  "routineSkip": "Skip to next step",
+  "routineResumeName": "{name} · step {step} of {total}",
+  "@routineResumeName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "statStepsDone": "Steps done",
+  "stepsDoneValue": "{done} of {total}",
+  "@stepsDoneValue": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionSteps": "{steps, plural, =1{1 step} other{{steps} steps}}",
+  "@sessionSteps": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "removedRoutine": "Removed routine"
 }

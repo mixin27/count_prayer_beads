@@ -153,7 +153,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             children: [
               for (final s in data.sessions)
                 ValueRow(
-                  title: s.counterName ?? l.removedCounter,
+                  title: sessionTitle(l, s),
                   subtitle:
                       '${formatWhen(context, s.startedAt, now)} · '
                       '${sessionDetail(context, s)}',

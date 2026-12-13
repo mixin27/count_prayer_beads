@@ -4,9 +4,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../design_system/theme.dart';
 import '../../design_system/tokens.dart';
 import '../../design_system/widgets/counter_card.dart';
+import '../../design_system/widgets/settings_widgets.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../counter/counter_controller.dart';
 import '../counter/counter_screen.dart';
+import '../../data/routine_repository.dart';
+import '../routines/routines_list.dart';
+import '../routines/routines_providers.dart';
 import 'counter_actions.dart';
 import 'counters_providers.dart';
 
@@ -28,8 +32,12 @@ class _Switcher extends ConsumerWidget {
     final c = context.calm;
     final l = AppLocalizations.of(context);
     final items = ref.watch(countersProvider).value ?? const [];
+    final routines = ref.watch(routinesProvider).value ?? const [];
     final activeId = ref.watch(
-      counterControllerProvider.select((v) => v.value?.counterId),
+      counterControllerProvider.select(
+        // No counter is active while a routine runs.
+        (v) => v.value?.routine == null ? v.value?.counterId : null,
+      ),
     );
 
     Future<void> pick(int id) async {
@@ -38,6 +46,17 @@ class _Switcher extends ConsumerWidget {
       final saved = await ref
           .read(counterControllerProvider.notifier)
           .switchTo(id);
+      if (saved) {
+        messenger?.showSnackBar(counterSnackBar(l.previousSessionSaved));
+      }
+    }
+
+    void run(RoutineWithSteps r) {
+      final messenger = ScaffoldMessenger.maybeOf(context);
+      Navigator.pop(context);
+      final saved = ref
+          .read(counterControllerProvider.notifier)
+          .startRoutine(r);
       if (saved) {
         messenger?.showSnackBar(counterSnackBar(l.previousSessionSaved));
       }
@@ -66,31 +85,48 @@ class _Switcher extends ConsumerWidget {
               ),
             ),
             Flexible(
-              child: ListView.separated(
+              child: ListView(
                 shrinkWrap: true,
                 padding: const EdgeInsets.symmetric(horizontal: CalmSpace.s4),
-                itemCount: items.length,
-                separatorBuilder: (_, _) =>
-                    const SizedBox(height: CalmSpace.s2),
-                itemBuilder: (context, i) {
-                  final item = items[i];
-                  final d = counterDetail(
-                    l,
-                    item,
-                    active: item.counter.id == activeId,
-                  );
-                  return CounterCard(
-                    name: item.counter.name,
-                    detail: d.detail,
-                    highlight: d.highlight,
-                    count: item.count,
-                    color:
-                        CalmColors.counterSwatches[item.counter.colorIndex %
-                            CalmColors.counterSwatches.length],
-                    onTap: () => pick(item.counter.id),
-                    background: c.surfaceRaised,
-                  );
-                },
+                children: [
+                  for (final item in items)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: CalmSpace.s2),
+                      child: () {
+                        final d = counterDetail(
+                          l,
+                          item,
+                          active: item.counter.id == activeId,
+                        );
+                        return CounterCard(
+                          name: item.counter.name,
+                          detail: d.detail,
+                          highlight: d.highlight,
+                          count: item.count,
+                          color:
+                              CalmColors.counterSwatches[item
+                                      .counter
+                                      .colorIndex %
+                                  CalmColors.counterSwatches.length],
+                          onTap: () => pick(item.counter.id),
+                          background: c.surfaceRaised,
+                        );
+                      }(),
+                    ),
+                  if (routines.isNotEmpty) ...[
+                    GroupLabel(l.routinesTitle),
+                    for (final r in routines)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: CalmSpace.s2),
+                        child: RoutineCard(
+                          routine: r,
+                          compact: true,
+                          background: c.surfaceRaised,
+                          onStart: () => run(r),
+                        ),
+                      ),
+                  ],
+                ],
               ),
             ),
             Padding(

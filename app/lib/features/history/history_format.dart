@@ -42,7 +42,15 @@ String formatWhen(BuildContext context, DateTime t, DateTime now) =>
         .sessionWhen(formatDay(context, t, now), formatTime(context, t));
 
 /// "1 round · 06:42", or just "06:42" when no round was completed.
+/// The counter's or routine's name, or a "removed" stand-in.
+String sessionTitle(AppLocalizations l, SessionEntry s) => s.isRoutine
+    ? s.routineName ?? l.removedRoutine
+    : s.counterName ?? l.removedCounter;
+
 String sessionDetail(BuildContext context, SessionEntry s) => [
-  if (s.rounds > 0) AppLocalizations.of(context).sessionRounds(s.rounds),
+  if (s.rounds > 0)
+    s.isRoutine
+        ? AppLocalizations.of(context).sessionSteps(s.rounds)
+        : AppLocalizations.of(context).sessionRounds(s.rounds),
   formatElapsed(s.active),
 ].join(' · ');

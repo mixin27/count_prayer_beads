@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/database.dart';
 import '../../data/providers.dart';
+import '../../data/routine_repository.dart';
+import '../routines/domain/routine_run.dart';
 import '../settings/settings_providers.dart';
 import '../sessions/domain/session_clock.dart';
 import 'domain/tally.dart';
@@ -49,22 +51,40 @@ class SessionView {
   );
 }
 
+/// One step's result in a routine summary.
+typedef StepResult = ({String label, int target, int count});
+
 /// Shown by the summary sheet after Finish.
 @immutable
 class SessionSummary {
   const SessionSummary({
-    required this.counterName,
+    required this.title,
     required this.count,
     required this.active,
     required this.rounds,
-    required this.today,
+    this.today,
+    this.steps,
+    this.complete = false,
   });
 
-  final String counterName;
+  /// The counter's or the routine's name.
+  final String title;
   final int count;
   final Duration active;
+
+  /// Rounds completed, or steps done for a routine.
   final int rounds;
-  final int today;
+
+  /// The counter's total today; null for a routine.
+  final int? today;
+
+  /// Every step of a routine, with its count; null for a counter session.
+  final List<StepResult>? steps;
+
+  /// A routine that reached its last target (not ended early).
+  final bool complete;
+
+  bool get isRoutine => steps != null;
 }
 
 /// What the counter screen shows.
@@ -77,6 +97,7 @@ class CounterView {
     required this.tally,
     required this.today,
     this.session,
+    this.routine,
     this.askResume = false,
   });
 
@@ -91,6 +112,10 @@ class CounterView {
   /// Null until the first tap of a sitting.
   final SessionView? session;
 
+  /// The routine being run, if any. Its session is [session]; the counter
+  /// above stays active underneath and is not counted while it runs.
+  final RoutineRun? routine;
+
   /// True when the app came back to a paused session and should ask
   /// "Continue session?".
   final bool askResume;
@@ -99,6 +124,7 @@ class CounterView {
     Tally? tally,
     int? today,
     SessionView? Function()? session,
+    RoutineRun? Function()? routine,
     bool? askResume,
   }) => CounterView(
     counterId: counterId,
@@ -107,6 +133,7 @@ class CounterView {
     tally: tally ?? this.tally,
     today: today ?? this.today,
     session: session == null ? this.session : session(),
+    routine: routine == null ? this.routine : routine(),
     askResume: askResume ?? this.askResume,
   );
 }
@@ -121,10 +148,16 @@ class CounterController extends AsyncNotifier<CounterView> {
   /// later queued writes (the queue runs in order).
   int? _sessionId;
 
+  /// A session carried across a reload of the active counter (edit, remove,
+  /// switch), so it keeps running instead of being restored as paused.
+  ({SessionView? session, RoutineRun? routine, int? id})? _carry;
+
   DateTime _now() => ref.read(clockProvider)();
 
   @override
   Future<CounterView> build() async {
+    final carry = _carry;
+    _carry = null;
     _sessionId = null;
     final listener = AppLifecycleListener(
       onHide: pauseSession,
@@ -142,6 +175,13 @@ class CounterController extends AsyncNotifier<CounterView> {
       tally: snap.tally,
       today: snap.today,
     );
+    if (carry != null && carry.session != null) {
+      _sessionId = carry.id;
+      return view.copyWith(
+        session: () => carry.session,
+        routine: () => carry.routine,
+      );
+    }
     return _restoreSession(view);
   }
 
@@ -150,8 +190,30 @@ class CounterController extends AsyncNotifier<CounterView> {
   /// finished at its last tap.
   Future<CounterView> _restoreSession(CounterView view) async {
     final sessions = ref.read(sessionRepositoryProvider);
-    final row = await sessions.openFor(view.counterId);
-    if (row == null) return view;
+    final db = ref.read(databaseProvider);
+    RoutineRun? run;
+    var row = await sessions.openRoutine();
+    if (row != null) {
+      run = await _restoreRun(row);
+      if (run == null || run.complete) {
+        final at = row.lastTapAt;
+        final id = row.id;
+        await db.transaction(() => sessions.finish(id, at));
+        row = null;
+        run = null;
+      }
+    }
+    final open = row ?? await sessions.openFor(view.counterId);
+    if (open == null) return view;
+    return _resumeRow(view, open, run);
+  }
+
+  Future<CounterView> _resumeRow(
+    CounterView view,
+    Session row,
+    RoutineRun? run,
+  ) async {
+    final sessions = ref.read(sessionRepositoryProvider);
     final db = ref.read(databaseProvider);
     if (row.status == SessionStatus.active) {
       final r = row.resumedAt;
@@ -164,7 +226,35 @@ class CounterController extends AsyncNotifier<CounterView> {
     }
     final fresh = await sessions.byId(row.id);
     _sessionId = fresh.id;
-    return view.copyWith(session: () => _toView(fresh), askResume: true);
+    return view.copyWith(
+      session: () => _toView(fresh),
+      routine: () => run,
+      askResume: true,
+    );
+  }
+
+  /// Rebuild a routine run from its session: steps already reached keep the
+  /// label and target they ran with; later steps come from the routine as
+  /// saved now. Null when the routine was deleted.
+  Future<RoutineRun?> _restoreRun(Session row) async {
+    final def = await ref.read(routineRepositoryProvider).byId(row.routineId!);
+    if (def == null) return null;
+    final reached = await ref.read(sessionRepositoryProvider).steps(row.id);
+    final steps = [
+      for (final s in reached) RoutineStepDef(label: s.label, target: s.target),
+      for (var i = reached.length; i < def.steps.length; i++) def.steps[i],
+    ];
+    final counts = [
+      for (final s in reached) s.count,
+      for (var i = reached.length; i < steps.length; i++) 0,
+    ];
+    return RoutineRun(
+      routineId: def.id,
+      name: def.name,
+      steps: steps,
+      step: reached.isEmpty ? 0 : reached.length - 1,
+      counts: counts,
+    );
   }
 
   SessionView _toView(Session s) => SessionView(
@@ -175,9 +265,11 @@ class CounterController extends AsyncNotifier<CounterView> {
     rounds: s.rounds,
   );
 
-  void tap() {
+  /// Count one. Returns the summary when the tap completed a routine.
+  SessionSummary? tap() {
     final v = state.value;
-    if (v == null) return;
+    if (v == null) return null;
+    if (v.routine != null) return _routineTap(v);
     final now = _now();
     final next = v.tally.tap();
     final roundDelta = next.rounds - v.tally.rounds;
@@ -209,9 +301,7 @@ class CounterController extends AsyncNotifier<CounterView> {
 
     final h = ref.read(hapticsProvider);
     next.atTarget ? h.targetReached() : h.tick();
-    if (ref.read(settingsProvider).sound) {
-      SystemSound.play(SystemSoundType.click);
-    }
+    _sound();
 
     _enqueue(() async {
       final sessions = ref.read(sessionRepositoryProvider);
@@ -228,11 +318,118 @@ class CounterController extends AsyncNotifier<CounterView> {
         now: now,
       );
     });
+    return null;
+  }
+
+  void _sound() {
+    if (ref.read(settingsProvider).sound) {
+      SystemSound.play(SystemSoundType.click);
+    }
+  }
+
+  SessionSummary? _routineTap(CounterView v) {
+    final run = v.routine!;
+    final s = v.session!;
+    final now = _now();
+    final (next, event) = run.tap();
+    final advanced = next.step != run.step;
+    final doneDelta = next.stepsDone - run.stepsDone;
+    final wasPaused = s.paused;
+    state = AsyncData(
+      v.copyWith(
+        routine: () => next,
+        session: () => s.copyWith(
+          lastTapAt: now,
+          clock: s.clock.resume(now),
+          count: s.count + 1,
+          rounds: s.rounds + doneDelta,
+        ),
+        askResume: false,
+      ),
+    );
+
+    final h = ref.read(hapticsProvider);
+    switch (event) {
+      case RoutineTapEvent.tick:
+        h.tick();
+      case RoutineTapEvent.stepComplete:
+        h.stepComplete();
+      case RoutineTapEvent.complete:
+        h.targetReached();
+    }
+    _sound();
+
+    _enqueue(() async {
+      final sessions = ref.read(sessionRepositoryProvider);
+      final id = _sessionId!;
+      if (advanced) await sessions.beginStep(id, next.step, next.current);
+      if (wasPaused) await sessions.resume(id, now);
+      await sessions.recordStepTap(id, next.step, 1);
+      await sessions.recordTap(
+        id,
+        countDelta: 1,
+        roundsDelta: doneDelta,
+        now: now,
+      );
+    });
+    return event == RoutineTapEvent.complete ? finishSession(at: now) : null;
+  }
+
+  /// Move a routine to its next step without counting. On the last step this
+  /// ends the routine and returns its summary.
+  SessionSummary? skipStep() {
+    final v = state.value;
+    final run = v?.routine;
+    if (v == null || run == null) return null;
+    final next = run.skip();
+    if (next == null) return finishSession();
+    state = AsyncData(v.copyWith(routine: () => next));
+    ref.read(hapticsProvider).stepComplete();
+    _enqueue(
+      () => ref
+          .read(sessionRepositoryProvider)
+          .beginStep(_sessionId!, next.step, next.current),
+    );
+    return null;
+  }
+
+  /// Start running [routine]. A session already open is finished and saved
+  /// first. Returns true when a session was saved.
+  bool startRoutine(RoutineWithSteps routine) {
+    final saved = finishSession() != null;
+    final v = state.value;
+    if (v == null) return saved;
+    final now = _now();
+    final run = RoutineRun(
+      routineId: routine.id,
+      name: routine.name,
+      steps: routine.steps,
+    );
+    state = AsyncData(
+      v.copyWith(
+        routine: () => run,
+        session: () => SessionView(
+          startedAt: now,
+          lastTapAt: now,
+          clock: SessionClock(resumedAt: now),
+          count: 0,
+          rounds: 0,
+        ),
+        askResume: false,
+      ),
+    );
+    _enqueue(() async {
+      _sessionId = await ref
+          .read(sessionRepositoryProvider)
+          .startRoutine(routine.id, run.current, now);
+    });
+    return saved;
   }
 
   void undo() {
     final v = state.value;
     if (v == null) return;
+    if (v.routine != null) return _routineUndo(v);
     final next = v.tally.undo();
     if (next == v.tally) return;
     final roundDelta = next.rounds - v.tally.rounds;
@@ -262,6 +459,36 @@ class CounterController extends AsyncNotifier<CounterView> {
             .read(sessionRepositoryProvider)
             .recordTap(id, countDelta: -1, roundsDelta: roundDelta, now: now);
       }
+    });
+  }
+
+  void _routineUndo(CounterView v) {
+    final run = v.routine!;
+    final s = v.session!;
+    final next = run.undo();
+    if (next == run) return;
+    final doneDelta = next.stepsDone - run.stepsDone;
+    state = AsyncData(
+      v.copyWith(
+        routine: () => next,
+        session: () => s.copyWith(
+          count: s.count > 0 ? s.count - 1 : 0,
+          rounds: (s.rounds + doneDelta).clamp(0, s.rounds),
+        ),
+      ),
+    );
+    ref.read(hapticsProvider).undo();
+    final now = _now();
+    _enqueue(() async {
+      final sessions = ref.read(sessionRepositoryProvider);
+      final id = _sessionId!;
+      await sessions.recordStepTap(id, next.step, -1);
+      await sessions.recordTap(
+        id,
+        countDelta: -1,
+        roundsDelta: doneDelta,
+        now: now,
+      );
     });
   }
 
@@ -326,14 +553,33 @@ class CounterController extends AsyncNotifier<CounterView> {
     final s = v?.session;
     if (v == null || s == null) return null;
     final end = at ?? _now();
-    final summary = SessionSummary(
-      counterName: v.name,
-      count: s.count,
-      active: s.clock.elapsed(end),
-      rounds: s.rounds,
-      today: v.today,
+    final run = v.routine;
+    final summary = run == null
+        ? SessionSummary(
+            title: v.name,
+            count: s.count,
+            active: s.clock.elapsed(end),
+            rounds: s.rounds,
+            today: v.today,
+          )
+        : SessionSummary(
+            title: run.name,
+            count: run.total,
+            active: s.clock.elapsed(end),
+            rounds: run.stepsDone,
+            steps: [
+              for (var i = 0; i < run.steps.length; i++)
+                (
+                  label: run.steps[i].label,
+                  target: run.steps[i].target,
+                  count: run.counts[i],
+                ),
+            ],
+            complete: run.complete,
+          );
+    state = AsyncData(
+      v.copyWith(session: () => null, routine: () => null, askResume: false),
     );
-    state = AsyncData(v.copyWith(session: () => null, askResume: false));
     _enqueue(() async {
       final id = _sessionId;
       _sessionId = null;
@@ -342,22 +588,26 @@ class CounterController extends AsyncNotifier<CounterView> {
     return summary;
   }
 
-  /// Make [id] the active counter. A session on the current counter is
-  /// finished and saved first. Returns true when a session was saved.
+  /// Make [id] the active counter. An open session (on the current counter,
+  /// or a routine) is finished and saved first. Returns true when a session
+  /// was saved.
   Future<bool> switchTo(int id) async {
     final v = state.value;
-    if (v != null && v.counterId == id) return false;
+    if (v != null && v.counterId == id && v.routine == null) return false;
     final saved = finishSession() != null;
+    if (v != null && v.counterId == id) return saved;
     _enqueue(() => ref.read(counterRepositoryProvider).setActive(id));
     await _reload();
     return saved;
   }
 
   /// Archive or delete a counter. If it is the active one, its session is
-  /// finished and the next counter in the list becomes active.
+  /// finished and the next counter in the list becomes active. A running
+  /// routine keeps running.
   Future<void> remove(int id, {required bool delete}) async {
-    final active = state.value?.counterId == id;
-    if (active) finishSession();
+    final v = state.value;
+    final active = v?.counterId == id;
+    if (active && v?.routine == null) finishSession();
     final repo = ref.read(counterRepositoryProvider);
     _enqueue(() => delete ? repo.delete(id) : repo.archive(id));
     if (active) {
@@ -372,6 +622,8 @@ class CounterController extends AsyncNotifier<CounterView> {
 
   Future<void> _reload() async {
     await flush();
+    final v = state.value;
+    _carry = (session: v?.session, routine: v?.routine, id: _sessionId);
     ref.invalidateSelf();
     await future;
   }
