@@ -13,6 +13,7 @@ import 'domain/session_clock.dart';
 Future<void> showSessionSummary(BuildContext context, SessionSummary s) {
   return showModalBottomSheet<void>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     builder: (sheet) {
       final c = sheet.calm;
@@ -100,6 +101,7 @@ Future<ResumeChoice> showResumeSession(
 }) async {
   final choice = await showModalBottomSheet<ResumeChoice>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     builder: (sheet) {
       final c = sheet.calm;

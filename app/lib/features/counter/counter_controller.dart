@@ -124,6 +124,7 @@ class CounterController extends AsyncNotifier<CounterView> {
 
   @override
   Future<CounterView> build() async {
+    _sessionId = null;
     final listener = AppLifecycleListener(
       onHide: pauseSession,
       onShow: _checkPausedSession,
@@ -335,6 +336,40 @@ class CounterController extends AsyncNotifier<CounterView> {
       if (id != null) await ref.read(sessionRepositoryProvider).finish(id, end);
     });
     return summary;
+  }
+
+  /// Make [id] the active counter. A session on the current counter is
+  /// finished and saved first. Returns true when a session was saved.
+  Future<bool> switchTo(int id) async {
+    final v = state.value;
+    if (v != null && v.counterId == id) return false;
+    final saved = finishSession() != null;
+    _enqueue(() => ref.read(counterRepositoryProvider).setActive(id));
+    await _reload();
+    return saved;
+  }
+
+  /// Archive or delete a counter. If it is the active one, its session is
+  /// finished and the next counter in the list becomes active.
+  Future<void> remove(int id, {required bool delete}) async {
+    final active = state.value?.counterId == id;
+    if (active) finishSession();
+    final repo = ref.read(counterRepositoryProvider);
+    _enqueue(() => delete ? repo.delete(id) : repo.archive(id));
+    if (active) {
+      await _reload();
+    } else {
+      await flush();
+    }
+  }
+
+  /// Re-read the active counter, e.g. after its target or name changed.
+  Future<void> refreshActive() => _reload();
+
+  Future<void> _reload() async {
+    await flush();
+    ref.invalidateSelf();
+    await future;
   }
 
   /// Completes when every queued write has finished.

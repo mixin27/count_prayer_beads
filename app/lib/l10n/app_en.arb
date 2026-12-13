@@ -57,7 +57,6 @@
   },
   "actionCancel": "Cancel",
   "actionReset": "Reset",
-  "comingSoon": "Coming in the next build step.",
   "counterStartHint": "Tap anywhere to start a session",
   "sessionChip": "{time} · session",
   "@sessionChip": {
@@ -94,5 +93,94 @@
     }
   },
   "actionFinishSession": "Finish session",
-  "actionContinue": "Continue"
+  "actionContinue": "Continue",
+  "comingSoon": "Coming in the next build step.",
+  "actionNew": "New",
+  "countersHint": "Tap a counter to count · hold and drag to reorder · swipe left to archive or delete",
+  "counterTargetLine": "Target {target}",
+  "@counterTargetLine": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "counterActive": "Active",
+  "counterTodayCount": "{count} today",
+  "@counterTodayCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "counterNotStarted": "not started today",
+  "counterMoreLabel": "More for {name}",
+  "@counterMoreLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "counterSwitchLabel": "{name}. Switch counter",
+  "@counterSwitchLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "switcherTitle": "Switch counter",
+  "newCounter": "New counter",
+  "editCounter": "Edit counter",
+  "fieldName": "Name",
+  "fieldNameHint": "e.g. Morning",
+  "fieldNameRequired": "Give it a name",
+  "fieldTarget": "Target",
+  "targetCustom": "Custom",
+  "targetCustomHint": "Any number",
+  "targetInvalid": "Use a number from 1 to 100,000",
+  "autoResetTitle": "Auto-reset each round",
+  "autoResetBody": "Start again from 0 when the target is reached",
+  "fieldColour": "Colour",
+  "colourLabel": "Colour {index}",
+  "@colourLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "actionSaveCounter": "Save counter",
+  "actionEdit": "Edit",
+  "actionArchive": "Archive",
+  "actionDelete": "Delete",
+  "deleteTitle": "Delete {name}?",
+  "@deleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteBody": "Its count and daily totals are removed. Finished sessions stay in history. This can’t be undone.",
+  "archivedToast": "{name} archived",
+  "@archivedToast": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deletedToast": "{name} deleted",
+  "@deletedToast": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "keepOneCounter": "Keep at least one counter",
+  "previousSessionSaved": "Previous session saved"
 }
