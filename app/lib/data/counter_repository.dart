@@ -23,6 +23,38 @@ class CounterSnapshot {
   final int today;
 }
 
+/// A row in the Counters list and switcher.
+class CounterListItem {
+  const CounterListItem({
+    required this.counter,
+    required this.count,
+    required this.today,
+  });
+
+  final Counter counter;
+
+  /// Current count in the round.
+  final int count;
+
+  /// Taps today.
+  final int today;
+}
+
+/// What the create / edit sheet saves.
+class CounterDraft {
+  const CounterDraft({
+    required this.name,
+    required this.target,
+    required this.autoReset,
+    required this.colorIndex,
+  });
+
+  final String name;
+  final int target;
+  final bool autoReset;
+  final int colorIndex;
+}
+
 /// Counters and their live counts. Every change is written before it returns.
 class CounterRepository {
   CounterRepository(this._db, {DateTime Function()? clock})
@@ -93,6 +125,90 @@ class CounterRepository {
             .getSingleOrNull();
     return row?.total ?? 0;
   }
+
+  /// The active counter's id, if one was saved.
+  Future<int?> activeId() async {
+    final saved = await (_db.select(
+      _db.settings,
+    )..where((s) => s.key.equals(_activeKey))).getSingleOrNull();
+    return int.tryParse(saved?.value ?? '');
+  }
+
+  Future<void> setActive(int id) => _setActive(id);
+
+  /// Unarchived counters in list order, with count and today's total.
+  /// Emits again whenever a counter, its count or a daily total changes.
+  Stream<List<CounterListItem>> watchCounters() {
+    final query = _db.customSelect(
+      'SELECT c.*, COALESCE(s.current_count, 0) AS cur, COALESCE(d.total, 0) AS today '
+      'FROM counters c '
+      'LEFT JOIN counter_states s ON s.counter_id = c.id '
+      'LEFT JOIN daily_totals d ON d.counter_id = c.id AND d.day = ? '
+      'WHERE c.archived = 0 ORDER BY c.sort_order, c.id',
+      variables: [Variable.withString(dayKey(_now()))],
+      readsFrom: {_db.counters, _db.counterStates, _db.dailyTotals},
+    );
+    return query.watch().map(
+      (rows) => [
+        for (final r in rows)
+          CounterListItem(
+            counter: _db.counters.map(r.data),
+            count: r.read<int>('cur'),
+            today: r.read<int>('today'),
+          ),
+      ],
+    );
+  }
+
+  /// Add a counter at the end of the list. Returns its id.
+  Future<int> create(CounterDraft d) => _db.transaction(() async {
+    final max = await _db
+        .customSelect('SELECT COALESCE(MAX(sort_order), -1) AS m FROM counters')
+        .getSingle();
+    return _db
+        .into(_db.counters)
+        .insert(
+          CountersCompanion.insert(
+            name: d.name,
+            target: Value(d.target),
+            autoReset: Value(d.autoReset),
+            colorIndex: Value(d.colorIndex),
+            sortOrder: Value(max.read<int>('m') + 1),
+            createdAt: _now(),
+          ),
+        );
+  });
+
+  /// Change a counter's settings. The current count and rounds are kept.
+  Future<void> update(int id, CounterDraft d) =>
+      (_db.update(_db.counters)..where((c) => c.id.equals(id))).write(
+        CountersCompanion(
+          name: Value(d.name),
+          target: Value(d.target),
+          autoReset: Value(d.autoReset),
+          colorIndex: Value(d.colorIndex),
+        ),
+      );
+
+  /// Save a new list order.
+  Future<void> reorder(List<int> ids) => _db.transaction(() async {
+    for (var i = 0; i < ids.length; i++) {
+      await (_db.update(_db.counters)..where((c) => c.id.equals(ids[i]))).write(
+        CountersCompanion(sortOrder: Value(i)),
+      );
+    }
+  });
+
+  /// Hide a counter from the lists. Its history stays.
+  Future<void> archive(int id) =>
+      (_db.update(_db.counters)..where((c) => c.id.equals(id))).write(
+        const CountersCompanion(archived: Value(true)),
+      );
+
+  /// Delete a counter with its count and daily totals. Its finished
+  /// sessions stay in history without a counter.
+  Future<void> delete(int id) =>
+      (_db.delete(_db.counters)..where((c) => c.id.equals(id))).go();
 
   Future<void> _writeTally(int counterId, Tally t, DateTime now) => _db
       .into(_db.counterStates)

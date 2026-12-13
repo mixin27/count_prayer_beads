@@ -247,12 +247,6 @@ abstract class AppLocalizations {
   /// **'Reset'**
   String get actionReset;
 
-  /// No description provided for @comingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming in the next build step.'**
-  String get comingSoon;
-
   /// No description provided for @counterStartHint.
   ///
   /// In en, this message translates to:
@@ -348,6 +342,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue'**
   String get actionContinue;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming in the next build step.'**
+  String get comingSoon;
+
+  /// No description provided for @actionNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get actionNew;
+
+  /// No description provided for @countersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a counter to count · hold and drag to reorder · swipe left to archive or delete'**
+  String get countersHint;
+
+  /// No description provided for @counterTargetLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Target {target}'**
+  String counterTargetLine(int target);
+
+  /// No description provided for @counterActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get counterActive;
+
+  /// No description provided for @counterTodayCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} today'**
+  String counterTodayCount(int count);
+
+  /// No description provided for @counterNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'not started today'**
+  String get counterNotStarted;
+
+  /// No description provided for @counterMoreLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'More for {name}'**
+  String counterMoreLabel(String name);
+
+  /// No description provided for @counterSwitchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}. Switch counter'**
+  String counterSwitchLabel(String name);
+
+  /// No description provided for @switcherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch counter'**
+  String get switcherTitle;
+
+  /// No description provided for @newCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'New counter'**
+  String get newCounter;
+
+  /// No description provided for @editCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit counter'**
+  String get editCounter;
+
+  /// No description provided for @fieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get fieldName;
+
+  /// No description provided for @fieldNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Morning'**
+  String get fieldNameHint;
+
+  /// No description provided for @fieldNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name'**
+  String get fieldNameRequired;
+
+  /// No description provided for @fieldTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get fieldTarget;
+
+  /// No description provided for @targetCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get targetCustom;
+
+  /// No description provided for @targetCustomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Any number'**
+  String get targetCustomHint;
+
+  /// No description provided for @targetInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a number from 1 to 100,000'**
+  String get targetInvalid;
+
+  /// No description provided for @autoResetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-reset each round'**
+  String get autoResetTitle;
+
+  /// No description provided for @autoResetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again from 0 when the target is reached'**
+  String get autoResetBody;
+
+  /// No description provided for @fieldColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get fieldColour;
+
+  /// No description provided for @colourLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour {index}'**
+  String colourLabel(int index);
+
+  /// No description provided for @actionSaveCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Save counter'**
+  String get actionSaveCounter;
+
+  /// No description provided for @actionEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get actionEdit;
+
+  /// No description provided for @actionArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get actionArchive;
+
+  /// No description provided for @actionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get actionDelete;
+
+  /// No description provided for @deleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteTitle(String name);
+
+  /// No description provided for @deleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its count and daily totals are removed. Finished sessions stay in history. This can’t be undone.'**
+  String get deleteBody;
+
+  /// No description provided for @archivedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} archived'**
+  String archivedToast(String name);
+
+  /// No description provided for @deletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} deleted'**
+  String deletedToast(String name);
+
+  /// No description provided for @keepOneCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep at least one counter'**
+  String get keepOneCounter;
+
+  /// No description provided for @previousSessionSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous session saved'**
+  String get previousSessionSaved;
 }
 
 class _AppLocalizationsDelegate

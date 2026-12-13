@@ -102,9 +102,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionReset => 'Reset';
 
   @override
-  String get comingSoon => 'Coming in the next build step.';
-
-  @override
   String get counterStartHint => 'Tap anywhere to start a session';
 
   @override
@@ -157,4 +154,121 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionContinue => 'Continue';
+
+  @override
+  String get comingSoon => 'Coming in the next build step.';
+
+  @override
+  String get actionNew => 'New';
+
+  @override
+  String get countersHint =>
+      'Tap a counter to count · hold and drag to reorder · swipe left to archive or delete';
+
+  @override
+  String counterTargetLine(int target) {
+    return 'Target $target';
+  }
+
+  @override
+  String get counterActive => 'Active';
+
+  @override
+  String counterTodayCount(int count) {
+    return '$count today';
+  }
+
+  @override
+  String get counterNotStarted => 'not started today';
+
+  @override
+  String counterMoreLabel(String name) {
+    return 'More for $name';
+  }
+
+  @override
+  String counterSwitchLabel(String name) {
+    return '$name. Switch counter';
+  }
+
+  @override
+  String get switcherTitle => 'Switch counter';
+
+  @override
+  String get newCounter => 'New counter';
+
+  @override
+  String get editCounter => 'Edit counter';
+
+  @override
+  String get fieldName => 'Name';
+
+  @override
+  String get fieldNameHint => 'e.g. Morning';
+
+  @override
+  String get fieldNameRequired => 'Give it a name';
+
+  @override
+  String get fieldTarget => 'Target';
+
+  @override
+  String get targetCustom => 'Custom';
+
+  @override
+  String get targetCustomHint => 'Any number';
+
+  @override
+  String get targetInvalid => 'Use a number from 1 to 100,000';
+
+  @override
+  String get autoResetTitle => 'Auto-reset each round';
+
+  @override
+  String get autoResetBody => 'Start again from 0 when the target is reached';
+
+  @override
+  String get fieldColour => 'Colour';
+
+  @override
+  String colourLabel(int index) {
+    return 'Colour $index';
+  }
+
+  @override
+  String get actionSaveCounter => 'Save counter';
+
+  @override
+  String get actionEdit => 'Edit';
+
+  @override
+  String get actionArchive => 'Archive';
+
+  @override
+  String get actionDelete => 'Delete';
+
+  @override
+  String deleteTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deleteBody =>
+      'Its count and daily totals are removed. Finished sessions stay in history. This can’t be undone.';
+
+  @override
+  String archivedToast(String name) {
+    return '$name archived';
+  }
+
+  @override
+  String deletedToast(String name) {
+    return '$name deleted';
+  }
+
+  @override
+  String get keepOneCounter => 'Keep at least one counter';
+
+  @override
+  String get previousSessionSaved => 'Previous session saved';
 }

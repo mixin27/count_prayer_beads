@@ -10,6 +10,8 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Counter: tap anywhere to count, ring and bead views, undo, confirmed reset, lock mode (hold to unlock), round-complete bloom, haptics and keep-awake.
 - Sessions: the first tap starts a timed session; Finish shows a summary (count, active time, rounds, today's total). Leaving the app pauses the timer and coming back asks "Continue session?". Sessions paused over 12 hours, or left open by a killed app for that long, finish at their last tap. Database schema v2 with a tested migration.
 - Design system: `count-lg` and `stat-value` type tokens, StatTile.
+- Counters: list with live counts and today totals, New / Edit sheet (name, target 33 / 99 / 100 / 108 / custom, auto-reset, colour), hold-and-drag reorder, swipe or ⋯ to archive or delete (delete asks first; the last counter is kept). The counter name opens "Switch counter"; switching away from a running session saves it.
+- Design system: CounterCard.
 - Storage (drift / SQLite): every tap saves the count and today's total in one transaction; the last counter reopens on launch.
 - Documentation: architecture, roadmap, development guide, design system, prototype, decision records.
 - GitHub: CI (format, analyze, test, Android build), issue and pull request templates, Dependabot.

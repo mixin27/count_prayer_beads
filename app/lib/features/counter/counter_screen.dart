@@ -11,12 +11,28 @@ import '../../design_system/widgets/bead_string.dart';
 import '../../design_system/widgets/progress_ring.dart';
 import '../../data/providers.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../counters/switcher_sheet.dart';
 import '../sessions/session_chip.dart';
 import '../sessions/session_sheets.dart';
 import 'counter_controller.dart';
 import 'domain/tally.dart';
 
 enum CounterViewMode { ring, beads }
+
+/// Size of the round edge controls (undo, reset, lock).
+const double kEdgeButtonSize = 56;
+
+/// A toast shown over the counter screen, lifted clear of the hint and the
+/// bottom controls so it never covers them.
+SnackBar counterSnackBar(String text) => SnackBar(
+  content: Text(text),
+  margin: const EdgeInsets.fromLTRB(
+    CalmSpace.s4,
+    0,
+    CalmSpace.s4,
+    kEdgeButtonSize + CalmSpace.s8 * 2 + CalmSpace.s6,
+  ),
+);
 
 /// Full-screen counter. The whole screen is the tap surface; the edge
 /// controls sit on top of it. See the "Counter, ring view" screen design.
@@ -125,8 +141,9 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
     final async = ref.watch(counterControllerProvider);
     return Scaffold(
       body: SafeArea(
+        // Keep showing the last value while switching counters.
         child: switch (async) {
-          AsyncData(:final value) => _body(context, value),
+          AsyncValue(:final value?) => _body(context, value),
           AsyncError(:final error) => Center(child: Text('$error')),
           _ => const SizedBox.shrink(),
         },
@@ -201,11 +218,47 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
                 ),
               ),
               Expanded(
-                child: Text(
-                  v.name,
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.ellipsis,
-                  style: CalmText.label.copyWith(color: c.textSecondary),
+                child: Center(
+                  child: Semantics(
+                    button: true,
+                    label: l.counterSwitchLabel(v.name),
+                    excludeSemantics: true,
+                    child: InkWell(
+                      key: const Key('counter-title'),
+                      borderRadius: BorderRadius.circular(CalmRadius.full),
+                      onTap: _locked ? null : () => showSwitcher(context),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(
+                          minHeight: kCalmMinTouch,
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: CalmSpace.s3,
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  v.name,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: CalmText.label.copyWith(
+                                    color: c.textSecondary,
+                                  ),
+                                ),
+                              ),
+                              if (!_locked)
+                                Icon(
+                                  Icons.expand_more,
+                                  size: 18,
+                                  color: c.textMuted,
+                                ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
               Opacity(
@@ -368,7 +421,7 @@ class _EdgeButton extends StatelessWidget {
   final double opacity;
   final bool active;
 
-  static const double _size = 56;
+  static const double _size = kEdgeButtonSize;
 
   @override
   Widget build(BuildContext context) {

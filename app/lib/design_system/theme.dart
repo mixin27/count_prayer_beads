@@ -183,6 +183,52 @@ ThemeData buildCalmTheme(Brightness brightness) {
         ),
       ),
     ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: c.surfaceRaised,
+      hintStyle: CalmText.body.copyWith(color: c.textMuted),
+      contentPadding: const EdgeInsets.symmetric(
+        horizontal: CalmSpace.s4,
+        vertical: CalmSpace.s3,
+      ),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(CalmRadius.md),
+        borderSide: BorderSide.none,
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(CalmRadius.md),
+        borderSide: BorderSide(color: c.accent),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(CalmRadius.md),
+        borderSide: BorderSide(color: c.danger),
+      ),
+      errorStyle: CalmText.caption.copyWith(color: c.danger),
+    ),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? c.onAccent : c.textMuted,
+      ),
+      trackColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? c.accent : c.surfaceRaised,
+      ),
+      trackOutlineColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? c.accent : c.divider,
+      ),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: c.surfaceRaised,
+      contentTextStyle: CalmText.body.copyWith(color: c.textPrimary),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(CalmRadius.md),
+      ),
+      elevation: 0,
+    ),
+    textSelectionTheme: TextSelectionThemeData(
+      cursorColor: c.accent,
+      selectionHandleColor: c.accent,
+    ),
     dialogTheme: DialogThemeData(
       backgroundColor: c.surface,
       shape: RoundedRectangleBorder(
