@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 
 import '../features/counter/counter_screen.dart';
 import '../features/counters/counters_screen.dart';
+import '../features/history/counter_stats_screen.dart';
 import '../features/history/history_screen.dart';
 import '../features/settings/settings_screen.dart';
 import 'shell.dart';
@@ -14,6 +15,7 @@ abstract final class Routes {
   static const counters = '/counters';
   static const history = '/history';
   static const settings = '/settings';
+  static String counterStats(int id) => '/counters/$id';
 }
 
 GoRouter buildRouter() => GoRouter(
@@ -28,6 +30,14 @@ GoRouter buildRouter() => GoRouter(
             GoRoute(
               path: Routes.counters,
               builder: (_, _) => const CountersScreen(),
+              routes: [
+                GoRoute(
+                  path: ':id',
+                  builder: (_, state) => CounterStatsScreen(
+                    counterId: int.parse(state.pathParameters['id']!),
+                  ),
+                ),
+              ],
             ),
           ],
         ),

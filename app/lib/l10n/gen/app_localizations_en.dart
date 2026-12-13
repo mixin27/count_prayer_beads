@@ -271,4 +271,119 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get previousSessionSaved => 'Previous session saved';
+
+  @override
+  String historyStreak(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days-day streak',
+      one: '1-day streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String historyBest(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'Best $_temp0';
+  }
+
+  @override
+  String get historyStartAgain => 'Start again today';
+
+  @override
+  String get statToday => 'Today';
+
+  @override
+  String get statThisWeek => 'This week';
+
+  @override
+  String get statAllTime => 'All time';
+
+  @override
+  String get statBestDay => 'Best day';
+
+  @override
+  String get statDayStreak => 'Day streak';
+
+  @override
+  String get historySessions => 'Sessions';
+
+  @override
+  String get historyEmptyTitle => 'No history yet';
+
+  @override
+  String get historyEmptyBody => 'Your counts will gather here, day by day.';
+
+  @override
+  String get actionStartCounting => 'Start counting';
+
+  @override
+  String get dayToday => 'Today';
+
+  @override
+  String get dayYesterday => 'Yesterday';
+
+  @override
+  String sessionWhen(String day, String time) {
+    return '$day, $time';
+  }
+
+  @override
+  String sessionRounds(int rounds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      rounds,
+      locale: localeName,
+      other: '$rounds rounds',
+      one: '1 round',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get removedCounter => 'Removed counter';
+
+  @override
+  String get lastFourteenDays => 'Last 14 days';
+
+  @override
+  String statsSince(String date) {
+    return 'since $date';
+  }
+
+  @override
+  String statsTarget(int target) {
+    return 'target $target';
+  }
+
+  @override
+  String get noSessionsYet => 'No sessions yet';
+
+  @override
+  String calendarDayLabel(String date, int count) {
+    return '$date: $count';
+  }
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
+  String get actionStats => 'Stats';
+
+  @override
+  String get backToCounters => 'Counters';
+
+  @override
+  String chartLabel(int total, int today) {
+    return 'Last 14 days: $total in all, today $today';
+  }
 }

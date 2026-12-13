@@ -5,10 +5,18 @@ import '../tokens.dart';
 
 /// Calm StatTile: a light figure over a small muted label on a raised card.
 class StatTile extends StatelessWidget {
-  const StatTile({super.key, required this.value, required this.label});
+  const StatTile({
+    super.key,
+    required this.value,
+    required this.label,
+    this.background,
+  });
 
   final String value;
   final String label;
+
+  /// Defaults to `surfaceRaised` (for sheets); use `surface` on a page.
+  final Color? background;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +31,7 @@ class StatTile extends StatelessWidget {
           vertical: CalmSpace.s3,
         ),
         decoration: BoxDecoration(
-          color: c.surfaceRaised,
+          color: background ?? c.surfaceRaised,
           borderRadius: BorderRadius.circular(CalmRadius.md),
         ),
         child: Column(

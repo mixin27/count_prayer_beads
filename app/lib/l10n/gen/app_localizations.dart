@@ -540,6 +540,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Previous session saved'**
   String get previousSessionSaved;
+
+  /// No description provided for @historyStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1-day streak} other{{days}-day streak}}'**
+  String historyStreak(int days);
+
+  /// No description provided for @historyBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best {days, plural, =1{1 day} other{{days} days}}'**
+  String historyBest(int days);
+
+  /// No description provided for @historyStartAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again today'**
+  String get historyStartAgain;
+
+  /// No description provided for @statToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get statToday;
+
+  /// No description provided for @statThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get statThisWeek;
+
+  /// No description provided for @statAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get statAllTime;
+
+  /// No description provided for @statBestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Best day'**
+  String get statBestDay;
+
+  /// No description provided for @statDayStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Day streak'**
+  String get statDayStreak;
+
+  /// No description provided for @historySessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get historySessions;
+
+  /// No description provided for @historyEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No history yet'**
+  String get historyEmptyTitle;
+
+  /// No description provided for @historyEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your counts will gather here, day by day.'**
+  String get historyEmptyBody;
+
+  /// No description provided for @actionStartCounting.
+  ///
+  /// In en, this message translates to:
+  /// **'Start counting'**
+  String get actionStartCounting;
+
+  /// No description provided for @dayToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get dayToday;
+
+  /// No description provided for @dayYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get dayYesterday;
+
+  /// No description provided for @sessionWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, {time}'**
+  String sessionWhen(String day, String time);
+
+  /// No description provided for @sessionRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'{rounds, plural, =1{1 round} other{{rounds} rounds}}'**
+  String sessionRounds(int rounds);
+
+  /// No description provided for @removedCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed counter'**
+  String get removedCounter;
+
+  /// No description provided for @lastFourteenDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 14 days'**
+  String get lastFourteenDays;
+
+  /// No description provided for @statsSince.
+  ///
+  /// In en, this message translates to:
+  /// **'since {date}'**
+  String statsSince(String date);
+
+  /// No description provided for @statsTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'target {target}'**
+  String statsTarget(int target);
+
+  /// No description provided for @noSessionsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No sessions yet'**
+  String get noSessionsYet;
+
+  /// No description provided for @calendarDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {count}'**
+  String calendarDayLabel(String date, int count);
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
+
+  /// No description provided for @actionStats.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats'**
+  String get actionStats;
+
+  /// No description provided for @backToCounters.
+  ///
+  /// In en, this message translates to:
+  /// **'Counters'**
+  String get backToCounters;
+
+  /// No description provided for @chartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 14 days: {total} in all, today {today}'**
+  String chartLabel(int total, int today);
 }
 
 class _AppLocalizationsDelegate

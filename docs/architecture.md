@@ -65,6 +65,8 @@ Schema history: v1 counters, counter_states, daily_totals, settings; v2 sessions
 
 - `/`: the counter, full screen, no bottom nav. It opens on launch at the last active counter.
 - `/counters`, `/history`, `/settings`: tabs of a `StatefulShellRoute` with the bottom nav. "Count" in the nav returns to `/`.
+- Raw SQL writes use `customUpdate(..., updates: {table})`, never `customStatement`, so streams watching that table re-emit.
+- History reads (`HistoryRepository`) are streams over `daily_totals` and finished `sessions`; streaks and totals are computed in `features/history/domain` (pure Dart, local calendar days via UTC dates so clock changes never skip a day).
 - Sheets (switcher, edit counter, edit routine, summaries) are modal bottom sheets on the root navigator (`useRootNavigator: true`), so they cover the bottom nav. They are not routes.
 
 See the flow diagram on the [screens canvas](https://claude.ai/artifact/NZKfM2yELek4K2j1Em9PTa) (App flow page).
