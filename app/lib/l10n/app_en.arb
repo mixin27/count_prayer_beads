@@ -57,5 +57,42 @@
   },
   "actionCancel": "Cancel",
   "actionReset": "Reset",
-  "comingSoon": "Coming in the next build step."
+  "comingSoon": "Coming in the next build step.",
+  "counterStartHint": "Tap anywhere to start a session",
+  "sessionChip": "{time} · session",
+  "@sessionChip": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionTimerLabel": "Session time {time}",
+  "@sessionTimerLabel": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionFinish": "Finish",
+  "summaryTitle": "Session complete",
+  "summaryCounted": "counted",
+  "statActiveTime": "Active time",
+  "statRounds": "Rounds",
+  "statTodayTotal": "Today total",
+  "statCounted": "Counted",
+  "actionViewHistory": "View history",
+  "actionDone": "Done",
+  "resumeTitle": "Continue session?",
+  "resumeBody": "{name} was paused when you left the app. Your count is saved.",
+  "@resumeBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "actionFinishSession": "Finish session",
+  "actionContinue": "Continue"
 }

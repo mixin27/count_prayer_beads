@@ -9,7 +9,10 @@ import '../../design_system/theme.dart';
 import '../../design_system/tokens.dart';
 import '../../design_system/widgets/bead_string.dart';
 import '../../design_system/widgets/progress_ring.dart';
+import '../../data/providers.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../sessions/session_chip.dart';
+import '../sessions/session_sheets.dart';
 import 'counter_controller.dart';
 import 'domain/tally.dart';
 
@@ -28,11 +31,47 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
   // TODO(settings): persist the default view and keep-awake preference.
   CounterViewMode _mode = CounterViewMode.ring;
   bool _locked = false;
+  bool _resumeOpen = false;
 
   @override
   void initState() {
     super.initState();
     WakelockPlus.enable().catchError((_) {});
+    // Ask "Continue session?" whenever the controller flags a paused
+    // session, including one restored on launch.
+    ref.listenManual(counterControllerProvider, (_, next) {
+      final v = next.value;
+      if (v != null && v.askResume && v.session != null) _askResume(v);
+    }, fireImmediately: true);
+  }
+
+  Future<void> _askResume(CounterView v) async {
+    if (_resumeOpen) return;
+    _resumeOpen = true;
+    // Wait for the frame: this can fire during build or app resume.
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted) return;
+    final choice = await showResumeSession(
+      context,
+      name: v.name,
+      session: v.session!,
+      now: ref.read(clockProvider)(),
+    );
+    _resumeOpen = false;
+    if (!mounted) return;
+    final controller = ref.read(counterControllerProvider.notifier);
+    if (choice == ResumeChoice.finish) {
+      await _finish();
+    } else {
+      controller.continueSession();
+    }
+  }
+
+  Future<void> _finish() async {
+    final summary = ref
+        .read(counterControllerProvider.notifier)
+        .finishSession();
+    if (summary != null && mounted) await showSessionSummary(context, summary);
   }
 
   @override
@@ -193,6 +232,20 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
             ],
           ),
         ),
+        // Session row: timer chip and Finish. Hidden while locked.
+        if (v.session case final session? when !_locked)
+          Positioned(
+            left: CalmSpace.s4,
+            right: CalmSpace.s4,
+            top: CalmSpace.s4 + kCalmMinTouch + CalmSpace.s3,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                SessionChip(session: session),
+                SessionFinishButton(onPressed: _finish),
+              ],
+            ),
+          ),
         // Bottom row: undo, reset, lock.
         Positioned(
           left: CalmSpace.s8,
@@ -202,7 +255,11 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                _locked ? l.counterLockedHint : l.counterTapHint,
+                _locked
+                    ? l.counterLockedHint
+                    : v.session == null
+                    ? l.counterStartHint
+                    : l.counterTapHint,
                 style: CalmText.caption.copyWith(color: c.textMuted),
               ),
               const SizedBox(height: CalmSpace.s4),

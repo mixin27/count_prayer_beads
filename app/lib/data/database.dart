@@ -43,6 +43,34 @@ class DailyTotals extends Table {
   Set<Column> get primaryKey => {counterId, day};
 }
 
+enum SessionStatus { active, paused, finished }
+
+/// One sitting of counting. Starts on the first tap; see
+/// docs/architecture.md#sessions-and-routines.
+class Sessions extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get counterId => integer().nullable().references(
+    Counters,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
+
+  /// Set for routine sessions (routines arrive in a later schema version).
+  IntColumn get routineId => integer().nullable()();
+  DateTimeColumn get startedAt => dateTime()();
+  DateTimeColumn get lastTapAt => dateTime()();
+  DateTimeColumn get endedAt => dateTime().nullable()();
+
+  /// Active time banked so far, excluding the running span.
+  IntColumn get activeMs => integer().withDefault(const Constant(0))();
+
+  /// Start of the running span; null while paused or finished.
+  DateTimeColumn get resumedAt => dateTime().nullable()();
+  IntColumn get totalCount => integer().withDefault(const Constant(0))();
+  IntColumn get rounds => integer().withDefault(const Constant(0))();
+  TextColumn get status => textEnum<SessionStatus>()();
+}
+
 /// Small key/value settings (active counter, theme, view, haptics…).
 class Settings extends Table {
   TextColumn get key => text()();
@@ -52,15 +80,23 @@ class Settings extends Table {
   Set<Column> get primaryKey => {key};
 }
 
-@DriftDatabase(tables: [Counters, CounterStates, DailyTotals, Settings])
+@DriftDatabase(
+  tables: [Counters, CounterStates, DailyTotals, Settings, Sessions],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _open());
 
   @override
-  int get schemaVersion => 1;
+  // v1: counters, counter_states, daily_totals, settings
+  // v2: sessions
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (m) => m.createAll(),
+    onUpgrade: (m, from, to) async {
+      if (from < 2) await m.createTable(sessions);
+    },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },

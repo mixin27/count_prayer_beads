@@ -8,6 +8,8 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Project setup: Flutter app in `app/`, Calm design system tokens, theme and haptics in Dart.
 - Navigation skeleton: full-screen counter plus Counters, History and Settings tabs.
 - Counter: tap anywhere to count, ring and bead views, undo, confirmed reset, lock mode (hold to unlock), round-complete bloom, haptics and keep-awake.
+- Sessions: the first tap starts a timed session; Finish shows a summary (count, active time, rounds, today's total). Leaving the app pauses the timer and coming back asks "Continue session?". Sessions paused over 12 hours, or left open by a killed app for that long, finish at their last tap. Database schema v2 with a tested migration.
+- Design system: `count-lg` and `stat-value` type tokens, StatTile.
 - Storage (drift / SQLite): every tap saves the count and today's total in one transaction; the last counter reopens on launch.
 - Documentation: architecture, roadmap, development guide, design system, prototype, decision records.
 - GitHub: CI (format, analyze, test, Android build), issue and pull request templates, Dependabot.

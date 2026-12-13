@@ -11,11 +11,15 @@ AppDatabase memoryDb() => AppDatabase(
   DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true),
 );
 
-/// The app on an in-memory database, haptics off.
-ProviderScope testApp(AppDatabase db) => ProviderScope(
-  overrides: [
-    databaseProvider.overrideWithValue(db),
-    hapticsProvider.overrideWithValue(const CalmHaptics(HapticStrength.off)),
-  ],
-  child: const CountPrayerBeadsApp(),
-);
+/// The app on an in-memory database, haptics off, optional fixed [clock].
+ProviderScope testApp(AppDatabase db, {DateTime Function()? clock}) =>
+    ProviderScope(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        if (clock != null) clockProvider.overrideWithValue(clock),
+        hapticsProvider.overrideWithValue(
+          const CalmHaptics(HapticStrength.off),
+        ),
+      ],
+      child: const CountPrayerBeadsApp(),
+    );

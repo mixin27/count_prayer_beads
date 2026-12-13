@@ -103,4 +103,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comingSoon => 'Coming in the next build step.';
+
+  @override
+  String get counterStartHint => 'Tap anywhere to start a session';
+
+  @override
+  String sessionChip(String time) {
+    return '$time · session';
+  }
+
+  @override
+  String sessionTimerLabel(String time) {
+    return 'Session time $time';
+  }
+
+  @override
+  String get sessionFinish => 'Finish';
+
+  @override
+  String get summaryTitle => 'Session complete';
+
+  @override
+  String get summaryCounted => 'counted';
+
+  @override
+  String get statActiveTime => 'Active time';
+
+  @override
+  String get statRounds => 'Rounds';
+
+  @override
+  String get statTodayTotal => 'Today total';
+
+  @override
+  String get statCounted => 'Counted';
+
+  @override
+  String get actionViewHistory => 'View history';
+
+  @override
+  String get actionDone => 'Done';
+
+  @override
+  String get resumeTitle => 'Continue session?';
+
+  @override
+  String resumeBody(String name) {
+    return '$name was paused when you left the app. Your count is saved.';
+  }
+
+  @override
+  String get actionFinishSession => 'Finish session';
+
+  @override
+  String get actionContinue => 'Continue';
 }

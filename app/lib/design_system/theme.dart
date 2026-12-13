@@ -44,6 +44,20 @@ abstract final class CalmText {
     fontWeight: FontWeight.w300,
     fontFeatures: _tnum,
   );
+  static const countLg = TextStyle(
+    fontSize: 64,
+    height: 68 / 64,
+    fontWeight: FontWeight.w300,
+    fontFeatures: _tnum,
+  );
+
+  /// Stat tile figures.
+  static const statValue = TextStyle(
+    fontSize: 26,
+    height: 32 / 26,
+    fontWeight: FontWeight.w300,
+    fontFeatures: _tnum,
+  );
   static const titleLg = TextStyle(
     fontSize: 28,
     height: 34 / 28,
