@@ -121,12 +121,6 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get navSettings;
 
-  /// No description provided for @counterTapHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap anywhere to start a session'**
-  String get counterTapHint;
-
   /// No description provided for @counterOfTarget.
   ///
   /// In en, this message translates to:
@@ -136,7 +130,7 @@ abstract class AppLocalizations {
   /// No description provided for @counterTapLabel.
   ///
   /// In en, this message translates to:
-  /// **'Count. Tap anywhere'**
+  /// **'Count. Tap anywhere on the screen'**
   String get counterTapLabel;
 
   /// No description provided for @menuLabel.
@@ -162,6 +156,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get settingsTitle;
+
+  /// No description provided for @counterTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap anywhere to count'**
+  String get counterTapHint;
+
+  /// No description provided for @counterLockedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked · taps still count'**
+  String get counterLockedHint;
+
+  /// No description provided for @counterLockedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked · hold to unlock'**
+  String get counterLockedBanner;
+
+  /// No description provided for @counterRoundComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Round complete · {rounds, plural, =1{1 round} other{{rounds} rounds}}'**
+  String counterRoundComplete(int rounds);
+
+  /// No description provided for @counterNoTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'No target · {today} today'**
+  String counterNoTarget(int today);
+
+  /// No description provided for @counterUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo last count'**
+  String get counterUndo;
+
+  /// No description provided for @counterReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset count'**
+  String get counterReset;
+
+  /// No description provided for @counterLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock controls'**
+  String get counterLock;
+
+  /// No description provided for @counterUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to unlock controls'**
+  String get counterUnlock;
+
+  /// No description provided for @counterToBeads.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to bead view'**
+  String get counterToBeads;
+
+  /// No description provided for @counterToRing.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to ring view'**
+  String get counterToRing;
+
+  /// No description provided for @resetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset this count?'**
+  String get resetTitle;
+
+  /// No description provided for @resetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} goes back to 0. Today’s history is kept.'**
+  String resetBody(String name);
+
+  /// No description provided for @actionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get actionCancel;
+
+  /// No description provided for @actionReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get actionReset;
 
   /// No description provided for @comingSoon.
   ///

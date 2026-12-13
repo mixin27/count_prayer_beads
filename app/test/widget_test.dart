@@ -1,30 +1,109 @@
-import 'package:count_prayer_beads/app/app.dart';
+import 'package:count_prayer_beads/data/database.dart';
+import 'package:count_prayer_beads/features/counter/counter_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-void main() {
-  testWidgets('tapping the counter surface counts up', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: CountPrayerBeadsApp()));
-    await tester.pumpAndSettle();
+import 'helpers/test_app.dart';
 
-    expect(find.text('0'), findsOneWidget);
+String countText(WidgetTester tester) =>
+    tester.widget<Text>(find.byKey(const Key('counter-count'))).data!;
+
+Future<void> tapCount(WidgetTester tester, int n) async {
+  for (var i = 0; i < n; i++) {
     await tester.tap(find.byKey(const Key('tap-surface')));
-    await tester.tap(find.byKey(const Key('tap-surface')));
-    await tester.pump();
-    expect(find.text('2'), findsOneWidget);
+  }
+  await tester.pump();
+}
+
+/// Lets queued database writes finish (drift runs them on real async).
+Future<void> settleWrites(WidgetTester tester) async {
+  final container = ProviderScope.containerOf(
+    tester.element(find.byKey(const Key('tap-surface'))),
+  );
+  await tester.runAsync(
+    () => container.read(counterControllerProvider.notifier).flush(),
+  );
+}
+
+void main() {
+  late AppDatabase db;
+  setUp(() => db = memoryDb());
+  tearDown(() => db.close());
+
+  Future<void> open(WidgetTester tester) async {
+    await tester.pumpWidget(testApp(db));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('taps count and are written to the database', (tester) async {
+    await open(tester);
+    expect(countText(tester), '0');
+    await tapCount(tester, 5);
+    expect(countText(tester), '5');
+    expect(find.text('of 33 · round 1'), findsOneWidget);
+
+    await settleWrites(tester);
+    final rows = await tester.runAsync(() => db.select(db.counterStates).get());
+    expect(rows!.single.currentCount, 5);
   });
 
-  testWidgets('menu opens the Counters tab with bottom nav', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: CountPrayerBeadsApp()));
-    await tester.pumpAndSettle();
+  testWidgets(
+    'reaching the target shows round complete, next tap starts round 2',
+    (tester) async {
+      await open(tester);
+      await tapCount(tester, 33);
+      expect(countText(tester), '33');
+      expect(find.text('Round complete · 1 round'), findsOneWidget);
+      await tapCount(tester, 1);
+      expect(countText(tester), '1');
+      expect(find.text('of 33 · round 2'), findsOneWidget);
+      await settleWrites(tester);
+    },
+  );
 
+  testWidgets('undo and confirmed reset', (tester) async {
+    await open(tester);
+    await tapCount(tester, 3);
+    await tester.tap(find.byTooltip('Undo last count'));
+    await tester.pump();
+    expect(countText(tester), '2');
+
+    await tester.tap(find.byTooltip('Reset count'));
+    await tester.pumpAndSettle();
+    expect(find.text('Reset this count?'), findsOneWidget);
+    await tester.tap(find.text('Reset'));
+    await tester.pumpAndSettle();
+    expect(countText(tester), '0');
+    await settleWrites(tester);
+  });
+
+  testWidgets(
+    'lock disables edge controls but taps still count; hold to unlock',
+    (tester) async {
+      await open(tester);
+      await tester.tap(find.byTooltip('Lock controls'));
+      await tester.pump();
+      expect(find.text('Locked · taps still count'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Undo last count'), warnIfMissed: false);
+      await tapCount(tester, 2);
+      expect(countText(tester), '2');
+
+      await tester.longPress(find.byTooltip('Hold to unlock controls'));
+      await tester.pump();
+      expect(find.text('Tap anywhere to count'), findsOneWidget);
+      await settleWrites(tester);
+    },
+  );
+
+  testWidgets('menu opens the Counters tab with bottom nav', (tester) async {
+    await open(tester);
     await tester.tap(find.byTooltip('Menu'));
     await tester.pumpAndSettle();
     expect(find.byType(NavigationBar), findsOneWidget);
-
-    await tester.tap(find.text('History'));
-    await tester.pumpAndSettle();
-    expect(find.text('Coming in the next build step.'), findsOneWidget);
   });
 }
