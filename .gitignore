@@ -5,3 +5,10 @@
 !.vscode/extensions.json
 *.iml
 *.swp
+
+# Signing keys, store listing drafts and generated store graphics.
+# See docs/release.md.
+internal/
+*.jks
+*.keystore
+key.properties

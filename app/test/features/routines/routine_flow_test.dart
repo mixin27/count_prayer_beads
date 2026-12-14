@@ -108,6 +108,11 @@ void main() {
     await tapCount(tester, 2);
     expect(text(tester, 'counter-count'), '2');
     expect(text(tester, 'counter-caption'), 'Step complete · next: Peace');
+    // Screen readers hear the step's count, not the counter's own.
+    expect(
+      tester.getSemantics(find.byKey(const Key('tap-surface'))),
+      isSemantics(value: '2'),
+    );
 
     now = now.add(const Duration(minutes: 2));
     await tapCount(tester, 1);

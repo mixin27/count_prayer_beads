@@ -1,6 +1,6 @@
-# Count Prayer Beads
+# Beads
 
-A calm, offline mobile app that replaces the physical bead counter or tally clicker. Tap anywhere to count, eyes closed if you like. It also remembers what a clicker can't: several named counters, timed sessions, multi-step routines, history and streaks.
+Beads (this repository was started as Count Prayer Beads) is a calm, offline mobile app that replaces the physical bead counter or tally clicker. Tap anywhere to count, eyes closed if you like. It also remembers what a clicker can't: several named counters, timed sessions, multi-step routines, history and streaks.
 
 - **Platforms:** iOS and Android (Flutter)
 - **Audience:** universal and neutral; users name their own counters and targets

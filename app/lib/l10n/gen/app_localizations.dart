@@ -94,7 +94,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Count Prayer Beads'**
+  /// **'Beads'**
   String get appTitle;
 
   /// No description provided for @navCount.

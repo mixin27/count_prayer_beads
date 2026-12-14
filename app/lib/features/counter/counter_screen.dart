@@ -219,7 +219,8 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
           child: Semantics(
             button: true,
             label: l.counterTapLabel,
-            value: '${t.count}',
+            // During a routine the screen shows the step's count.
+            value: '${run?.count ?? t.count}',
             child: GestureDetector(
               key: const Key('tap-surface'),
               behavior: HitTestBehavior.opaque,

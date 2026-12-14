@@ -5,6 +5,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 ## Unreleased
 
 ### Added
+- Release prep: the app is named Beads (`dev.mixin27.beads`), with a bead-ring icon (iOS, Android adaptive and themed), dark launch screens, Android release signing from a git-ignored keystore, and store tools that render framed screenshots and Play graphics. See `docs/release.md`.
 - Project setup: Flutter app in `app/`, Calm design system tokens, theme and haptics in Dart.
 - Navigation skeleton: full-screen counter plus Counters, History and Settings tabs.
 - Counter: tap anywhere to count, ring and bead views, undo, confirmed reset, lock mode (hold to unlock), round-complete bloom, haptics and keep-awake.
@@ -23,6 +24,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Design system: TargetChip (shared by the counter editor and onboarding).
 
 ### Fixed
+- Screen readers hear the step's count during a routine, not the counter's own count.
 - Android: the back button on Counters, History or Settings returns to the counter instead of closing the app.
 - Editing or removing the active counter no longer pauses a running session and asks to continue.
 - Tap writes now notify drift watchers of `daily_totals` and `sessions`, so live views of those tables update.
