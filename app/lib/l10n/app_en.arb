@@ -473,5 +473,13 @@
       }
     }
   },
-  "removedRoutine": "Removed routine"
+  "removedRoutine": "Removed routine",
+  "onbWelcomeTitle": "A quiet place to count",
+  "onbWelcomeBody": "Count on your phone, the way you would on beads or a clicker.",
+  "onbTapTitle": "Tap anywhere, eyes closed",
+  "onbTapBody": "The whole screen counts. A session starts on your first tap; you feel a light tick each time and a stronger pulse at your target.",
+  "onbCounterTitle": "Set up your first counter",
+  "onbCounterBody": "Give it a name and a target. You can add more counters and routines later.",
+  "actionSkip": "Skip",
+  "settingsReplayOnboarding": "Replay onboarding"
 }

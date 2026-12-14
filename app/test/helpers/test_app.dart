@@ -13,7 +13,7 @@ AppDatabase memoryDb() => AppDatabase(
 );
 
 /// The app on an in-memory database, haptics off, optional fixed [clock]
-/// and starting [settings].
+/// and starting [settings] (onboarding already done unless they say so).
 ProviderScope testApp(
   AppDatabase db, {
   DateTime Function()? clock,
@@ -22,7 +22,9 @@ ProviderScope testApp(
   overrides: [
     databaseProvider.overrideWithValue(db),
     if (clock != null) clockProvider.overrideWithValue(clock),
-    if (settings != null) initialSettingsProvider.overrideWithValue(settings),
+    initialSettingsProvider.overrideWithValue(
+      settings ?? const AppSettings(onboarded: true),
+    ),
     hapticsProvider.overrideWithValue(const CalmHaptics(HapticStrength.off)),
   ],
   child: const CountPrayerBeadsApp(),

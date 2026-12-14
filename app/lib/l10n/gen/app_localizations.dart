@@ -1074,6 +1074,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Removed routine'**
   String get removedRoutine;
+
+  /// No description provided for @onbWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A quiet place to count'**
+  String get onbWelcomeTitle;
+
+  /// No description provided for @onbWelcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Count on your phone, the way you would on beads or a clicker.'**
+  String get onbWelcomeBody;
+
+  /// No description provided for @onbTapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap anywhere, eyes closed'**
+  String get onbTapTitle;
+
+  /// No description provided for @onbTapBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole screen counts. A session starts on your first tap; you feel a light tick each time and a stronger pulse at your target.'**
+  String get onbTapBody;
+
+  /// No description provided for @onbCounterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your first counter'**
+  String get onbCounterTitle;
+
+  /// No description provided for @onbCounterBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name and a target. You can add more counters and routines later.'**
+  String get onbCounterBody;
+
+  /// No description provided for @actionSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get actionSkip;
+
+  /// No description provided for @settingsReplayOnboarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay onboarding'**
+  String get settingsReplayOnboarding;
 }
 
 class _AppLocalizationsDelegate

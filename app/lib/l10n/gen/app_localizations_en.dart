@@ -622,4 +622,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get removedRoutine => 'Removed routine';
+
+  @override
+  String get onbWelcomeTitle => 'A quiet place to count';
+
+  @override
+  String get onbWelcomeBody =>
+      'Count on your phone, the way you would on beads or a clicker.';
+
+  @override
+  String get onbTapTitle => 'Tap anywhere, eyes closed';
+
+  @override
+  String get onbTapBody =>
+      'The whole screen counts. A session starts on your first tap; you feel a light tick each time and a stronger pulse at your target.';
+
+  @override
+  String get onbCounterTitle => 'Set up your first counter';
+
+  @override
+  String get onbCounterBody =>
+      'Give it a name and a target. You can add more counters and routines later.';
+
+  @override
+  String get actionSkip => 'Skip';
+
+  @override
+  String get settingsReplayOnboarding => 'Replay onboarding';
 }

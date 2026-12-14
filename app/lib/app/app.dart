@@ -17,7 +17,9 @@ class CountPrayerBeadsApp extends ConsumerStatefulWidget {
 }
 
 class _CountPrayerBeadsAppState extends ConsumerState<CountPrayerBeadsApp> {
-  late final GoRouter _router = buildRouter();
+  late final GoRouter _router = buildRouter(
+    onboarded: ref.read(settingsProvider).onboarded,
+  );
 
   @override
   void dispose() {

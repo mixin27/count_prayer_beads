@@ -47,12 +47,26 @@ void main() {
     await counters.openActive(defaultName: 'My counter');
     final active = await counters.activeId();
 
-    expect(await loadSettings(db), const AppSettings());
-    const s = AppSettings(theme: ThemeChoice.light, leftHanded: true);
+    // A database with counters counts as onboarded.
+    expect(await loadSettings(db), const AppSettings(onboarded: true));
+    const s = AppSettings(
+      theme: ThemeChoice.light,
+      leftHanded: true,
+      onboarded: true,
+    );
     await SettingsRepository(db).save(s.toMap());
     await SettingsRepository(db).save(s.copyWith(sound: true).toMap());
 
     expect(await loadSettings(db), s.copyWith(sound: true));
     expect(await counters.activeId(), active);
+  });
+
+  test('a fresh install is not onboarded until it says so', () async {
+    final db = memoryDb();
+    addTearDown(db.close);
+    expect((await loadSettings(db)).onboarded, isFalse);
+    await SettingsRepository(db)
+        .save(const AppSettings(onboarded: true).toMap());
+    expect((await loadSettings(db)).onboarded, isTrue);
   });
 }

@@ -20,6 +20,7 @@ class AppSettings {
     this.sound = false,
     this.keepAwake = true,
     this.leftHanded = false,
+    this.onboarded = false,
   });
 
   final ThemeChoice theme;
@@ -29,12 +30,16 @@ class AppSettings {
   final bool keepAwake;
   final bool leftHanded;
 
+  /// Onboarding was finished or skipped; it no longer opens on launch.
+  final bool onboarded;
+
   static const _theme = 'theme';
   static const _view = 'counter_view';
   static const _haptics = 'haptics';
   static const _sound = 'sound';
   static const _keepAwake = 'keep_awake';
   static const _leftHanded = 'left_handed';
+  static const _onboarded = 'onboarded';
 
   /// Keys this class owns in the `settings` table.
   static const keys = {
@@ -44,6 +49,7 @@ class AppSettings {
     _sound,
     _keepAwake,
     _leftHanded,
+    _onboarded,
   };
 
   factory AppSettings.fromMap(Map<String, String> m) {
@@ -62,6 +68,7 @@ class AppSettings {
       sound: flag(_sound, d.sound),
       keepAwake: flag(_keepAwake, d.keepAwake),
       leftHanded: flag(_leftHanded, d.leftHanded),
+      onboarded: flag(_onboarded, d.onboarded),
     );
   }
 
@@ -72,6 +79,7 @@ class AppSettings {
     _sound: '$sound',
     _keepAwake: '$keepAwake',
     _leftHanded: '$leftHanded',
+    _onboarded: '$onboarded',
   };
 
   AppSettings copyWith({
@@ -81,6 +89,7 @@ class AppSettings {
     bool? sound,
     bool? keepAwake,
     bool? leftHanded,
+    bool? onboarded,
   }) => AppSettings(
     theme: theme ?? this.theme,
     counterView: counterView ?? this.counterView,
@@ -88,6 +97,7 @@ class AppSettings {
     sound: sound ?? this.sound,
     keepAwake: keepAwake ?? this.keepAwake,
     leftHanded: leftHanded ?? this.leftHanded,
+    onboarded: onboarded ?? this.onboarded,
   );
 
   @override
@@ -98,9 +108,17 @@ class AppSettings {
       other.haptics == haptics &&
       other.sound == sound &&
       other.keepAwake == keepAwake &&
-      other.leftHanded == leftHanded;
+      other.leftHanded == leftHanded &&
+      other.onboarded == onboarded;
 
   @override
-  int get hashCode =>
-      Object.hash(theme, counterView, haptics, sound, keepAwake, leftHanded);
+  int get hashCode => Object.hash(
+    theme,
+    counterView,
+    haptics,
+    sound,
+    keepAwake,
+    leftHanded,
+    onboarded,
+  );
 }
