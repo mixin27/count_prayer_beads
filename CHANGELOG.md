@@ -23,6 +23,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Design system: TargetChip (shared by the counter editor and onboarding).
 
 ### Fixed
+- Android: the back button on Counters, History or Settings returns to the counter instead of closing the app.
 - Editing or removing the active counter no longer pauses a running session and asks to continue.
 - Tap writes now notify drift watchers of `daily_totals` and `sessions`, so live views of those tables update.
 - Storage (drift / SQLite): every tap saves the count and today's total in one transaction; the last counter reopens on launch.
