@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Count Prayer Beads';
+  String get appTitle => 'Beads';
 
   @override
   String get navCount => 'Count';

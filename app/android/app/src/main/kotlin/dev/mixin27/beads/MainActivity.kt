@@ -1,4 +1,4 @@
-package app.countprayerbeads.count_prayer_beads
+package dev.mixin27.beads
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -29,6 +29,4 @@
 
 ## Releases
 
-- Version in `app/pubspec.yaml` (`x.y.z+build`). Record changes in [CHANGELOG.md](../CHANGELOG.md).
-- iOS: archive in Xcode → TestFlight. Android: `flutter build appbundle` → Play internal testing.
-- Store privacy answers: no data collected, no tracking.
+See [release.md](release.md): app identity, signing, builds, store listing and screenshots.
