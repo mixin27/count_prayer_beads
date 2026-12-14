@@ -106,4 +106,32 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(NavigationBar), findsOneWidget);
   });
+
+  testWidgets('system back in a tab returns to the counter, not out', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.tap(find.byTooltip('Menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+
+    // A page inside a tab pops back to its tab first.
+    final archived = find.text('Archived counters');
+    await tester.scrollUntilVisible(archived, 200);
+    await tester.runAsync(
+      () => Scrollable.ensureVisible(tester.element(archived), alignment: 0.5),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(archived);
+    await tester.pumpAndSettle();
+    expect(find.text('Nothing archived'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Keep screen awake'), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('tap-surface')), findsOneWidget);
+  });
 }
