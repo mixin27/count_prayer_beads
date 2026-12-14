@@ -24,7 +24,7 @@ Calm design system, screen designs (dark + light), app flow, clickable prototype
 - In-app purchase through RevenueCat or `in_app_purchase`. Opt-in analytics only.
 
 ## Open items
-- App name and icon.
-- Bundle ID (currently `app.countprayerbeads.*`) before the first store upload.
 - Languages after English.
-- Licence for the repository.
+- iPad: keep the phone layout, add a wider one, or ship iPhone-only.
+
+Settled: the app is Beads (`dev.mixin27.beads`) with the bead-ring icon, and the repository is MIT-licensed.

@@ -5,6 +5,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 ## Unreleased
 
 ### Added
+- Public repository: MIT license, a README with screenshots, and docs that no longer link to private design pages.
 - Release prep: the app is named Beads (`dev.mixin27.beads`), with a bead-ring icon (iOS, Android adaptive and themed), dark launch screens, Android release signing from a git-ignored keystore, and store tools that render framed screenshots and Play graphics. See `docs/release.md`.
 - Project setup: Flutter app in `app/`, Calm design system tokens, theme and haptics in Dart.
 - Navigation skeleton: full-screen counter plus Counters, History and Settings tabs.

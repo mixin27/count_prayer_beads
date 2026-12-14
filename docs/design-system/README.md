@@ -72,7 +72,6 @@ Rounded, 1.75px stroke, 24px grid (e.g. Lucide or Material Symbols Rounded, outl
 
 ## Sources and live pages
 
-- **Live design system page:** https://claude.ai/artifact/5rwvSB41NaYzrw7FDedUYY (private to the owner; components have live previews)
 - **Token source of truth:** [`tokens.json`](tokens.json) in this folder. The editable source of the whole system is in [`/design/system/project`](../../design/system/project).
 
 ## In Flutter
