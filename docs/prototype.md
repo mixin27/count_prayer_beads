@@ -2,13 +2,11 @@
 
 Three design deliverables were approved before building (Phase 0).
 
-| Deliverable | Live page | Source in repo |
-| --- | --- | --- |
-| Calm design system | https://claude.ai/artifact/5rwvSB41NaYzrw7FDedUYY | `design/system/project/` |
-| Screens canvas + app flow diagram | https://claude.ai/artifact/NZKfM2yELek4K2j1Em9PTa | `design/screens/project/` (`*.dc.html`, `canvas.json`) |
-| Clickable prototype | https://claude.ai/artifact/AvvaqNXQT3pEnq5xEq1h7p | `design/prototype/index.html` (open it in any browser, works offline except the font) |
-
-The live pages are private to the owner until shared from claude.ai.
+| Deliverable | Source in repo |
+| --- | --- |
+| Calm design system | [`design/system/project/`](../design/system/project) |
+| Screens canvas + app flow diagram | [`design/screens/project/`](../design/screens/project) (`*.dc.html`, `canvas.json`; the flow is in `Flow.dc.html`) |
+| Clickable prototype | [`design/prototype/index.html`](../design/prototype/index.html): open it in any browser; it works offline except the font |
 
 ## Screens (canvas, dark + light)
 

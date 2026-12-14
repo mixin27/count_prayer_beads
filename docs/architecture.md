@@ -75,7 +75,7 @@ Schema history: v1 counters, counter_states, daily_totals, settings; v2 sessions
 - History reads (`HistoryRepository`) are streams over `daily_totals` and finished `sessions`; streaks and totals are computed in `features/history/domain` (pure Dart, local calendar days via UTC dates so clock changes never skip a day).
 - Sheets (switcher, edit counter, edit routine, summaries) are modal bottom sheets on the root navigator (`useRootNavigator: true`), so they cover the bottom nav. They are not routes.
 
-See the flow diagram on the [screens canvas](https://claude.ai/artifact/NZKfM2yELek4K2j1Em9PTa) (App flow page).
+See the flow diagram in [`design/screens/project/Flow.dc.html`](../design/screens/project/Flow.dc.html).
 
 ## Testing
 

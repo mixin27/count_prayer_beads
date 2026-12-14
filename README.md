@@ -1,57 +1,115 @@
-# Beads
+<div align="center">
 
-Beads (this repository was started as Count Prayer Beads) is a calm, offline mobile app that replaces the physical bead counter or tally clicker. Tap anywhere to count, eyes closed if you like. It also remembers what a clicker can't: several named counters, timed sessions, multi-step routines, history and streaks.
+![Beads: a quiet counter. Tap anywhere, eyes closed.](docs/images/banner.png)
 
-- **Platforms:** iOS and Android (Flutter)
-- **Audience:** universal and neutral; users name their own counters and targets
-- **Data:** stays on the device. No account, no network, no ads.
+**A calm, offline tally counter for iPhone and Android.**
+The whole screen is the button: count without looking, and never lose your place.
 
-## Repository layout
+[![CI](https://github.com/mixin27/count_prayer_beads/actions/workflows/ci.yml/badge.svg)](https://github.com/mixin27/count_prayer_beads/actions/workflows/ci.yml)
+![Flutter](https://img.shields.io/badge/Flutter-stable-02569B?logo=flutter&logoColor=white)
+![Platforms](https://img.shields.io/badge/platforms-iOS%20%7C%20Android-lightgrey)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-| Path | What |
+</div>
+
+## Why
+
+People count repetitions on a string of beads or a ring clicker: recitations, breaths, reps, often with their eyes closed. Those counters do one thing well and forget everything else. Beads keeps the one thing, a big target you can tap without looking and a haptic tick you can feel, and adds what a clicker can't: several counters, rounds, timed sessions, routines, and a history that survives anything.
+
+No account, no ads, no analytics, and no network access: the Android release build doesn't even request the internet permission. Everything stays on the phone.
+
+## Screenshots
+
+| Ring | Beads | Routine | Summary |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/images/screenshots/01-counter.png" width="200" alt="Counter with a progress ring at 27 of 33"> | <img src="docs/images/screenshots/02-beads.png" width="200" alt="Counter as a string of beads"> | <img src="docs/images/screenshots/03-routine.png" width="200" alt="A routine on step 2 of 3"> | <img src="docs/images/screenshots/05-summary.png" width="200" alt="Routine complete: 100 counted, 3 of 3 steps"> |
+
+| History | Counters | Light theme |
+| :---: | :---: | :---: |
+| <img src="docs/images/screenshots/04-history.png" width="200" alt="History with a 12-day streak and a month calendar"> | <img src="docs/images/screenshots/06-counters.png" width="200" alt="List of counters with targets"> | <img src="docs/images/screenshots/07-light.png" width="200" alt="Counter in the light theme"> |
+
+## What it does
+
+- **Count without looking.** Tap anywhere; a light tick on each count, a stronger pulse at the target. Undo, a confirmed reset, and a lock that keeps the edge controls out of the way while taps still count.
+- **Ring or beads.** A progress ring or a string of beads that slides one bead per tap. Targets of 33, 99, 100, 108 or anything up to 100,000; rounds restart on their own or keep counting.
+- **Sessions.** A session starts on the first tap, with no Start button to find. Finish shows the count, rounds and active time. Leaving the app pauses it.
+- **Routines.** Several targets in order, like 33, 33 and 34, counted as one session with a cue at each step.
+- **History.** Streaks, a month calendar, every session, and a 14-day chart per counter.
+- **Calm by design.** Dark and light themes from one token set, reduced-motion support, 44 pt touch targets, screen-reader labels, a left-handed layout.
+
+## How it's built
+
+| Area | Choice |
 | --- | --- |
-| [`app/`](app) | The Flutter app |
-| [`docs/`](docs) | Product, architecture and design documentation |
-| [`design/`](design) | Design sources: Calm design system, screen canvas, clickable prototype |
-| [`.github/`](.github) | CI, issue and pull request templates, Dependabot |
+| App | Flutter (Dart 3), one codebase for iOS and Android |
+| State | Riverpod 3 notifiers and stream providers |
+| Navigation | go_router with a stateful shell for the tabs |
+| Storage | Drift on SQLite, hand-written migrations with tests |
+| UI | "Calm", a small token-based design system (colour, type, spacing, motion, haptics) |
+| i18n | gen-l10n with ARB files (English for now) |
+| CI | GitHub Actions: format, analyze, test, generated-code check, Android build |
 
-## Design
+A few things worth a look if you're reading the code:
 
-| | |
-| --- | --- |
-| Design system (Calm) | [docs/design-system](docs/design-system/README.md) · [live page](https://claude.ai/artifact/5rwvSB41NaYzrw7FDedUYY) |
-| Screens and app flow | [docs/prototype.md](docs/prototype.md) · [live canvas](https://claude.ai/artifact/NZKfM2yELek4K2j1Em9PTa) |
-| Clickable prototype | [docs/prototype.md](docs/prototype.md) · [live page](https://claude.ai/artifact/AvvaqNXQT3pEnq5xEq1h7p) · offline copy: open `design/prototype/index.html` in a browser |
+- **Taps are never only in memory.** Each tap writes the counter's state and the day's total in one SQLite transaction, through a queue that keeps taps in order at full speed ([`app/lib/data/`](app/lib/data)).
+- **Sessions survive being killed.** An open session is restored paused on the next launch and the app asks whether to continue; one left for over 12 hours finishes at its last tap ([`counter_controller.dart`](app/lib/features/counter/counter_controller.dart)).
+- **Routines are plain Dart.** A routine run is an immutable value with no Flutter or database inside, so its rules are unit-tested directly ([`routine_run.dart`](app/lib/features/routines/domain/routine_run.dart)).
+- **Haptics are design tokens.** Tick, undo, target, step and reset patterns live in the design system next to colours and motion ([`haptics.dart`](app/lib/design_system/haptics.dart)).
 
-The live pages are private to the project owner until shared.
+```text
+app/lib/
+├── app/             # App, router, bottom-nav shell
+├── design_system/   # Calm tokens, theme, haptics, shared widgets
+├── data/            # Drift database, migrations, repositories
+├── features/        # counter, counters, sessions, routines, history, settings, onboarding
+└── l10n/            # ARB strings and generated localizations
+```
 
-## Getting started
+## Run it
 
-Requirements: Flutter stable (see `app/.metadata` / CI for the pinned version), Xcode for iOS, Android SDK for Android.
+You need Flutter stable (CI pins the exact version in [`.github/workflows/ci.yml`](.github/workflows/ci.yml)), plus Xcode for iOS or the Android SDK for Android.
 
 ```bash
 cd app
 flutter pub get
-dart run build_runner build --delete-conflicting-outputs   # drift code generation
 flutter run
 ```
 
-Common tasks:
+The generated Drift code is committed. After changing a table or query, regenerate it:
 
 ```bash
 cd app
-flutter analyze
-flutter test
-dart format .
-flutter gen-l10n
+dart run build_runner build --delete-conflicting-outputs
 ```
 
-More in [docs/development.md](docs/development.md).
+Before pushing, run what CI runs:
 
-## Documentation
+```bash
+cd app
+dart format .
+flutter analyze
+flutter test
+```
 
-- [Architecture](docs/architecture.md): layers, state, data model, navigation
-- [Roadmap](docs/roadmap.md): phases and scope
-- [Development](docs/development.md): setup, conventions, release
-- [Decisions](docs/decisions): architecture decision records
-- [Contributing](CONTRIBUTING.md)
+Release builds without a signing key fall back to debug signing, so `flutter build apk --release` works out of the box. Store signing and listing steps are in [docs/release.md](docs/release.md).
+
+## Repository
+
+| Path | What |
+| --- | --- |
+| [`app/`](app) | The Flutter app, its tests, and tools for the icon and store images |
+| [`docs/`](docs) | [Architecture](docs/architecture.md), [design system](docs/design-system/README.md), [development](docs/development.md), [release](docs/release.md), [roadmap](docs/roadmap.md), [decisions](docs/decisions) |
+| [`design/`](design) | Design sources: the Calm system, screen canvas and a clickable prototype (open `design/prototype/index.html` in a browser) |
+| [`.github/`](.github) | CI, issue and pull request templates, Dependabot |
+
+## Contributing
+
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first; for anything bigger than a small fix, open an issue to agree on the approach.
+
+## Privacy
+
+Beads stores everything in a database on the device and never makes a network request. See the [privacy policy](https://kyawzayartun.com/apps/beads/privacy).
+
+## License
+
+[MIT](LICENSE) © 2026 Kyaw Zayar Tun
