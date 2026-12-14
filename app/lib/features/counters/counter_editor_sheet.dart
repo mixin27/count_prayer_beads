@@ -5,6 +5,7 @@ import '../../data/counter_repository.dart';
 import '../../data/database.dart';
 import '../../design_system/theme.dart';
 import '../../design_system/tokens.dart';
+import '../../design_system/widgets/target_chip.dart';
 import '../../l10n/gen/app_localizations.dart';
 
 /// Preset targets offered as chips.
@@ -122,7 +123,7 @@ class _CounterEditorState extends State<_CounterEditor> {
                   runSpacing: CalmSpace.s2,
                   children: [
                     for (final t in kTargetPresets)
-                      _Chip(
+                      TargetChip(
                         label: '$t',
                         selected: !_custom && _target == t,
                         onTap: () => setState(() {
@@ -130,7 +131,7 @@ class _CounterEditorState extends State<_CounterEditor> {
                           _target = t;
                         }),
                       ),
-                    _Chip(
+                    TargetChip(
                       label: l.targetCustom,
                       selected: _custom,
                       onTap: () => setState(() => _custom = true),
@@ -255,56 +256,6 @@ class _CounterEditorState extends State<_CounterEditor> {
                   ],
                 ),
               ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Chip extends StatelessWidget {
-  const _Chip({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.calm;
-    return Semantics(
-      button: true,
-      selected: selected,
-      child: Material(
-        color: selected ? c.accentSoft : Colors.transparent,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(CalmRadius.sm),
-          side: BorderSide(color: selected ? c.accent : c.divider),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(CalmRadius.sm),
-          onTap: onTap,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              minHeight: kCalmMinTouch,
-              minWidth: 56,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: CalmSpace.s4),
-              child: Center(
-                widthFactor: 1,
-                child: Text(
-                  label,
-                  style: CalmText.label.copyWith(
-                    color: selected ? c.accent : c.textSecondary,
-                  ),
-                ),
-              ),
             ),
           ),
         ),

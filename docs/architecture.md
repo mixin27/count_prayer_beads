@@ -67,6 +67,7 @@ Schema history: v1 counters, counter_states, daily_totals, settings; v2 sessions
 ## Navigation
 
 - `/`: the counter, full screen, no bottom nav. It opens on launch at the last active counter.
+- `/onboarding`: the three first-launch cards, full screen. The router starts here until the `onboarded` setting is true; `loadSettings` treats a database that already has counters as onboarded. Settings → Replay onboarding opens it again.
 - `/counters`, `/history`, `/settings`: tabs of a `StatefulShellRoute` with the bottom nav. "Count" in the nav returns to `/`.
 - `/counters/:id` (counter stats) and `/settings/archived` (archived counters) are nested in their tabs.
 - Raw SQL writes use `customUpdate(..., updates: {table})`, never `customStatement`, so streams watching that table re-emit.

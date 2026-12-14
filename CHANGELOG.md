@@ -19,6 +19,8 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Design system: GroupLabel, SettingRow, CalmSegmented, CalmSwitch.
 - Routines: a Counters | Routines switch on the Counters tab; New / Edit routine sheet (name, up to 20 steps with label and target, add and remove steps, start, delete); start from the list, the switcher or the editor. A running routine shows step dots, the step label, "of 33 · next: Gratitude 33", a "step 2 of 3" timer chip and Skip. Reaching a step's target holds it with a three-pulse haptic; the next tap counts on the next step. The last target, Finish or skipping the last step shows a summary with steps done and each step's count. Routine runs survive a restart and ask "Continue session?". Routine taps count toward History's days and streaks; routine sessions are listed by name. Database schema v3 with a tested migration.
 - Design system: SegmentTabs.
+- Onboarding: three cards on first launch (a quiet place to count, tap anywhere with eyes closed, then the first counter's name and target), with Skip and step dots. Finishing creates the counter and opens it; skipping opens a default counter. Settings → Replay onboarding shows it again and switches to the counter it creates. Installs that already have counters skip it.
+- Design system: TargetChip (shared by the counter editor and onboarding).
 
 ### Fixed
 - Editing or removing the active counter no longer pauses a running session and asks to continue.

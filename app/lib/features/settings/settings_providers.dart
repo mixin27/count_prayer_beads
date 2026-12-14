@@ -16,9 +16,16 @@ final settingsRepositoryProvider = Provider<SettingsRepository>(
   (ref) => SettingsRepository(ref.watch(databaseProvider)),
 );
 
-/// Load saved settings from [db].
-Future<AppSettings> loadSettings(AppDatabase db) async =>
-    AppSettings.fromMap(await SettingsRepository(db).load(AppSettings.keys));
+/// Load saved settings from [db]. A database that already has counters
+/// (from a build before onboarding existed) counts as onboarded.
+Future<AppSettings> loadSettings(AppDatabase db) async {
+  final s = AppSettings.fromMap(
+    await SettingsRepository(db).load(AppSettings.keys),
+  );
+  if (s.onboarded) return s;
+  final any = await (db.select(db.counters)..limit(1)).getSingleOrNull();
+  return any == null ? s : s.copyWith(onboarded: true);
+}
 
 /// The current settings. Each change is shown at once and saved in order.
 class SettingsController extends Notifier<AppSettings> {

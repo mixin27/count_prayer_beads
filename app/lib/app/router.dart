@@ -4,6 +4,7 @@ import '../features/counter/counter_screen.dart';
 import '../features/counters/counters_screen.dart';
 import '../features/history/counter_stats_screen.dart';
 import '../features/history/history_screen.dart';
+import '../features/onboarding/onboarding_screen.dart';
 import '../features/settings/archived_counters_screen.dart';
 import '../features/settings/settings_screen.dart';
 import 'shell.dart';
@@ -17,13 +18,19 @@ abstract final class Routes {
   static const history = '/history';
   static const settings = '/settings';
   static const archivedCounters = '/settings/archived';
+  static const onboarding = '/onboarding';
   static String counterStats(int id) => '/counters/$id';
 }
 
-GoRouter buildRouter() => GoRouter(
-  initialLocation: Routes.counter,
+/// Opens on onboarding until it has been finished or skipped.
+GoRouter buildRouter({required bool onboarded}) => GoRouter(
+  initialLocation: onboarded ? Routes.counter : Routes.onboarding,
   routes: [
     GoRoute(path: Routes.counter, builder: (_, _) => const CounterScreen()),
+    GoRoute(
+      path: Routes.onboarding,
+      builder: (_, _) => const OnboardingScreen(),
+    ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => AppShell(shell: shell),
       branches: [

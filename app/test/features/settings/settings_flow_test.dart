@@ -77,6 +77,7 @@ void main() {
       settings: const AppSettings(
         theme: ThemeChoice.light,
         counterView: CounterViewMode.beads,
+        onboarded: true,
       ),
     );
     expect(brightness(tester), Brightness.light);

@@ -124,6 +124,12 @@ class SettingsScreen extends ConsumerWidget {
                 title: l.settingsPrivacy,
                 subtitle: l.settingsPrivacyBody,
               ),
+              SettingRow(
+                key: const Key('settings-replay-onboarding'),
+                title: l.settingsReplayOnboarding,
+                trailing: Icon(Icons.chevron_right, color: c.textMuted),
+                onTap: () => context.go(Routes.onboarding),
+              ),
             ],
           ),
         ],
