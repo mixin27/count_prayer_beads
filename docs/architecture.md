@@ -77,6 +77,32 @@ Schema history: v1 counters, counter_states, daily_totals, settings; v2 sessions
 
 See the flow diagram in [`design/screens/project/Flow.dc.html`](../design/screens/project/Flow.dc.html).
 
+## Home-screen widgets
+
+The widgets show the count and open the app; they never count. The app stays the only writer to the database, so "every tap is saved" doesn't depend on them.
+
+- **Snapshot.** `features/widgets/domain/widget_snapshot.dart` builds one JSON value (key `beads_snapshot`, version 1):
+  - the active counter (or the running routine step), its count, target and rounds;
+  - today's total across all counters, as History shows it;
+  - the current streak, with `day` and `lastDay`.
+- **Sync.** `widgetSyncProvider` (`features/widgets/widget_sync.dart`) watches the counter and history providers and writes the snapshot through `home_widget`:
+  - at most once every `kWidgetPushInterval` (2 s) while counting, and at once when the app is hidden or closed;
+  - it skips the write when nothing changed;
+  - it starts only after onboarding, so it never creates the first counter.
+- **Storage.**
+  - iOS: the App Group `group.dev.mixin27.beads`, on both Runner and the `BeadsWidget` extension.
+  - Android: home_widget's shared preferences.
+- **Staleness.** Native code corrects the snapshot when the app hasn't run since the day changed:
+  - today's total shows 0 when `day` isn't today;
+  - the streak shows only while `lastDay` is today or yesterday.
+  iOS also adds a timeline entry at the next midnight.
+- **Taps.** A tap opens `beads://counter?id=<counterId>` (iOS adds `homeWidget` for home_widget). `features/widgets/widget_launch.dart` switches to that counter, unless a routine is running, and goes to `/`. Flutter's own deep linking is turned off on both platforms (`FlutterDeepLinkingEnabled`, `flutter_deeplinking_enabled`), so go_router never sees these URIs.
+- **Native code.**
+  - Android: Jetpack Glance in `android/app/src/main/kotlin/dev/mixin27/beads/widget/`. A small size shows the ring, count and name; the wide size adds today, streak and routine step.
+  - iOS: WidgetKit in `ios/BeadsWidget/` (iOS 17+). It offers the small and medium home-screen sizes, plus the Lock Screen circular, rectangular and inline families.
+- **Colours** come from Calm tokens. `dart run tool/gen_native_tokens.dart` (in `app/`) writes `res/values*/calm_colors.xml` and `ios/BeadsWidget/CalmColors.swift` from `docs/design-system/tokens.json`. CI fails if they are stale.
+- **Strings.** Native widgets can't read ARB, so their few strings live in `res/values/strings.xml` and `WidgetText` in `BeadsWidget.swift`. Keep them in the app's voice.
+
 ## Testing
 
 - Unit: round logic, session timing and pause, routine stepping, streaks across midnight and time zones, migrations.
