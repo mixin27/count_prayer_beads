@@ -1,7 +1,11 @@
 import 'package:count_prayer_beads/app/app.dart';
+
+import 'dart:async';
+
 import 'package:count_prayer_beads/data/database.dart';
 import 'package:count_prayer_beads/data/providers.dart';
 import 'package:count_prayer_beads/design_system/haptics.dart';
+import 'package:count_prayer_beads/features/counter/volume_keys.dart';
 import 'package:count_prayer_beads/features/settings/domain/app_settings.dart';
 import 'package:count_prayer_beads/features/settings/settings_providers.dart';
 import 'package:drift/drift.dart';
@@ -12,12 +16,13 @@ AppDatabase memoryDb() => AppDatabase(
   DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true),
 );
 
-/// The app on an in-memory database, haptics off, optional fixed [clock]
+/// The app on an in-memory database, haptics off, fake volume keys, optional fixed [clock]
 /// and starting [settings] (onboarding already done unless they say so).
 ProviderScope testApp(
   AppDatabase db, {
   DateTime Function()? clock,
   AppSettings? settings,
+  VolumeKeys? volumeKeys,
 }) => ProviderScope(
   overrides: [
     databaseProvider.overrideWithValue(db),
@@ -26,6 +31,24 @@ ProviderScope testApp(
       settings ?? const AppSettings(onboarded: true),
     ),
     hapticsProvider.overrideWithValue(const CalmHaptics(HapticStrength.off)),
+    volumeKeysProvider.overrideWithValue(volumeKeys ?? FakeVolumeKeys()),
   ],
   child: const CountPrayerBeadsApp(),
 );
+
+/// Volume keys without a platform: records arming, [press] fakes a button.
+class FakeVolumeKeys implements VolumeKeys {
+  final _presses = StreamController<void>.broadcast();
+  bool armed = false;
+
+  @override
+  Stream<void> get presses => _presses.stream;
+
+  @override
+  Future<void> setArmed(bool armed) async => this.armed = armed;
+
+  /// What MainActivity sends; it sends nothing while disarmed.
+  void press() {
+    if (armed) _presses.add(null);
+  }
+}

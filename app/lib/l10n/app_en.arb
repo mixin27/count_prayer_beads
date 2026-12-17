@@ -293,6 +293,8 @@
   "settingsKeepAwakeHint": "While the counter is open",
   "settingsLeftHanded": "Left-handed layout",
   "settingsLeftHandedHint": "Moves the counter controls to the other side",
+  "settingsVolumeKeys": "Count with volume buttons",
+  "settingsVolumeKeysHint": "Either button adds one while the counter is open",
   "settingsGeneral": "General",
   "settingsArchived": "Archived counters",
   "settingsArchivedCount": "{count, plural, =0{None} =1{1 counter} other{{count} counters}}",

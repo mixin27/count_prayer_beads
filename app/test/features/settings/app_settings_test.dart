@@ -16,6 +16,7 @@ void main() {
     expect(s.sound, isFalse);
     expect(s.keepAwake, isTrue);
     expect(s.leftHanded, isFalse);
+    expect(s.volumeKeys, isFalse);
   });
 
   test('round-trips through a map', () {
@@ -26,6 +27,7 @@ void main() {
       sound: true,
       keepAwake: false,
       leftHanded: true,
+      volumeKeys: true,
     );
     expect(AppSettings.fromMap(s.toMap()), s);
     expect(s.toMap().keys.toSet(), AppSettings.keys);

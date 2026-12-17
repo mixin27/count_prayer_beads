@@ -20,6 +20,7 @@ class AppSettings {
     this.sound = false,
     this.keepAwake = true,
     this.leftHanded = false,
+    this.volumeKeys = false,
     this.onboarded = false,
   });
 
@@ -30,6 +31,9 @@ class AppSettings {
   final bool keepAwake;
   final bool leftHanded;
 
+  /// Android only: the volume buttons count while the counter is open.
+  final bool volumeKeys;
+
   /// Onboarding was finished or skipped; it no longer opens on launch.
   final bool onboarded;
 
@@ -39,6 +43,7 @@ class AppSettings {
   static const _sound = 'sound';
   static const _keepAwake = 'keep_awake';
   static const _leftHanded = 'left_handed';
+  static const _volumeKeys = 'volume_keys';
   static const _onboarded = 'onboarded';
 
   /// Keys this class owns in the `settings` table.
@@ -49,6 +54,7 @@ class AppSettings {
     _sound,
     _keepAwake,
     _leftHanded,
+    _volumeKeys,
     _onboarded,
   };
 
@@ -68,6 +74,7 @@ class AppSettings {
       sound: flag(_sound, d.sound),
       keepAwake: flag(_keepAwake, d.keepAwake),
       leftHanded: flag(_leftHanded, d.leftHanded),
+      volumeKeys: flag(_volumeKeys, d.volumeKeys),
       onboarded: flag(_onboarded, d.onboarded),
     );
   }
@@ -79,6 +86,7 @@ class AppSettings {
     _sound: '$sound',
     _keepAwake: '$keepAwake',
     _leftHanded: '$leftHanded',
+    _volumeKeys: '$volumeKeys',
     _onboarded: '$onboarded',
   };
 
@@ -89,6 +97,7 @@ class AppSettings {
     bool? sound,
     bool? keepAwake,
     bool? leftHanded,
+    bool? volumeKeys,
     bool? onboarded,
   }) => AppSettings(
     theme: theme ?? this.theme,
@@ -97,6 +106,7 @@ class AppSettings {
     sound: sound ?? this.sound,
     keepAwake: keepAwake ?? this.keepAwake,
     leftHanded: leftHanded ?? this.leftHanded,
+    volumeKeys: volumeKeys ?? this.volumeKeys,
     onboarded: onboarded ?? this.onboarded,
   );
 
@@ -109,6 +119,7 @@ class AppSettings {
       other.sound == sound &&
       other.keepAwake == keepAwake &&
       other.leftHanded == leftHanded &&
+      other.volumeKeys == volumeKeys &&
       other.onboarded == onboarded;
 
   @override
@@ -119,6 +130,7 @@ class AppSettings {
     sound,
     keepAwake,
     leftHanded,
+    volumeKeys,
     onboarded,
   );
 }

@@ -147,6 +147,7 @@ void main() {
       await repo.archive(night);
     });
     await toSettings(tester);
+    await tester.scrollUntilVisible(find.text('2 counters'), 200);
     expect(find.text('2 counters'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('settings-archived')));
