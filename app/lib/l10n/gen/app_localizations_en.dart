@@ -443,6 +443,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Moves the counter controls to the other side';
 
   @override
+  String get settingsVolumeKeys => 'Count with volume buttons';
+
+  @override
+  String get settingsVolumeKeysHint =>
+      'Either button adds one while the counter is open';
+
+  @override
   String get settingsGeneral => 'General';
 
   @override

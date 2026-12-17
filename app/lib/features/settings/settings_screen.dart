@@ -106,6 +106,15 @@ class SettingsScreen extends ConsumerWidget {
                 value: s.leftHanded,
                 onChanged: (v) => set((s) => s.copyWith(leftHanded: v)),
               ),
+              // Android lets an app read the volume buttons; iOS doesn't.
+              if (Theme.of(context).platform == TargetPlatform.android)
+                _SwitchRow(
+                  key: const Key('settings-volume-keys'),
+                  title: l.settingsVolumeKeys,
+                  subtitle: l.settingsVolumeKeysHint,
+                  value: s.volumeKeys,
+                  onChanged: (v) => set((s) => s.copyWith(volumeKeys: v)),
+                ),
             ],
           ),
           GroupLabel(l.settingsGeneral),
@@ -141,6 +150,7 @@ class SettingsScreen extends ConsumerWidget {
 /// A row whose whole surface toggles its switch.
 class _SwitchRow extends StatelessWidget {
   const _SwitchRow({
+    super.key,
     required this.title,
     required this.value,
     required this.onChanged,

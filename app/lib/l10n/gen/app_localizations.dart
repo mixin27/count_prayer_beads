@@ -811,6 +811,18 @@ abstract class AppLocalizations {
   /// **'Moves the counter controls to the other side'**
   String get settingsLeftHandedHint;
 
+  /// No description provided for @settingsVolumeKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Count with volume buttons'**
+  String get settingsVolumeKeys;
+
+  /// No description provided for @settingsVolumeKeysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Either button adds one while the counter is open'**
+  String get settingsVolumeKeysHint;
+
   /// No description provided for @settingsGeneral.
   ///
   /// In en, this message translates to:

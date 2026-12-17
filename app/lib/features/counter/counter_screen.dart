@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,6 +20,7 @@ import '../sessions/session_sheets.dart';
 import '../settings/domain/app_settings.dart';
 import 'counter_controller.dart';
 import 'domain/tally.dart';
+import 'volume_keys.dart';
 
 /// Size of the round edge controls (undo, reset, lock).
 const double kEdgeButtonSize = 56;
@@ -51,9 +54,16 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
   /// while its bloom plays, until the summary opens.
   RoutineRun? _finale;
 
+  late final VolumeKeys _volumeKeys = ref.read(volumeKeysProvider);
+  StreamSubscription<void>? _volumePresses;
+  bool _volumeArmed = false;
+
   @override
   void initState() {
     super.initState();
+    _volumePresses = _volumeKeys.presses.listen((_) {
+      if (_volumeArmed) _tap();
+    });
     _keepAwake(ref.read(settingsProvider).keepAwake);
     ref.listenManual(
       settingsProvider.select((s) => s.keepAwake),
@@ -135,8 +145,18 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
         ),
       );
 
+  /// Volume buttons count only while the setting is on and this screen is
+  /// in front: not under a sheet or dialog, and not on another tab.
+  void _armVolumeKeys(bool armed) {
+    if (armed == _volumeArmed) return;
+    _volumeArmed = armed;
+    _volumeKeys.setArmed(armed);
+  }
+
   @override
   void dispose() {
+    _volumePresses?.cancel();
+    if (_volumeArmed) _volumeKeys.setArmed(false);
     WakelockPlus.disable().catchError((_) {});
     super.dispose();
   }
@@ -184,6 +204,8 @@ class _CounterScreenState extends ConsumerState<CounterScreen> {
   @override
   Widget build(BuildContext context) {
     final async = ref.watch(counterControllerProvider);
+    final volumeKeys = ref.watch(settingsProvider.select((s) => s.volumeKeys));
+    _armVolumeKeys(volumeKeys && (ModalRoute.of(context)?.isCurrent ?? true));
     return Scaffold(
       body: SafeArea(
         // Keep showing the last value while switching counters.
