@@ -51,8 +51,9 @@ jobs:
         run: |
           flutter gen-l10n
           dart run build_runner build --delete-conflicting-outputs
+          dart run tool/gen_native_tokens.dart
           git diff --exit-code -- . || {
-            echo "::error::Generated files are stale. Run 'flutter gen-l10n' and 'dart run build_runner build -d' in app/ and commit the result."
+            echo "::error::Generated files are stale. Run 'flutter gen-l10n', 'dart run build_runner build -d' and 'dart run tool/gen_native_tokens.dart' in app/ and commit the result."
             exit 1
           }
 
