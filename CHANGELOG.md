@@ -4,6 +4,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## Unreleased
 
+## 1.0.0 – 2026-12-14
+
+First release on the App Store, Google Play and GitHub.
+
 ### Added
 - Public repository: MIT license, a README with screenshots, and docs that no longer link to private design pages.
 - Release prep: the app is named Beads (`dev.mixin27.beads`), with a bead-ring icon (iOS, Android adaptive and themed), dark launch screens, Android release signing from a git-ignored keystore, and store tools that render framed screenshots and Play graphics. See `docs/release.md`.
