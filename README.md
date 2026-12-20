@@ -28,6 +28,8 @@ No account, no ads, no analytics, and no network access: the Android release bui
 | :---: | :---: | :---: |
 | <img src="docs/images/screenshots/04-history.png" width="200" alt="History with a 12-day streak and a month calendar"> | <img src="docs/images/screenshots/06-counters.png" width="200" alt="List of counters with targets"> | <img src="docs/images/screenshots/07-light.png" width="200" alt="Counter in the light theme"> |
 
+<p align="center"><img src="docs/images/screenshots/08-widgets.png" width="620" alt="Home-screen widget in light and dark: 21 of 33, today 16, a 1-day streak"></p>
+
 ## What it does
 
 - **Count without looking.** Tap anywhere; a light tick on each count, a stronger pulse at the target. Undo, a confirmed reset, and a lock that keeps the edge controls out of the way while taps still count.
@@ -35,6 +37,8 @@ No account, no ads, no analytics, and no network access: the Android release bui
 - **Sessions.** A session starts on the first tap, with no Start button to find. Finish shows the count, rounds and active time. Leaving the app pauses it.
 - **Routines.** Several targets in order, like 33, 33 and 34, counted as one session with a cue at each step.
 - **History.** Streaks, a month calendar, every session, and a 14-day chart per counter.
+- **Widgets.** Your counter, today's total and your streak on the home screen, and on the iPhone Lock Screen. A tap opens that counter.
+- **Volume buttons.** On Android, either button can count while the counter is open, so you can count without looking at the screen.
 - **Calm by design.** Dark and light themes from one token set, reduced-motion support, 44 pt touch targets, screen-reader labels, a left-handed layout.
 
 ## How it's built

@@ -2,8 +2,8 @@
 
 Scripts for the App Store and Google Play listings. The listing copy, the
 store-form answers, raw captures and the generated images live in
-`internal/store/` at the repository root (git-ignored), next to the upload
-keystore in `internal/keystore/`. See `docs/release.md`.
+`internal/store/` at the repository root (git-ignored). See
+`docs/release.md`.
 
 | Script      | What it does                                                                                                                                                                       |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

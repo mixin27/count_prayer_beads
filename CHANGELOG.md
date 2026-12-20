@@ -4,6 +4,16 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## Unreleased
 
+Version 1.1.0 (build 2).
+
+### Added
+- Widgets: the active counter (or the running routine step) as a ring with its count, plus today's total and the streak on the wider sizes. A tap opens that counter in the app.
+  - iOS: small and medium on the home screen; circular, rectangular and inline on the Lock Screen (iOS 17 and later).
+  - Android: one resizable home-screen widget with small and wide layouts.
+  - The widgets only show counts; counting stays in the app. After midnight they show today as 0 and keep the streak only if it is still alive, even if the app hasn't run.
+- Count with volume buttons (Android, Settings → Counting, off by default). While the counter is open, either button adds one, also in lock mode. The volume doesn't change, holding a button counts once, and under a sheet or on another tab the buttons work as usual.
+- Native widget colours are generated from the Calm tokens (`tool/gen_native_tokens.dart`), and CI checks they are current.
+
 ## 1.0.0 – 2026-12-14
 
 First release on the App Store, Google Play and GitHub.

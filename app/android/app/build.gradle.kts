@@ -8,15 +8,18 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// Release signing: the upload key lives outside git, in
-// internal/keystore/ at the repository root (see docs/release.md).
-// Without it, release builds fall back to the debug key so CI and
-// `flutter run --release` still work; those builds can't go to Play.
+// Release signing: android/key.properties names the upload keystore,
+// with storeFile relative to android/ (or absolute). Both files are
+// git-ignored (android/.gitignore); see docs/release.md. Without them,
+// release builds fall back to the debug key so CI and
+// `flutter run --release` still work, but Play rejects those builds.
+val keystorePropertiesFile = rootProject.file("key.properties")
 val keystoreProperties = Properties().apply {
-    val file = rootProject.file("../../internal/keystore/key.properties")
-    if (file.exists()) file.inputStream().use { load(it) }
+    if (keystorePropertiesFile.exists()) keystorePropertiesFile.inputStream().use { load(it) }
 }
-val keystoreDir = rootProject.file("../../internal/keystore")
+if (keystoreProperties.isEmpty) {
+    logger.warn("android/key.properties not found: release builds use the debug key.")
+}
 
 android {
     namespace = "dev.mixin27.beads"
@@ -51,7 +54,7 @@ android {
             create("upload") {
                 keyAlias = keystoreProperties.getProperty("keyAlias")
                 keyPassword = keystoreProperties.getProperty("keyPassword")
-                storeFile = keystoreDir.resolve(keystoreProperties.getProperty("storeFile"))
+                storeFile = rootProject.file(keystoreProperties.getProperty("storeFile"))
                 storePassword = keystoreProperties.getProperty("storePassword")
             }
         }
