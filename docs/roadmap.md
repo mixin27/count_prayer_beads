@@ -15,9 +15,8 @@ Calm design system, screen designs (dark + light), app flow, clickable prototype
 - English, i18n-ready. Store release: TestFlight and Play internal testing, then both stores. Privacy label: no data collected.
 
 ## Phase 2: Widgets and watch, v1.x
-- Home and lock-screen widgets (WidgetKit, Android Glance) via `home_widget`.
-- Apple Watch and Wear OS apps that sync counts with the phone.
-- Volume-button counting on Android only (iOS has no public API for it).
+- v1.1 (done): home and Lock Screen widgets (WidgetKit, Android Glance) via `home_widget`; volume-button counting on Android only (iOS has no public API for it).
+- Next: Apple Watch and Wear OS apps that sync counts with the phone.
 
 ## Phase 3: Business, later
 - One-time "Pro" unlock, no ads: accent themes, backup / export, cloud backup, extra widget styles.
