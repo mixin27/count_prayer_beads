@@ -14,7 +14,8 @@
 ## What lives where
 
 - **In git:** the app, the icon source (`app/tool/make_icon.py`, `app/assets/icon/`), the store tools (`app/tool/store/`).
-- **In `internal/` (git-ignored):** the upload keystore and its `key.properties` (`internal/keystore/`), and the listing pack, raw captures and rendered store graphics (`internal/store/`). Back `internal/keystore/` up somewhere safe: losing the upload key means asking Google to reset it.
+- **In `app/android/` (git-ignored):** the upload keystore (`beads-upload.jks`) and `key.properties`. Back both up somewhere safe: losing the upload key means asking Google to reset it.
+- **In `internal/` (git-ignored):** the listing pack, raw captures and rendered store graphics (`internal/store/`).
 
 ## Version
 
@@ -29,11 +30,10 @@
 1. Once, create the upload key (keep the passwords in your password manager):
 
    ```bash
-   mkdir -p internal/keystore
-   keytool -genkeypair -v -keystore internal/keystore/beads-upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+   keytool -genkeypair -v -keystore app/android/beads-upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
    ```
 
-   and `internal/keystore/key.properties`:
+   and `app/android/key.properties` (`storeFile` is relative to `app/android/`, or an absolute path):
 
    ```properties
    storeFile=beads-upload.jks
@@ -42,7 +42,15 @@
    keyPassword=…
    ```
 
-   Without these files release builds are signed with the debug key, which Play rejects.
+   Without these files release builds are signed with the debug key, which Play rejects; the build prints a warning when that happens. `android/.gitignore` keeps `key.properties` and `*.jks` out of git.
+
+   Play remembers the key of the first bundle you upload as the upload key. To check which key signed a bundle:
+
+   ```bash
+   keytool -printcert -jarfile app/build/app/outputs/bundle/release/app-release.aab | grep SHA1
+   ```
+
+   It must match the upload key certificate in Play Console → Test and release → App integrity → App signing.
 2. `cd app && flutter build appbundle --release`, then upload `build/app/outputs/bundle/release/app-release.aab` to Play internal testing. Enrol in Play App Signing when asked.
 
 ## iOS
